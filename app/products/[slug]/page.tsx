@@ -9,6 +9,18 @@ import { getBrassSeoCategoryByName } from "../../data/brass-seo-categories";
 
 type Props = { params: Promise<{ slug: string }> };
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://linhaogarden.com").replace(/\/$/, "");
+// Keep generated meta descriptions within ~155 characters, cutting at a sentence or word boundary.
+function clipDescription(text: string, max = 155) {
+  if (text.length <= max) return text;
+  const sentences = text.match(/[^.]+\.(\s|$)/g) || [];
+  let out = "";
+  for (const sentence of sentences) {
+    if ((out + sentence).trim().length > max) break;
+    out += sentence;
+  }
+  if (out.trim().length >= 80) return out.trim();
+  return `${text.slice(0, max - 1).replace(/\s+\S*$/, "")}…`;
+}
 const customFields = ["Connection and thread", "Overall dimensions", "Material", "Finish", "Seal", "Marking", "Packaging"];
 
 export function generateStaticParams() {
@@ -19,9 +31,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const product = products.find((item) => item.slug === slug);
   if (!product) return {};
-  const description = product.seoDescription || `${product.code} ${product.name}. ${product.summary} Send a drawing or sample for a custom quote from Cixi Linhao Metal Product Co., Ltd.`;
+  const description = product.seoDescription || clipDescription(`${product.code} ${product.name}. ${product.summary} Send a drawing or sample for an OEM quote.`);
   return {
-    title: product.seoTitle || `${product.name} | ${product.code} | LINHAO`,
+    // Drop the brand suffix when it would push the generated title past ~60 characters.
+    title: product.seoTitle || (`${product.name} | ${product.code} | LINHAO`.length > 60 ? { absolute: `${product.name} | ${product.code}` } : `${product.name} | ${product.code}`),
     description,
     alternates: { canonical: `/products/${slug}` },
     // Preserve existing model URLs. New catalogue-only references await verified
@@ -88,7 +101,7 @@ export default async function ProductDetailPage({ params }: Props) {
             <li>Specify the material grade, dimensions, finish and sealing requirements.</li>
             <li>Include your target quantity, market and packaging specification.</li>
           </ul>
-          <a className="button" href={`/contact?product=${encodeURIComponent(`${product.code} ${product.name}`)}#quote-form`}>Send Drawing for Review</a>
+          <a className="button" rel="nofollow" href={`/contact?product=${encodeURIComponent(`${product.code} ${product.name}`)}#quote-form`}>Send Drawing for Review</a>
         </div>
       </div></section>
       <section className="section product-engineering"><div className="container">
@@ -101,7 +114,7 @@ export default async function ProductDetailPage({ params }: Props) {
       </div></section>
       <section className="section product-customization"><div className="container product-customization-grid">
         <div><span className="eyebrow eyebrow-light">Custom {product.material?.toLowerCase() || "brass"} fitting manufacturing</span><h2>Need a different size or connection?</h2><p>Cixi Linhao Metal Product Co., Ltd. reviews the required part geometry, material and assembly fit before quoting. Send the current drawing, sample photos or technical requirements. <a href="/capabilities#custom-options">Review custom fitting options</a> for dimensions, threads, finishes and OEM packaging.</p></div>
-        <div className="customization-panel"><p className="customization-panel-title">Specify for review</p><ul>{customFields.map((field, index) => <li key={field}><span>{String(index + 1).padStart(2, "0")}</span>{field}</li>)}</ul><a className="customization-upload-button" href={`/contact?product=${encodeURIComponent(product.code)}#quote-form`}><span>Upload Your Drawing</span><small>PDF, PNG, JPG or WEBP · Max 10 MB</small></a></div>
+        <div className="customization-panel"><p className="customization-panel-title">Specify for review</p><ul>{customFields.map((field, index) => <li key={field}><span>{String(index + 1).padStart(2, "0")}</span>{field}</li>)}</ul><a className="customization-upload-button" rel="nofollow" href={`/contact?product=${encodeURIComponent(product.code)}#quote-form`}><span>Upload Your Drawing</span><small>PDF, PNG, JPG or WEBP · Max 10 MB</small></a></div>
       </div></section>
       {product.buyerGuide && <section className="section"><div className="container product-faq"><span className="eyebrow">Buyer compatibility checklist</span><h2>{product.buyerGuide.heading}</h2><p>{product.buyerGuide.introduction}</p><ul>{product.buyerGuide.checklist.map((item) => <li key={item}>{item}</li>)}</ul><a href={product.buyerGuide.guideHref}>{product.buyerGuide.guideLabel} →</a>{product.buyerGuide.relatedLinks?.map((link) => <p key={link.href}><a href={link.href}>{link.label} →</a></p>)}</div></section>}
       <section className="section section-soft"><div className="container"><div className="section-heading"><span className="eyebrow">Related reference models</span><h2>Compare the same product family</h2></div><div className="related-products">{related.map((item) => <a href={`/products/${item.slug}`} key={item.code}><Image src={item.image} alt={item.name} width={620} height={420} sizes="(max-width: 820px) 100vw, 25vw" /><span>{item.code} · {item.material}</span><h3>{item.name}</h3></a>)}</div></div></section>

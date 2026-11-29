@@ -1,6 +1,8 @@
 export type BlogPost = {
   slug: string;
   title: string;
+  /** Shorter search-result title when the on-page headline exceeds ~50 characters. */
+  seoTitle?: string;
   description: string;
   topic: string;
   publishedAt: string;
@@ -20,6 +22,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "brass-aluminum-garden-hose-fittings-stuck",
     title: "Brass and Aluminum Hose Fittings Stuck Together? A Buyer Guide",
+    seoTitle: "Brass and Aluminum Hose Fittings Stuck? Buyer Guide",
     description: "Why garden hose fittings seize, what a brass insert does not prove, and how to specify materials and mating connections for an OEM hose assembly.",
     topic: "Hose fitting material compatibility",
     publishedAt: "2026-11-19",
@@ -80,6 +83,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "ght-to-npt-brass-adapter-3-4-1-inch-guide",
     title: 'GHT to NPT Brass Adapters: 3/4-Inch and 1-Inch Selection Guide',
+    seoTitle: 'GHT to NPT Brass Adapter Guide: 3/4 and 1 Inch',
     description: 'Choose a brass adapter for 3/4-inch GHT and 3/4-inch or 1-inch NPT. Compare thread pitch, male/female ends, washer sealing and custom-order requirements.',
     topic: "Brass adapter selection",
     publishedAt: "2026-10-26",
@@ -138,7 +142,8 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "garden-hose-splitter-leaking-diagnostic-guide",
     title: "Garden Hose Splitter Leaking? Diagnose the Inlet, Body, Valve or Outlet",
-    description: "A location-by-location troubleshooting and procurement guide for leaking garden hose splitters, covering washers, thread compatibility, body joints, valves and winter care.",
+    seoTitle: "Garden Hose Splitter Leaking? Find the Leak Point",
+    description: "Troubleshoot a leaking garden hose splitter by location: washers, thread compatibility, body joints, valves and winter care, plus procurement checks.",
     topic: "Hose splitter troubleshooting",
     publishedAt: "2026-08-31",
     decisionGroups: [
@@ -305,6 +310,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "choosing-a-garden-hose-splitter",
     title: "Choosing a Garden Hose Splitter: 2-Way, 4-Way and Pressure Considerations",
+    seoTitle: "Choosing a Garden Hose Splitter: 2-Way vs 4-Way",
     description: "A buyer guide to outlet count, independent valves, seal design and pressure-aware assortment planning.",
     topic: "Irrigation planning",
     publishedAt: "2026-08-11",

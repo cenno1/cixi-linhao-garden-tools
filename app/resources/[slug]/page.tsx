@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     .map((productSlug) => products.find((item) => item.slug === productSlug))
     .find(Boolean)?.image;
   return {
-    title: `${post.title} | Garden Product Buyer Guide`,
+    title: post.seoTitle || post.title,
     description: post.description,
     alternates: { canonical: `/resources/${post.slug}` },
     robots: post.slug === "how-to-specify-a-durable-hose-nozzle-range" ? { index: false, follow: true } : undefined,
