@@ -176,7 +176,7 @@ export const brassSeoCategories: BrassSeoCategory[] = [
   },
   {
     slug: "brass-shut-off-valves",
-    updatedAt: "2026-10-20",
+    updatedAt: "2026-12-02",
     customBrief: "For a custom brass hose shut-off valve, provide both end connections, the handle operating envelope, sealing requirements and intended fluid and operating conditions. Agree the inspection method and acceptance criteria before approving production; pressure ratings are model-specific.",
     category: "Brass Shut-Off Valves",
     label: "Brass Shut-Off Valves",
@@ -185,6 +185,28 @@ export const brassSeoCategories: BrassSeoCategory[] = [
     metaDescription: "Review in-line brass garden hose shut-off valve options for hose-end flow control. Define thread, handle, flow direction, seal and OEM packaging.",
     introduction: "Shut-off valves are specified around the mating hose parts, operating direction and required control layout. Confirm the intended fluid and operating conditions before seal selection.",
     buyerQuestions: ["Where will the valve be installed?", "What are the inlet and outlet connections?", "What handle shape and operating direction are required?", "What seal and finish requirements apply?"],
+    selectionGuide: {
+      heading: "Choose the connection and control requirement before ordering.",
+      introduction: "Shortlist a brass garden hose shut-off valve by its connection, installation space and control function. This category also includes pressure-regulator references; they are not interchangeable with shut-off valves.",
+      options: [
+        {
+          heading: '3/4" is the catalogue nominal size, not a confirmed thread.',
+          description: 'The listed brass shut-off valves and pressure regulators have a 3/4" catalogue nominal size. The catalogue does not specify their thread standard. Do not assume GHT, NPT or BSP compatibility from that size alone. For each end, supply the standard, size, male/female connection and sealing arrangement, or a drawing of the mating part.',
+          href: "/resources/ght-to-npt-brass-adapter-3-4-1-inch-guide",
+          linkLabel: "Check hose and pipe thread identification",
+        },
+        {
+          heading: "Separate shut-off selection from pressure regulation.",
+          description: "Use the shut-off valve references when specifying an on/off control requirement. LH-6601 is catalogued as a brass pressure regulator with a pressure gauge; LH-6601NP is catalogued as a nickel-plated brass pressure regulator. These labels do not establish a pressure range or regulation performance. Confirm the required function and acceptance criteria before selecting a model.",
+        },
+        {
+          heading: "Approve operating conditions with the sample.",
+          description: "For an OEM quotation, provide the fluid, required pressure and temperature range, handle clearance, flow requirement and intended installation. Agree seal material, inspection method and sample acceptance criteria before production. Pressure rating, full-flow performance, drinking-water suitability and cross-brand fit are not confirmed by the catalogue photographs.",
+          href: "/capabilities#project-process",
+          linkLabel: "Review the drawing-to-sample approval process",
+        },
+      ],
+    },
   },
   {
     slug: "brass-hose-nozzles",
