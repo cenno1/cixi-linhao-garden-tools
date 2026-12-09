@@ -62,13 +62,13 @@ export const brassSeoCategories: BrassSeoCategory[] = [
   },
   {
     slug: "brass-hose-adapters",
-    updatedAt: "2026-11-19",
+    updatedAt: "2026-12-09",
     customBrief: "Specify a custom brass hose adapter as two separate interfaces: end A and end B. For each end, provide thread standard, size, pitch, male/female orientation and sealing surface. Include overall length, wrench access and bore requirements on the drawing.",
     category: "Brass Threaded Adapters",
     label: "Brass Hose Adapters",
     h1: "Custom Brass Garden Hose Adapters",
     metaTitle: "Brass Garden Hose Adapters | Custom GHT to NPT",
-    metaDescription: "Compare LH brass garden hose adapters by nominal size and connection type. Check both ends, see aluminum options or request a custom GHT to NPT quote.",
+    metaDescription: "Compare brass hose adapters and a custom 1-inch GHT x 1-inch NPT sample. Review real photos, both interfaces and drawing-led OEM quotation.",
     introduction: "Matching a garden hose to a tap, reel or pipe port? Start with the two parts you need to join. Compare the brass LH references below, or send both mating ends for a custom adapter quote if the catalogue does not list your combination.",
     buyerQuestions: ["Which end mates with the hose, and which with the tap or pipe?", "What standard, nominal size and gender does each mating part have?", "Does the fitting need a fixed body or a swivel, and where must it seal?", "What brass grade, finish and order quantity should the quotation cover?"],
     relatedResources: [

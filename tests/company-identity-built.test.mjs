@@ -51,9 +51,9 @@ test("company verification path retains canonicals, capability anchor and origin
   assert.match(about, /href="\/capabilities#project-process"/);
   assert.match(read("capabilities.html"), /id="project-process"/);
   assert.equal((about.match(/<h1[ >]/g) || []).length, 1);
-  // The older guide's dates must not be replaced with the attribution-template revision.
+  // Retain original publication; modification reflects the real custom-sample addition.
   const guide = schemas(read("resources/ght-to-npt-brass-adapter-3-4-1-inch-guide.html"))
     .find((item) => item["@type"] === "Article");
   assert.equal(guide.datePublished, "2026-10-26");
-  assert.equal(guide.dateModified, "2026-10-26");
+  assert.equal(guide.dateModified, "2026-12-09");
 });

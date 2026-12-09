@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Footer } from "../../../components/Footer";
 import { Header } from "../../../components/Header";
 import { WhatsAppFloat } from "../../../components/WhatsAppFloat";
+import { CustomAdapterSample } from "../../../components/CustomAdapterSample";
 import { brassProducts, products, type Product } from "../../../data/products";
 import { brassSeoCategories, getBrassSeoCategoryBySlug } from "../../../data/brass-seo-categories";
 
@@ -51,6 +52,7 @@ function AdapterSelection() {
           </div>
         </div>
       ))}
+      <CustomAdapterSample />
       <div className="section-heading">
         <h3>Need a 3/4-inch GHT × 1-inch NPT brass adapter?</h3>
         <p>This combination is a drawing-based enquiry, not a listed brass stock item. Specify male or female on each end, mark the sealing surfaces and tell us whether the hose must swivel after installation.</p>
