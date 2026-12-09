@@ -20,6 +20,69 @@ export type BlogPost = {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "garden-hose-quick-connectors-flow-water-stop",
+    title: "Do Garden Hose Quick Connectors Restrict Water Flow?",
+    seoTitle: "Hose Quick Connectors: Flow and Water-Stop Guide",
+    description: "Compare open-flow and water-stop garden hose quick connectors. Check bore size, mating compatibility and sample-test requirements before an OEM order.",
+    topic: "Quick connector flow and compatibility",
+    publishedAt: "2026-12-09",
+    commercialLink: {
+      href: "/products/categories/brass-quick-connectors",
+      label: "Compare brass quick connectors for your OEM assembly",
+      description: "Review LH-3603, LH-3604 and the LH-3604Z water-stop reference, then send the mating pair, hose dimensions and required flow-test conditions to Cixi Linhao Metal Product Co., Ltd. Custom dimensions, materials and operating requirements need drawing and sample approval; catalogue size alone is not a performance guarantee.",
+    },
+    sections: [
+      {
+        heading: "Quick answer: nominal size is not a flow rating",
+        paragraphs: ["Garden hose quick connectors can affect delivered water flow, but the amount depends on the internal passage, valve design and the complete watering system. A 3/4-inch label alone does not tell you the smallest opening through the connected pair. Compare assemblies under the same supply conditions instead of assuming that brass construction or a larger thread guarantees more flow.", "A water-stop connector automatically closes when its intended accessory is removed and opens when the correct accessory is connected. That function does not specify its connected flow rate. An open-flow connector has no automatic water-stop, but it can still introduce resistance."],
+      },
+      {
+        heading: "Three questions appearing in Reddit discussions",
+        paragraphs: ["One landscaping discussion describes long 3/4-inch hoses whose quick connectors reduce flow or occasionally stop delivery. A gardening discussion asks what the flow-stop feature actually does. A DIY discussion describes a tap that runs normally until a hose is attached. Together, they suggest a useful buying question: is the problem the passage size, a closed mechanism or an unmatched connection?", "These are community reports, not controlled tests, a popularity ranking or verified demand measurements. This guide does not endorse comments recommending removal of valve parts or leaving a hose permanently pressurized."],
+      },
+      {
+        heading: "Open-flow or water-stop: which should you specify?",
+        paragraphs: ["Choose the operating function before comparing performance. Dramm describes its 740 quick disconnect as a design without water-stop. GARDENA describes its 2814-20 as an accessory-end connector that stops water when a tool is detached and resumes delivery when it is attached. These are manufacturer-specific examples, not proof of LINHAO performance or interchangeability."],
+        bullets: ["Open-flow: consider it when automatic closure is not required. Shut off the supply and release pressure before separating an ordinary connector; do not expect the socket to stop the water.", "Water-stop: consider it for a specified accessory-change function. Confirm the mating plug opens the mechanism correctly and follow that system's instructions for changing accessories.", "Both: request performance evidence for the complete connected pair. Do not assume that every water-stop design has worse flow than every open-flow design.", "Neither function replaces a correctly specified supply shut-off or backflow protection. Do not remove safety devices or modify a valve to gain flow."],
+      },
+      {
+        heading: "What does 1/2-inch or 3/4-inch actually describe?",
+        paragraphs: ["Keep three dimensions separate: hose inside diameter, any threaded attachment and the internal passage through the quick-connect pair. A nominal catalogue size may refer to only one of them. Ask for a drawing identifying which dimension is being quoted, including the smallest passage when any valve is open.", "ELEY's official quick-connect information distinguishes thread size from internal flow path. Use that distinction when comparing quotations, but do not transfer ELEY's dimensions, material certification or performance claims to another supplier. A thread marking also does not identify the plug-and-socket locking profile."],
+      },
+      {
+        heading: "Why does water stop when I connect the hose?",
+        paragraphs: ["A closed water-stop mechanism is one possibility, not a diagnosis from a photograph. Shut off the supply and safely release pressure according to the equipment instructions before inspecting the assembly. Check for a kinked hose, an obstructed component, incorrect orientation or a plug that has not fully engaged.", "Identify the socket and intended accessory together. Similar-looking plugs may differ in insertion depth, seal position or valve actuation. Do not force a mismatched pair or break out the valve. If correct engagement and permitted cleaning do not restore operation, ask the supplier to check the complete assembly."],
+      },
+      {
+        heading: "Are quick-connect fittings from different brands compatible?",
+        paragraphs: ["Not automatically. The hose thread and the quick-release interface are different connections. Two parts that attach to the same hose thread may still fail to lock, seal or open a water-stop when paired together.", "For example, ELEY explicitly states that its quick-connect system is not interchangeable with other brands. GARDENA identifies the particular system connection enabled by its 2814-20 adapter. For an OEM replacement, approve the named mating parts or a dimensioned interface, not a general claim such as universal garden hose compatibility."],
+      },
+      {
+        heading: "How should an OEM buyer compare flow?",
+        paragraphs: ["Use this as a proposed sample-review plan, not a report of tests already performed by LINHAO. Supply pressure, hose length and inside diameter, valves, fittings and the outlet tool all affect the delivered result. Comparing two unrelated setups cannot isolate the connector.", "For an engineering comparison, agree a flow-rate target and the maximum permitted pressure loss across the connected pair under defined conditions. A simple timed discharge can compare delivered volume in a repeatable setup, but it does not by itself measure pressure drop or establish a pressure rating."],
+        bullets: ["Record the supply arrangement, hose length and ID, outlet condition and all valves or adapters used.", "Change only the connector assembly between comparisons where practical; repeat the measurement to check consistency.", "Record flow with units and the test conditions. For a pressure-loss claim, specify pressure measurement locations and instruments.", "For a water-stop sample, check fully engaged operation, closure and reconnection with the intended accessory under approved conditions.", "Agree leakage, retention, disconnect procedure and acceptance criteria separately. A successful flow comparison does not prove cycle life, drinking-water compliance or high-pressure suitability."],
+      },
+      {
+        heading: "Which LH catalogue references can I start with?",
+        paragraphs: ["The catalogue lists LH-3603 with a 3/4-inch nominal size and LH-3604 with a 1/2-inch nominal size. LH-3604Z is the 1/2-inch water-stop reference. Use these as starting points for a configuration review, not as a tested flow ranking.", "The catalogue does not establish the actual thread standard, clear bore, flow rate, pressure rating or cross-brand compatibility for these references. Those details require confirmation. Do not assume LH-3604 and LH-3604Z have identical mating geometry just because both are labeled 1/2 inch."],
+      },
+      {
+        heading: "What should I send for a custom brass quick-connector quote?",
+        paragraphs: ["Send both mating components or drawings and identify the intended watering task. For a pressure-washer application, state whether the fitting is on the low-pressure water supply; this garden-hose guide does not qualify a component for the high-pressure outlet."],
+        bullets: ["Connection A and B: hose ID/OD or thread standard, size, male/female orientation and sealing face as applicable.", "Quick-release interface: plug/socket drawing, locking features, insertion depth and required accessory compatibility.", "Function: open-flow or water-stop, installation position and the required connect/disconnect procedure.", "Performance: target flow, permitted pressure loss, working pressure, temperature and test conditions.", "Material and seals: specified brass alloy, finish and seal requirements; confirm any compliance documents needed for the target market.", "Order: quantity, sample approval, marking and packaging. MOQ, sample cost and lead time are confirmed for the specific quotation."],
+      },
+    ],
+    sources: [
+      { label: "Reddit: 3/4 hose quick connector recommendations", href: "https://www.reddit.com/r/landscaping/comments/1lvzimc/34_hose_quick_connector_recommendations/", note: "User-reported flow and no-water problems on long hoses; not a measured connector comparison." },
+      { label: "Reddit: What is the point of the flow-stop feature?", href: "https://www.reddit.com/r/gardening/comments/1lk768k/what_is_the_point_of_flow_stop_feature/", note: "Buyer confusion about automatic closure, accessory changes and matching pairs; comments are not operating instructions." },
+      { label: "Reddit: Tap works but stops when a hose is attached", href: "https://www.reddit.com/r/diynz/comments/1fc87ex/garden_tap_works_but_stops_once_a_hose_is_attached/", note: "Diagnostic question signal; valve-removal suggestions are not endorsed." },
+      { label: "ELEY: Garden hose quick-connect sets", href: "https://www.eleyhosereels.com/products/garden-hose-quick-connectors", note: "Manufacturer explanation of nominal thread size, internal passage and its own system's compatibility limits; no ELEY specification is assigned to LH products." },
+      { label: "ELEY: Watering tools and flow FAQ", href: "https://www.eleyhosereels.com/collections/watering-tools", note: "System-level factors affecting water delivery; not a LINHAO flow rating." },
+      { label: "Dramm: 740 brass quick disconnect", href: "https://www.dramm.com/html/main.isx?productRec=405&sitesec=8.0.0.0", note: "Official example of a quick connector without water-stop; its product table does not provide a numerical GPM value." },
+      { label: "GARDENA: 2814-20 water-stop connector", href: "https://www.gardena.com/int/products/watering/hose-fittings/waterstop-connector-19-mm-34/901020201.html", note: "Accessory-end stop/start function and the manufacturer's specified system connection." },
+    ],
+  },
+  {
     slug: "brass-aluminum-garden-hose-fittings-stuck",
     title: "Brass and Aluminum Hose Fittings Stuck Together? A Buyer Guide",
     seoTitle: "Brass and Aluminum Hose Fittings Stuck? Buyer Guide",

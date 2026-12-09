@@ -24,7 +24,7 @@ export type BrassSeoCategory = {
 export const brassSeoCategories: BrassSeoCategory[] = [
   {
     slug: "brass-quick-connectors",
-    updatedAt: "2026-11-09",
+    updatedAt: "2026-12-09",
     customBrief: "For a custom brass quick connector, send the mating nipple or accessory and the hose-side connection. Identify the locking arrangement, water-stop requirement, seal location and space available for the grip. Approve the complete mating pair as part of sample review.",
     category: "Brass Quick Connectors",
     label: "Brass Quick Connectors",
@@ -48,6 +48,7 @@ export const brassSeoCategories: BrassSeoCategory[] = [
       ],
     },
     relatedResources: [
+      { href: "/resources/garden-hose-quick-connectors-flow-water-stop", label: "Quick Connector Flow: Open-Flow vs Water-Stop", description: "Separate nominal size, internal passage and mating compatibility; prepare a repeatable sample comparison before an OEM order." },
       { href: "/resources/why-garden-hose-connectors-leak", label: "Garden Hose Connector Leak Checks", description: "Separate thread fit, seal contact and hose-end issues when reviewing an assembly." },
       { href: "/products/categories/brass-hose-adapters", label: "Need a Threaded Adapter Instead?", description: "If the job is to change thread standard, size or gender, specify the two threaded ends rather than selecting by quick-release appearance." },
       { href: "/capabilities#project-process", label: "Drawing-to-Sample Approval Process", description: "Agree the technical file, sample checks and production acceptance criteria for your custom brass connector." },
