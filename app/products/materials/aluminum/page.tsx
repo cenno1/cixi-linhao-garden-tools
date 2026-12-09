@@ -4,6 +4,7 @@ import { Footer } from "../../../components/Footer";
 import { Header } from "../../../components/Header";
 import { WhatsAppFloat } from "../../../components/WhatsAppFloat";
 import { products } from "../../../data/products";
+import { company } from "../../../data/company";
 
 export const metadata: Metadata = {
   title: "Aluminum Hose Fittings, Adapters & Valves",
@@ -19,6 +20,31 @@ export const metadata: Metadata = {
 
 const items = products.filter((product) => product.material === "Aluminum");
 const adapters = items.filter((product) => product.connectionEnds);
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://linhaogarden.com").replace(/\/$/, "");
+// Collection markup lists only model URLs that are open for indexing.
+const collectionSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      name: "Aluminum Hose Fittings & Valves",
+      url: `${siteUrl}/products/materials/aluminum`,
+      publisher: { "@id": company.organizationId },
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: items.filter((product) => product.indexable).map((product, index) => ({ "@type": "ListItem", position: index + 1, name: `${product.code} ${product.name}`, url: `${siteUrl}/products/${product.slug}` })),
+      },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+        { "@type": "ListItem", position: 2, name: "Valves and Hose Fittings", item: `${siteUrl}/products` },
+        { "@type": "ListItem", position: 3, name: "Aluminum Hose Fittings", item: `${siteUrl}/products/materials/aluminum` },
+      ],
+    },
+  ],
+};
 
 export default function AluminumProductsPage() {
   return <>
@@ -39,5 +65,6 @@ export default function AluminumProductsPage() {
       </div></section>
     </main>
     <Footer /><WhatsAppFloat />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }} />
   </>;
 }

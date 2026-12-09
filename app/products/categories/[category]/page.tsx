@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Footer } from "../../../components/Footer";
 import { Header } from "../../../components/Header";
 import { WhatsAppFloat } from "../../../components/WhatsAppFloat";
+import { CustomAdapterSample } from "../../../components/CustomAdapterSample";
 import { brassProducts, products, type Product } from "../../../data/products";
 import { brassSeoCategories, getBrassSeoCategoryBySlug } from "../../../data/brass-seo-categories";
 
@@ -44,17 +45,18 @@ function AdapterSelection() {
                 return <tr key={p.code}>
                   <th scope="row"><a href={`/products/${p.slug}`}>{p.code}</a></th>
                   <td>{p.nominalSize}<br />{p.catalogDetail}</td><td>{endA}</td><td>{endB}</td>
-                  <td><a href={quote(`${p.code} — ${material} hose adapter`)} aria-label={`Request a quote for ${p.code}`}>Request quote</a></td>
+                  <td><a rel="nofollow" href={quote(`${p.code} — ${material} hose adapter`)} aria-label={`Request a quote for ${p.code}`}>Request quote</a></td>
                 </tr>;
               })}</tbody>
             </table>
           </div>
         </div>
       ))}
+      <CustomAdapterSample />
       <div className="section-heading">
         <h3>Need a 3/4-inch GHT × 1-inch NPT brass adapter?</h3>
         <p>This combination is a drawing-based enquiry, not a listed brass stock item. Specify male or female on each end, mark the sealing surfaces and tell us whether the hose must swivel after installation.</p>
-        <a className="button" href={quote("Custom brass adapter: 3/4-inch GHT x 1-inch NPT — drawing review")}>Request a custom adapter quote</a>
+        <a className="button" rel="nofollow" href={quote("Custom brass adapter: 3/4-inch GHT x 1-inch NPT — drawing review")}>Request a custom adapter quote</a>
       </div>
     </section>
   );
@@ -125,7 +127,7 @@ export default async function BrassCategoryPage({ params }: Props) {
           </div>
         </section>
 
-        {config.customBrief && <section className="section section-soft"><div className="container product-faq"><span className="eyebrow">Custom brass fitting manufacturing</span><h2>Specify your {config.label.toLowerCase()} project</h2><p>{config.customBrief}</p><p>Cixi Linhao Metal Product Co., Ltd. reviews OEM projects from drawings, samples and specifications. <a href="/capabilities#custom-options">See material, dimension, finish and packaging options</a>.</p><a className="button" href={`/contact?product=${encodeURIComponent(`Custom ${config.label}`)}#quote-form`}>Send Drawing for an OEM Quote</a></div></section>}
+        {config.customBrief && <section className="section section-soft"><div className="container product-faq"><span className="eyebrow">Custom brass fitting manufacturing</span><h2>Specify your {config.label.toLowerCase()} project</h2><p>{config.customBrief}</p><p>Cixi Linhao Metal Product Co., Ltd. reviews OEM projects from drawings, samples and specifications. <a href="/capabilities#custom-options">See material, dimension, finish and packaging options</a>.</p><a className="button" rel="nofollow" href={`/contact?product=${encodeURIComponent(`Custom ${config.label}`)}#quote-form`}>Send Drawing for an OEM Quote</a></div></section>}
 
         <section className="section category-detail">
           <div className="container">
@@ -219,7 +221,7 @@ export default async function BrassCategoryPage({ params }: Props) {
               <h2>Need a different size, thread or configuration?</h2>
               <p>Send the mating-part details, target market, drawing or sample for engineering review before quotation.</p>
             </div>
-            <a className="button button-gold" href={`/contact?product=${encodeURIComponent(config.label)}#quote-form`}>Send Drawing for Review</a>
+            <a className="button button-gold" rel="nofollow" href={`/contact?product=${encodeURIComponent(config.label)}#quote-form`}>Send Drawing for Review</a>
           </div>
         </section>
       </main>

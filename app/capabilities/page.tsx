@@ -6,9 +6,9 @@ import { WhatsAppFloat } from "../components/WhatsAppFloat";
 import { CustomFittingOptions } from "../components/CustomFittingOptions";
 
 export const metadata: Metadata = {
-  title: "Custom Brass Fittings Manufacturer | Drawing & Sample Review",
+  title: "Custom Brass Fittings Manufacturer | Drawing Review",
   description:
-    "Source custom brass fittings from Cixi Linhao. Send drawings or samples for review of threads, materials, dimensions, sample approval, inspection and OEM packaging.",
+    "Custom brass fittings from Cixi Linhao. Send drawings or samples for review of threads, material, dimensions, sampling, inspection and OEM packaging.",
   alternates: { canonical: "/capabilities" },
   openGraph: { title: "Custom Brass Fittings Manufacturer | Drawing & Sample Review", description: "Specify your connection, review a sample and agree inspection requirements before custom brass fitting production.", url: "/capabilities", images: [{ url: "/images/products/hose-reel-brass-swivel-360-rotation.png", alt: "Brass swivel fitting with machined thread interfaces" }] },
 };
@@ -86,7 +86,7 @@ export default function CapabilitiesPage() {
               <span className="eyebrow eyebrow-light">Custom brass fittings · OEM / ODM</span>
               <h1>Custom Brass Fittings Manufacturing</h1>
               <p>Develop a garden hose connector, threaded adapter, swivel or valve around your assembly. Cixi Linhao Metal Product Co., Ltd. reviews drawings and samples for custom brass and aluminum parts, from connection geometry and material selection to inspection and OEM packaging.</p>
-              <a className="button button-gold" href="/contact?product=Custom%20Brass%20or%20Aluminum%20Fitting%20Drawing#quote-form">Send Drawing for Review</a>
+              <a className="button button-gold" rel="nofollow" href="/contact?product=Custom%20Brass%20or%20Aluminum%20Fitting%20Drawing#quote-form">Send Drawing for Review</a>
               <p><a href="#project-process">See the drawing-to-production review process ↓</a></p>
             </div>
             <div className="capabilities-hero-image">
@@ -228,7 +228,7 @@ export default function CapabilitiesPage() {
         <section className="capability-cta">
           <div className="container">
             <div><span className="eyebrow eyebrow-light">Start with technical input</span><h2>Send the drawing, sample or specification.</h2><p>Include dimensions, thread requirements, material or grade, quantity, finish, inspection requirements and packaging needs.</p></div>
-            <a className="button button-gold" href="/contact?product=Custom%20Brass%20Fitting%20Drawing#quote-form">Request an Engineering Review</a>
+            <a className="button button-gold" rel="nofollow" href="/contact?product=Custom%20Brass%20Fitting%20Drawing#quote-form">Request an Engineering Review</a>
           </div>
         </section>
       </main>

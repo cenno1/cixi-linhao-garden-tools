@@ -1,0 +1,15 @@
+{
+  "confirmedOn": "2026-12-09",
+  "source": "Website owner's direct confirmation and three original supplied photographs",
+  "confirmed": { "customMadeBySupplier": true, "material": "Brass", "connectionDesignations": ["1-inch GHT", "1-inch NPT"] },
+  "photoObservations": ["Internal threads visible at both ends", "Black washer visible at one end", "Two exterior grip patterns"],
+  "notConfirmed": ["Thread drawing, pitch and tolerances", "Alloy grade", "Washer material", "Exact sealing design", "Pressure and temperature ratings", "Flow performance", "Continuous swivel operation", "Certification", "MOQ", "Lead time", "Stock status", "LH model code"],
+  "distinction": "This is not evidence for the separate 3/4-inch GHT x 1-inch NPT quotation example or LH-3619 catalogue specification.",
+  "images": [
+    { "sourceFilename": "8eb6976803d3ce4e0c56b4bda2beca1a.jpg", "publicPath": "/images/products/custom-brass-1in-ght-1in-npt-body.jpg", "sha256": "f9fd5a10f60d8129da6181a0038772506787b9a1b9bb84ff52247cc9b0d2781d" },
+    { "sourceFilename": "a66f4372c2c15c02d6581bb011fbe1c1.jpg", "publicPath": "/images/products/custom-brass-1in-ght-1in-npt-washer-end.jpg", "sha256": "1db8660ad96077f6f907e70b010d9ac3505d05c70e512a67083efca6c4b8424b" },
+    { "sourceFilename": "219ab5dba4d2dcf7bde350bb37c65fe2.jpg", "publicPath": "/images/products/custom-brass-1in-ght-1in-npt-opposite-end.jpg", "sha256": "48610f008f04c0cee2d5949ad02310a6ef81c208f47c823ff4ff303e489a788a" }
+  ],
+  "imageTreatment": "Byte-for-byte copies; no generation, retouching, cropping or recoloring",
+  "video": { "sourceFilename": "1796828458880.mp4", "published": false, "reason": "Not reviewed in this change; no video claims made." }
+}

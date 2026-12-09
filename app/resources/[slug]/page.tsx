@@ -10,6 +10,7 @@ import { company } from "../../data/company";
 type Props = { params: Promise<{ slug: string }> };
 const siteUrl = company.url;
 const relatedProductSlugs: Record<string, string[]> = {
+  "garden-hose-quick-connectors-flow-water-stop": ["brass-quick-connector-3603", "brass-quick-connector-3604", "brass-water-stop-connector-3604z"],
   "why-garden-hose-connectors-leak": ["brass-connector-set-3601", "brass-water-stop-connector-3604z", "brass-double-male-connector-3641"],
   "how-to-specify-a-durable-hose-nozzle-range": ["brass-two-way-splitter-3672a", "brass-hose-shut-off-valve-3001"],
   "choosing-a-garden-hose-splitter": ["brass-two-way-splitter-3672a", "brass-4-way-hose-splitter-3201", "brass-4-way-hose-splitter-3211"],
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     .map((productSlug) => products.find((item) => item.slug === productSlug))
     .find(Boolean)?.image;
   return {
-    title: `${post.title} | Garden Product Buyer Guide`,
+    title: post.seoTitle || post.title,
     description: post.description,
     alternates: { canonical: `/resources/${post.slug}` },
     robots: post.slug === "how-to-specify-a-durable-hose-nozzle-range" ? { index: false, follow: true } : undefined,

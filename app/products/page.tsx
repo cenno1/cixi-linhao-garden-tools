@@ -3,11 +3,43 @@ import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
 import { ProductGrid } from "../components/ProductGrid";
 import { WhatsAppFloat } from "../components/WhatsAppFloat";
+import { company } from "../data/company";
+import { brassSeoCategories } from "../data/brass-seo-categories";
+import { brassProducts, products } from "../data/products";
+
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://linhaogarden.com").replace(/\/$/, "");
+// Collection markup: category hubs first, then the indexable model pages.
+const listedPages = [
+  ...brassSeoCategories
+    .filter((category) => brassProducts.some((product) => product.brassCategory === category.category))
+    .map((category) => ({ name: category.label, url: `${siteUrl}/products/categories/${category.slug}` })),
+  { name: "Aluminum Hose Fittings & Valves", url: `${siteUrl}/products/materials/aluminum` },
+  ...products.filter((product) => product.indexable).map((product) => ({ name: `${product.code} ${product.name}`, url: `${siteUrl}/products/${product.slug}` })),
+];
+const collectionSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      name: "Brass Garden Hose Fittings & Connectors",
+      url: `${siteUrl}/products`,
+      publisher: { "@id": company.organizationId },
+      mainEntity: { "@type": "ItemList", itemListElement: listedPages.map((page, index) => ({ "@type": "ListItem", position: index + 1, ...page })) },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+        { "@type": "ListItem", position: 2, name: "Valves and Hose Fittings", item: `${siteUrl}/products` },
+      ],
+    },
+  ],
+};
 
 export const metadata: Metadata = {
   title: "Brass Garden Hose Fittings & OEM Connector Range",
   description:
-    "Browse brass garden hose fittings for OEM sourcing: quick connectors, threaded adapters, couplings, splitters, valves and reel fittings. Custom drawings welcome.",
+    "Brass garden hose fittings for OEM sourcing: quick connectors, adapters, couplings, splitters, valves and reel fittings. Custom drawings welcome.",
   alternates: { canonical: "/products" },
   openGraph: {
     title: "Brass Garden Hose Fittings & OEM Connector Range",
@@ -42,12 +74,13 @@ export default function ProductsPage() {
               <h2>Need a non-standard fitting or valve?</h2>
               <p>Send a drawing, sample or specification for review of dimensions, connection, material, finish, seal and packaging.</p>
             </div>
-            <a className="button button-gold" href="/contact?product=Custom%20Valve%20or%20Hose%20Fitting#quote-form">Send your drawing</a>
+            <a className="button button-gold" rel="nofollow" href="/contact?product=Custom%20Valve%20or%20Hose%20Fitting#quote-form">Send your drawing</a>
           </div>
         </section>
       </main>
       <Footer />
       <WhatsAppFloat />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }} />
     </>
   );
 }

@@ -183,7 +183,7 @@ export default function Home() {
                 <li>Custom tooling</li>
               </ul>
               <div className="hero-actions">
-                <a className="button" href="/contact?product=Custom%20Brass%20Fitting%20Drawing">Send Drawing for Quote</a>
+                <a className="button" rel="nofollow" href="/contact?product=Custom%20Brass%20Fitting%20Drawing">Send Drawing for Quote</a>
                 <a className="button button-light" href="/capabilities">Explore Custom Manufacturing</a>
               </div>
             </div>
@@ -284,7 +284,7 @@ export default function Home() {
                 <article key={product.slug}>
                   <div><img src={product.image} alt={product.name} /></div>
                   <span>{product.code}</span><h3><a href={`/products/${product.slug}`}>{product.name}</a></h3><p>{product.summary}</p>
-                  <a href={`/contact?product=${encodeURIComponent(product.name)}`}>Request details →</a>
+                  <a rel="nofollow" href={`/contact?product=${encodeURIComponent(product.name)}`}>Request details →</a>
                 </article>
               ))}
             </div>

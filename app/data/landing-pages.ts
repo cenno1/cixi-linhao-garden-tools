@@ -3,6 +3,8 @@ export type LandingPage = {
   slug: string;
   eyebrow: string;
   title: string;
+  /** Shorter search-result title when the on-page headline exceeds ~50 characters. */
+  seoTitle?: string;
   description: string;
   lead: string;
   image: string;
@@ -25,7 +27,8 @@ export const landingPages: LandingPage[] = [
     updatedAt: "2026-10-20",
     eyebrow: "Garden hose connector factory sourcing",
     title: "OEM Brass Garden Hose Connectors: Factory Sourcing Guide",
-    description: "Source OEM brass garden hose connectors from Cixi Linhao. Compare quick connectors, adapters and reel fittings; specify threads, brass grade and custom packaging.",
+    seoTitle: "OEM Brass Garden Hose Connector Sourcing Guide",
+    description: "Source OEM brass garden hose connectors from Cixi Linhao. Compare quick connectors, adapters and reel fittings; specify threads, brass grade and packaging.",
     lead: "Build a garden hose connector range with Cixi Linhao Metal Product Co., Ltd. Use the model guide to choose the connection job, then send drawings or samples for custom brass fittings. Your manufacturing brief should define both mating interfaces, brass grade, seal, inspection criteria and OEM packaging.",
     image: "/images/products/brass-connectors.webp",
     productSlugs: ["brass-connector-set-3601", "brass-quick-connector-3603", "brass-water-stop-connector-3604z", "brass-90-degree-elbow-3638", "brass-double-male-connector-3641", "hose-reel-brass-swivel"],
@@ -72,6 +75,7 @@ export const landingPages: LandingPage[] = [
     slug: "brass-quick-connector-supplier",
     eyebrow: "Garden hose quick connectors",
     title: "Brass quick connectors built for repeat hose changes.",
+    seoTitle: "Brass Quick Connector Supplier for OEM Programs",
     description: "B2B sourcing page for brass garden hose quick connectors, water-stop fittings and compatible adapters with OEM packaging support.",
     lead: "For distributors and private-label buyers, a quick-connector range needs clear compatibility, durable materials and a simple selection story. Start with the connections your customers use most.",
     image: "/images/products/brass-connectors.webp",
@@ -92,6 +96,7 @@ export const landingPages: LandingPage[] = [
     slug: "hose-splitter-supplier",
     eyebrow: "2-way & 4-way hose splitters",
     title: "Brass hose splitters for multi-zone watering programs.",
+    seoTitle: "Brass Hose Splitter Supplier | 2-Way and 4-Way",
     description: "Source two-way and four-way brass hose splitters for garden taps, irrigation zones and greenhouse watering programs with B2B enquiry support.",
     lead: "Hose splitters make it easier to run multiple watering lines from one tap. For an effective product program, confirm the outlet count, flow-control layout and connection standard first.",
     image: "/images/products/hose-splitters.webp",
