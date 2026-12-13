@@ -7,6 +7,7 @@ import { Header } from "../../../components/Header";
 import { WhatsAppFloat } from "../../../components/WhatsAppFloat";
 import { CustomAdapterSample } from "../../../components/CustomAdapterSample";
 import { CouplingSelection } from "../../../components/CouplingSelection";
+import { BrassModelComparison } from "../../../components/BrassModelComparison";
 import { brassProducts, products, type Product } from "../../../data/products";
 import { brassSeoCategories, getBrassSeoCategoryBySlug } from "../../../data/brass-seo-categories";
 
@@ -128,11 +129,13 @@ export default async function BrassCategoryPage({ params }: Props) {
             <span className="eyebrow eyebrow-light">Brass product category</span>
             <h1>{config.h1}</h1>
             <p>{config.introduction}</p>
+            {config.modelComparison && <a className="connector-sample-link" href="#connector-model-comparison">Compare models &amp; request a quote ↓</a>}
             {config.slug === "brass-hose-couplings" && <a className="connector-sample-link" href="#coupling-models">Compare brass and aluminum models ↓</a>}
           </div>
         </section>
 
         {config.slug === "brass-hose-couplings" && <CouplingSelection />}
+        {config.modelComparison && <BrassModelComparison comparison={config.modelComparison} items={categoryProducts} />}
 
         {config.customBrief && <section className="section section-soft"><div className="container product-faq"><span className="eyebrow">Custom brass fitting manufacturing</span><h2>Specify your {config.label.toLowerCase()} project</h2><p>{config.customBrief}</p><p>Cixi Linhao Metal Product Co., Ltd. reviews OEM projects from drawings, samples and specifications. <Link prefetch={false} href="/capabilities#custom-options">See material, dimension, finish and packaging options</Link>.</p><a className="button" rel="nofollow" href={`/contact?product=${encodeURIComponent(`Custom ${config.label}`)}#quote-form`}>Send Drawing for an OEM Quote</a></div></section>}
 
@@ -146,11 +149,14 @@ export default async function BrassCategoryPage({ params }: Props) {
               <ul>{config.buyerQuestions.map((question) => <li key={question}>{question}</li>)}</ul>
             </div>
 
-            {config.modelComparison && <section aria-labelledby="connector-model-comparison"><div className="section-heading"><span className="eyebrow">Catalogue comparison</span><h2 id="connector-model-comparison">Shortlist a garden hose quick connector.</h2><p>These nominal sizes and the water-stop label come from the catalogue. They do not establish thread form, dimensions, pressure rating or cross-brand fit.</p></div><div className="engineering-spec-table-wrap"><table className="engineering-spec-table"><thead><tr><th scope="col">LH reference</th><th scope="col">Catalogue nominal size</th><th scope="col">Selection role</th><th scope="col">Confirm before approval</th></tr></thead><tbody>{config.modelComparison.map((model) => <tr key={model.code}><th scope="row"><a href={model.href}>{model.code}</a></th><td>{model.size}</td><td>{model.role}</td><td>{model.confirm}</td></tr>)}</tbody></table></div></section>}
             {config.slug === "brass-hose-adapters" && <AdapterSelection />}
             <div className="section-heading split-heading">
               <div><span className="eyebrow">Product references</span><h2>{config.label}</h2></div>
-              <p>{categoryProducts.length} current catalogue {categoryProducts.length === 1 ? "reference" : "references"} in this category. Final specifications follow approved technical input.</p>
+              {config.slug === "brass-shut-off-valves" ? (
+                <p>{categoryProducts.filter(p => p.family === "Shut-Off Valves").length} shut-off valves for manual control. The {categoryProducts.filter(p => p.family === "Pressure Regulators").length} pressure regulators at the end serve a different function.</p>
+              ) : (
+                <p>{categoryProducts.length} current catalogue {categoryProducts.length === 1 ? "reference" : "references"} in this category. Final specifications follow approved technical input.</p>
+              )}
             </div>
             <div className="product-grid">
               {categoryProducts.map((product) => (

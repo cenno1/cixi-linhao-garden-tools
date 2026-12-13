@@ -2,6 +2,16 @@
 
 This log is updated by the daily SEO growth loop. Do not invent unavailable metrics; use `N/A` and state the missing source.
 
+## 2026-12-13 — US model selection: quick connects, shut-offs and splitters
+
+- Manual update on production baseline 5f4b336. Semrush Keyword Overview → Bulk Analysis, US, 50 distinct candidate phrases. 49 had volume, 39 had KD. 26 had US monthly volume >= 100 and KD < 30%; 21 of those had a commercial or transactional tag. A screened term does not establish catalogue fit. Do not add search volumes of near-synonyms or treat them as visits. No matched monthly trend, AI citation or lead data.
+- Quick connects: garden hose quick connect fittings (480 / KD 6%, C); brass garden hose quick connect (210 / 11%, C); garden hose quick connect set (170 / 22%, C). Show LH-3603, LH-3604, LH-3604Z, LH-3610 and LH-3616; verify parts per pack, water-stop behavior and the mating profile before promising compatibility.
+- Valves: brass garden hose shut off valve (260 / 7%, I+T), brass hose shut off valve (110 / 4%, I). Compare LH-3001, LH-3010 and LH-3017 by the pictured handle and body layout. A nominal label does not establish GHT, ball design, bore or flow. Separate 17 valves from two regulator references.
+- Splitters: brass hose splitter (320 / 25%, C), garden hose y splitter (260 / 14%, I), 4 way garden hose splitter (170 / 22%, T). The plain Y, twin handles and four-outlet layout now link to LH-3672A, LH-3101 and LH-3201 respectively. Only LH-3672A has owner-confirmed GHT options, MOQ and sample terms here. 3 way garden hose splitter (390 / 23%, C) is a development candidate, not a listed SKU.
+- Evidence: 2026 catalogue pp. 7, 10, 12–13, 17–19; owner confirmation for LH-3672A. Manufacturer examples for buyer questions only: [ELEY](https://www.eleyhosereels.com/products/garden-hose-quick-connectors), [Dramm](https://rainwand.com/model/heavy-duty-brass-shut-off-valve/), [Orbit](https://www.orbitonline.com/products/brass-hose-manifold). No competitor images, specifications or customer results imported.
+- Only these three existing category URLs have new revision dates in this change. Compare US page-filtered GSC non-brand clicks and verified organic enquiries over equal 28-day windows after recrawl. No index request, automation or ranking promise.
+- Local production build, TypeScript, scoped ESLint, 42 source/rendered tests and 4 HTTP checks passed. All 11 detail links, images and exact quote prefills verified. Mobile browser check included the LH-3001 form; no inquiry sent.
+
 ## 2026-12-13 — GHT to NPT guide: choose two ends and request a quote
 
 - Manual follow-up to #8 (production baseline 9e23dff). Keep the existing /resources/ght-to-npt-brass-adapter-3-4-1-inch-guide canonical and 2026-10-26 publication. Only this guide and its updated listing at /resources have new modification dates in this change.

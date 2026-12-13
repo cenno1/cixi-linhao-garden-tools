@@ -33,6 +33,6 @@ test("existing category retains its canonical, crawlable guides, quotation path 
   assert.doesNotMatch(html, /Shortlist a garden hose quick connector|Specify and inspect the splitter/);
   const sitemap = read(built + "/sitemap.xml.body");
   const entry = sitemap.split("</url>").find(part => part.includes("https://linhaogarden.com" + route + "</loc>"));
-  assert.ok(entry.includes("<lastmod>2026-12-02</lastmod>"));
-  assert.equal((sitemap.match(/<lastmod>2026-12-02<\/lastmod>/g) || []).length, 1);
+  assert.ok(entry.includes("<lastmod>2026-12-13</lastmod>"));
+  assert.doesNotMatch(sitemap, /<lastmod>2026-12-02<\/lastmod>/);
 });

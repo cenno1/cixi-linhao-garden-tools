@@ -5,6 +5,12 @@ import test from "node:test";
 const origin = "https://linhaogarden.com";
 const sourcing = "/solutions/brass-hose-connectors-manufacturer";
 const couplings = "/products/categories/brass-hose-couplings";
+const comparisons = [
+  ["/products/categories/brass-hose-splitters", ["LH-3672A", "LH-3101", "LH-3201"]],
+  ["/products/categories/brass-shut-off-valves", ["LH-3001", "LH-3010", "LH-3017"]],
+  ["/products/categories/brass-quick-connectors", ["LH-3603", "LH-3604", "LH-3604Z", "LH-3610", "LH-3616"]],
+];
+const comparisonPaths = comparisons.map(([path]) => path);
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const built = (path) => read("../.next/server/app" + path);
 const catalogue = JSON.parse(read("../app/data/catalog-2026.json"));
@@ -12,8 +18,9 @@ const html = (path) => built(path + ".html").split('<script>self.__next_f')[0];
 const main = (page) => page.match(/<main\b[^>]*>(.*?)<\/main>/s)[1];
 const plain = (markup) => markup.replace(/<[^>]+>/g, "").replaceAll("&quot;", '"')
   .replaceAll("&#x27;", "'").replaceAll("&amp;", "&").trim();
+const firstModel = (markup) => markup.replace(/<[^>]+>/g, " ").match(/\bLH-\d+[A-Z]*\b/)?.[0];
 
-for (const path of [sourcing, couplings]) {
+for (const path of [sourcing, couplings, ...comparisonPaths]) {
   test(`${path} has one indexable canonical, a quote path and visible FAQ matching JSON-LD`, () => {
     const page = html(path);
     const content = main(page);
@@ -27,6 +34,37 @@ for (const path of [sourcing, couplings]) {
       .map(m => [plain(m[1]), plain(m[2])]);
     assert.ok(visible.length > 0);
     assert.deepEqual(faq?.mainEntity.map(q => [q.name, q.acceptedAnswer.text]), visible);
+  });
+}
+
+for (const [path, codes] of comparisons) {
+  test(`${path} matches each brass reference to its catalogue size, image, detail page and quote`, () => {
+    const content = main(html(path));
+    const section = content.match(/<section\b[^>]*\bid="connector-model-comparison"[^>]*>(.*?)<\/section>/s)?.[1];
+    const body = section?.match(/<table\b[^>]*>.*?<tbody\b[^>]*>(.*?)<\/tbody>/s)?.[1];
+    assert.ok(body, "Missing model comparison table");
+    const rows = [...body.matchAll(/<tr\b[^>]*>(.*?)<\/tr>/gs)].map(m => m[1]);
+    assert.equal(rows.length, codes.length);
+    for (const code of codes) {
+      const model = catalogue.find(item => item.code === code);
+      assert.equal(model?.material, "Brass", code);
+      const row = rows.find(r => firstModel(r) === code);
+      assert.ok(row && plain(row).includes(model.size), `${code}: expected ${model.size}`);
+      const href = row.match(/href="(\/products\/[^"]+)"/)?.[1];
+      assert.ok(href, `${code}: missing product link`);
+      const detail = main(html(href));
+      assert.equal(firstModel(detail.split("</section>")[0]), code, href);
+      const image = row.match(/<img\b[^>]*\ssrc="([^"]+)"/)?.[1];
+      const primary = detail.match(/class="product-detail-gallery".*?<img\b[^>]*\ssrc="([^"]+)"/s)?.[1];
+      assert.ok(primary, `${code}: missing gallery image`);
+      assert.equal(image, primary, `${code}: expected its product image`);
+      const links = [...row.matchAll(/<a\b[^>]*href="(\/contact\?product=[^"]+#quote-form)"[^>]*>/g)];
+      assert.equal(links.length, 1, `${code}: expected one quote link`);
+      assert.match(links[0][0], /\brel="[^"]*\bnofollow\b/);
+      const product = new URL(links[0][1], origin).searchParams.get("product");
+      assert.equal(product?.match(/^LH-\d+[A-Z]*/)?.[0], code, `${code}: wrong quote reference`);
+      assert.ok(product.length <= 160, `${code}: quote prefill would be truncated`);
+    }
   });
 }
 
@@ -71,12 +109,13 @@ test("coupling tables keep brass and aluminum models separate with original cata
   assert.doesNotMatch(content, /brass-double-male-connector-3642/);
 });
 
-test("December 13 sitemap changes cover two commercial pages, the adapter guide and the resources index", () => {
+test("December 13 sitemap changes cover five commercial pages, the adapter guide and the resources index", () => {
   const revised = [...built("/sitemap.xml.body").matchAll(/<url>(.*?)<\/url>/gs)]
     .filter(m => m[1].includes("<lastmod>2026-12-13</lastmod>"))
     .map(m => m[1].match(/<loc>(.*?)<\/loc>/)[1]);
   assert.deepEqual(revised.sort(), [
     origin + couplings, origin + sourcing, origin + "/resources",
+    ...comparisonPaths.map(path => origin + path),
     origin + "/resources/ght-to-npt-brass-adapter-3-4-1-inch-guide",
   ].sort());
 });
