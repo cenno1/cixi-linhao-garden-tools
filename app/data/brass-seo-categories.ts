@@ -17,27 +17,39 @@ export type BrassSeoCategory = {
     options: { heading: string; description: string; href?: string; linkLabel?: string }[];
   };
   relatedResources?: { href: string; label: string; description: string }[];
-  modelComparison?: { code: string; size: string; role: string; confirm: string; href: string }[];
+  modelComparison?: {
+    heading: string;
+    note: string;
+    models: { code: string; role: string; confirm: string }[];
+    alternative: { question: string; href: string; label: string };
+  };
   faqs?: { question: string; answer: string }[];
 };
 
 export const brassSeoCategories: BrassSeoCategory[] = [
   {
     slug: "brass-quick-connectors",
-    updatedAt: "2026-12-09",
+    updatedAt: "2026-12-13",
     customBrief: "For a custom brass quick connector, send the mating nipple or accessory and the hose-side connection. Identify the locking arrangement, water-stop requirement, seal location and space available for the grip. Approve the complete mating pair as part of sample review.",
     category: "Brass Quick Connectors",
     label: "Brass Quick Connectors",
-    h1: "Brass Garden Hose Quick Connectors for OEM Projects",
-    metaTitle: "Brass Garden Hose Quick Connectors | OEM Supply",
-    metaDescription: "Compare brass garden hose quick connectors and water-stop models. Review 1/2-inch and 3/4-inch references, mating pairs and OEM requirements.",
-    introduction: "Source brass quick-connect fittings for garden hose, nozzle and sprinkler assemblies. Compare LH catalogue references, decide whether a water-stop function is needed and send the complete mating pair for review. These are watering-system components, not chain quick links or a claim of universal quick-coupler compatibility.",
+    h1: "Brass Garden Hose Quick Connect Fittings",
+    metaTitle: "Brass Garden Hose Quick Connect Fittings & Sets",
+    metaDescription: "Compare brass garden hose quick connectors, water-stop fittings and sets. Match 1/2-inch and 3/4-inch LH models to your hose and accessory for an OEM quote.",
+    introduction: "Changing a nozzle for a sprinkler? Choose the hose-side connector first, then match the plug on each tool. For a garden hose quick connect set, specify how many hoses and accessories need to connect.",
     buyerQuestions: ["What are the mating socket and nipple profiles, insertion depth and locking arrangement?", "Does the hose-side interface require hose ID/OD dimensions or a specified thread?", "Is water-stop operation required, and with which mating accessory?", "Where does the connection seal, and what seal material and operating conditions are required?", "What sample checks, quantity, finish, marking and packaging must be agreed?"],
-    modelComparison: [
-      { code: "LH-3603", size: '3/4 in', role: "Garden hose quick connector reference", confirm: "Confirm what the nominal size describes, the hose-side attachment and mating nipple profile.", href: "/products/brass-quick-connector-3603" },
-      { code: "LH-3604", size: '1/2 in', role: "Garden hose quick connector reference", confirm: "Check actual hose dimensions, seal location, grip clearance and the full mating assembly.", href: "/products/brass-quick-connector-3604" },
-      { code: "LH-3604Z", size: '1/2 in', role: "Water-stop quick connector reference", confirm: "Review water-stop actuation and seal behaviour with the intended accessory; do not assume a pressure or flow rating.", href: "/products/brass-water-stop-connector-3604z" },
-    ],
+    modelComparison: {
+      heading: "Single fitting, water stop or connector set?",
+      note: "For one hose and three tools, you might need one socket and three matching plugs. List those quantities separately. A set name alone does not specify the pack contents or guarantee a fit.",
+      models: [
+        { code: "LH-3603", role: "Quick connector", confirm: "For a replacement, send a side view of the mating plug and the dimensions of its locking groove." },
+        { code: "LH-3604", role: "Quick connector", confirm: "Check the hose bore and outside diameter. For a threaded attachment, identify the thread separately." },
+        { code: "LH-3604Z", role: "Water-stop connector", confirm: "Check that the tool opens the stop when connected. Agree how to check shut-off on release." },
+        { code: "LH-3610", role: "Female / male connector set", confirm: "Identify which half stays on the hose. Mark the hose and tool connections on a sketch of the assembled pair." },
+        { code: "LH-3616", role: "Female connector set", confirm: "List the components required per pack. Send the existing socket or plug profile to check the mating end." },
+      ],
+      alternative: { question: "Need to stop water without disconnecting the tool?", href: "/products/categories/brass-shut-off-valves", label: "Compare manual hose shut-off valves" },
+    },
     selectionGuide: {
       heading: "Choose the connection job before choosing the connector.",
       introduction: "Separate the quick-release interface from the hose or threaded attachment behind it. Nominal size, a brass body or similar appearance cannot establish that two quick-connect systems mate correctly.",
@@ -113,14 +125,24 @@ export const brassSeoCategories: BrassSeoCategory[] = [
   },
   {
     slug: "brass-hose-splitters",
-    updatedAt: "2026-10-20",
+    updatedAt: "2026-12-13",
     customBrief: "For an OEM brass hose splitter, specify outlet count, each inlet/outlet connection, branch spacing and any individual shut-off controls. Provide the tap installation space and intended hose layout. A plain Y fitting such as LH-3672A does not include independent outlet valves.",
     category: "Brass Hose Splitters",
     label: "Brass Hose Splitters",
-    h1: "Brass Hose Splitter Manufacturer for 2-Way & Multi-Way Supply",
-    metaTitle: "Brass Hose Splitter Manufacturer | 2-Way & Multi-Way",
-    metaDescription: "Source 2-way and multi-way brass hose splitters for B2B and OEM programs. Compare outlet count, 1/2 in or 3/4 in GHT options, samples and packaging.",
-    introduction: "Compare brass hose splitter configurations for import, distribution and private-label programs. Define the tap-side inlet, every outlet, required control layout, installation clearance and target packaging before sample approval.",
+    h1: "Brass Garden Hose Splitters: 2-Way & 4-Way",
+    metaTitle: "Brass Garden Hose Splitters | 2-Way Y & 4-Way Manifolds",
+    metaDescription: "Compare a plain brass Y splitter, a two-handle model and a 4-way garden hose manifold. Check tap fit, outlet spacing and control requirements for an OEM quote.",
+    introduction: "Choose a garden hose splitter by how many lines share the tap and which ones need to stop separately. Compare a plain Y, a two-handle Y and a four-outlet manifold for import, distribution and private-label programs.",
+    modelComparison: {
+      heading: "Do both hoses need to run together?",
+      note: "A plain Y divides the supply but cannot close one branch. For a timer on one side and a hand hose on the other, check that the timer clears the adjacent hose and leaves room to operate the handles.",
+      models: [
+        { code: "LH-3672A", role: "2-way Y, no outlet valves", confirm: "For two open branches or separate downstream valves. This model also has a 1/2 in GHT option alongside 3/4 in GHT. Specify each port." },
+        { code: "LH-3101", role: "2-way Y, two handles", confirm: "For separate control, specify which branch must close while the other runs. Confirm that operation on the sample." },
+        { code: "LH-3201", role: "4-way manifold, four handles", confirm: "The outer outlets angle outwards. Measure the available width and the widest timer or coupling on each branch." },
+      ],
+      alternative: { question: "Only one hose needs to stop?", href: "/products/categories/brass-shut-off-valves", label: "See in-line brass shut-off valves" },
+    },
     buyerQuestions: ["How many outlets does the watering layout require?", "What size and thread apply to the inlet and every outlet?", "Which outlets require individual flow control?", "What sample, inspection and packaging requirements must be approved?"],
     selectionGuide: {
       heading: "Choose outlet count before requesting a sample.",
@@ -133,16 +155,16 @@ export const brassSeoCategories: BrassSeoCategory[] = [
           linkLabel: "Review LH-3672A specifications",
         },
         {
-          heading: "Multi-way brass hose splitter",
-          description: "Use when the planned layout requires more than two outlets. Confirm outlet spacing, control requirements, source-flow conditions and installation clearance before choosing the configuration.",
-          href: "/products#four-way-splitters",
-          linkLabel: "Review multi-way splitter options",
+          heading: "Two hoses with separate control",
+          description: "Start with the LH-3101 two-handle layout. If a timer stays connected to one branch, send its width and the clearance to the tap wall. Agree on a shut-off check for each branch with the other outlet open.",
+          href: "/products/brass-2-way-hose-splitter-3101",
+          linkLabel: "Inspect the LH-3101 Y layout",
         },
         {
-          heading: "4-way brass hose splitter",
-          description: "Use for four planned branches only after confirming that the tap location can accommodate the manifold and connected hoses. Final connections and controls follow the approved specification.",
-          href: "/products#four-way-splitters",
-          linkLabel: "Review 4-way splitter options",
+          heading: "4-way garden hose splitter",
+          description: "For a four-line layout, mark which outlets run at the same time and the flow required at each tool. A manifold adds connection points, not supply capacity. Check the hose paths at the two angled outlets before ordering.",
+          href: "/products/brass-4-way-hose-splitter-3201",
+          linkLabel: "Inspect the LH-3201 manifold",
         },
       ],
     },
@@ -183,14 +205,24 @@ export const brassSeoCategories: BrassSeoCategory[] = [
   },
   {
     slug: "brass-shut-off-valves",
-    updatedAt: "2026-12-02",
+    updatedAt: "2026-12-13",
     customBrief: "For a custom brass hose shut-off valve, provide both end connections, the handle operating envelope, sealing requirements and intended fluid and operating conditions. Agree the inspection method and acceptance criteria before approving production; pressure ratings are model-specific.",
     category: "Brass Shut-Off Valves",
     label: "Brass Shut-Off Valves",
     h1: "Brass Garden Hose Shut-Off Valves",
-    metaTitle: "Brass Garden Hose Shut-Off Valves | OEM Supply",
-    metaDescription: "Review in-line brass garden hose shut-off valve options for hose-end flow control. Define thread, handle, flow direction, seal and OEM packaging.",
-    introduction: "Shut-off valves are specified around the mating hose parts, operating direction and required control layout. Confirm the intended fluid and operating conditions before seal selection.",
+    metaTitle: "Brass Garden Hose Shut-Off Valves | Straight & Angled",
+    metaDescription: "Compare three brass hose shut-off valve layouts for hose ends and tight tap spaces. Check handle clearance, both connections and bore before an OEM quote.",
+    introduction: "A brass garden hose shut-off valve lets you stop one water line while the hose stays connected. Start with the direction the hose needs to leave the tap, then check whether you can reach the handle with both fittings installed.",
+    modelComparison: {
+      heading: "Where will the valve handle turn?",
+      note: "These three valves all carry a 3/4-inch catalogue label. The photos show different body shapes and handle positions. The label gives neither the thread standard nor the internal opening.",
+      models: [
+        { code: "LH-3001", role: "Straight body, handle by the collar", confirm: "At a hose end, check that your fingers can turn the handle without catching the hose coupling." },
+        { code: "LH-3010", role: "Straight body, handle near the exposed thread", confirm: "If the collar is hard to reach, compare the handle position with LH-3001. Measure the available length including the nozzle." },
+        { code: "LH-3017", role: "Right-angle body", confirm: "For a change of direction near a wall, sketch the hose exit and show the space for turning the side lever." },
+      ],
+      alternative: { question: "Need to control two or four lines at one tap?", href: "/products/categories/brass-hose-splitters", label: "Compare hose splitter layouts" },
+    },
     buyerQuestions: ["Where will the valve be installed?", "What are the inlet and outlet connections?", "What handle shape and operating direction are required?", "What seal and finish requirements apply?"],
     selectionGuide: {
       heading: "Choose the connection and control requirement before ordering.",
@@ -214,6 +246,20 @@ export const brassSeoCategories: BrassSeoCategory[] = [
         },
       ],
     },
+    faqs: [
+      {
+        question: "Does a 3/4-inch brass hose shut-off valve have a 3/4-inch bore?",
+        answer: "The nominal size does not tell you the bore. If flow matters, request a drawing that shows the smallest open passage and agree on a flow test with your hose and nozzle. Confirm the thread at each end separately.",
+      },
+      {
+        question: "Is a hose shut-off valve the same as a water-stop quick connector?",
+        answer: "A manual valve lets you stop the water while the tool stays connected. A water-stop quick connector is designed to stop water when the tool is removed. Choose according to when the water needs to stop.",
+      },
+      {
+        question: "What should I send for a custom hose-end valve quote?",
+        answer: "Send a photo or drawing of both mating parts, the space available for the handle, the required thread and sealing method at each end, working conditions, order quantity and packaging. For a ball valve, specify the ball design and bore you require rather than choosing from a handle photo.",
+      },
+    ],
   },
   {
     slug: "brass-hose-nozzles",
