@@ -51,9 +51,9 @@ test("company verification path retains canonicals, capability anchor and origin
   assert.match(about, /href="\/capabilities#project-process"/);
   assert.match(read("capabilities.html"), /id="project-process"/);
   assert.equal((about.match(/<h1[ >]/g) || []).length, 1);
-  // Retain original publication; modification reflects the real custom-sample addition.
+  // Retain original publication; modification reflects the sample video and selection matrix.
   const guide = schemas(read("resources/ght-to-npt-brass-adapter-3-4-1-inch-guide.html"))
     .find((item) => item["@type"] === "Article");
   assert.equal(guide.datePublished, "2026-10-26");
-  assert.equal(guide.dateModified, "2026-12-09");
+  assert.equal(guide.dateModified, "2026-12-13");
 });

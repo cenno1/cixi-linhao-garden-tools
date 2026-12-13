@@ -145,30 +145,26 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "ght-to-npt-brass-adapter-3-4-1-inch-guide",
-    title: 'GHT to NPT Brass Adapters: 3/4-Inch and 1-Inch Selection Guide',
-    seoTitle: 'GHT to NPT Brass Adapter Guide: 3/4 and 1 Inch',
-    description: 'Choose a brass adapter for 3/4-inch GHT and 3/4-inch or 1-inch NPT. Compare thread pitch, male/female ends, washer sealing and custom-order requirements.',
+    title: "GHT to NPT Brass Adapters: 3/4-Inch and 1-Inch Guide",
+    seoTitle: "GHT to NPT Brass Adapters: 3/4 & 1 Inch",
+    description: "Match a 3/4-inch garden hose thread to a 3/4-inch or 1-inch NPT port. Compare eight male and female combinations and see our custom 1-inch brass adapter on video.",
     topic: "Brass adapter selection",
     publishedAt: "2026-10-26",
-    updatedAt: "2026-12-09",
+    updatedAt: "2026-12-13",
     commercialLink: {
       href: "/products/categories/brass-hose-adapters",
-      label: "Discuss a Custom Brass Hose Adapter",
-      description: "See LINHAO's photographed 1-inch GHT x 1-inch NPT custom brass sample alongside the adapter catalogue. It is separate from the 3/4-inch GHT examples in this guide. Send both mating-end specifications for drawing and sample review.",
+      label: "Compare brass adapter catalogue models",
+      description: "LH-3619 is listed as a female nipple adapter with a nominal 3/4-inch to 1-inch size entry. That entry does not identify the thread at either end. It is not a confirmed match for the GHT to NPT examples above.",
     },
     sections: [
       {
-        heading: "Quick answer: specify both ends, not just the size",
-        paragraphs: ['A 3/4-inch GHT connection does not directly mate with 3/4-inch NPT. A purpose-made adapter provides a separate, correctly specified thread on each end. When the hose-side connection is verified as 3/4-inch GHT and the pipe port as 1-inch NPT, specify those two ends separately. Also state whether each adapter end must be male or female; custom hose interfaces must follow their own approved specification.', 'This guide covers water-side garden hose connections. It does not establish suitability for a pressure washer high-pressure outlet, gas service or drinking water. Application ratings and compliance must be confirmed for the actual assembly.'],
-      },
-      {
-        heading: "What garden-hose buyers are asking on Reddit",
-        paragraphs: ['Three discussions illustrate distinct selection problems: a community gardener trying to connect a ground hydrant described as a 1-inch outlet; a pressure-washing user connecting a 1-inch hose through a leaking NPT/GHT mismatch; and a homeowner searching for an adapter for an older spigot described as 1-inch garden-hose thread. These are useful problem signals, not verified thread identifications or evidence of search volume.', 'The practical lesson is to record the two existing connections before shopping. A photograph can show the general arrangement but cannot reliably establish thread pitch, taper or a proprietary outlet. Do not copy a suggested adapter from a discussion unless your own interfaces have been identified.'],
-      },
-      {
-        heading: "3/4-inch GHT versus 3/4-inch NPT versus 1-inch NPT",
-        paragraphs: ['Dixon technical references list 3/4-inch GHT at 11.5 threads per inch, 3/4-inch NPT at 14 TPI and 1-inch NPT at 11.5 TPI. NPT is tapered. Matching pitch alone is not matching geometry: 1-inch NPT and 3/4-inch GHT remain different connections even though both use 11.5 TPI.', 'Use these figures for identification, not as a production drawing or tolerance specification. Check the applicable standard and approved gauges before manufacture.'],
-        bullets: ['3/4-inch GHT: straight garden-hose thread; the usual hose coupling seals at a washer and mating face.', '3/4-inch NPT: tapered pipe thread, 14 TPI; do not force it into a hose swivel nut.', '1-inch NPT: tapered pipe thread, 11.5 TPI; a separate GHT interface is required for a standard garden-hose connection.', 'NH, NPS, BSP and NPT markings are not interchangeable labels. Obtain the full designation for an uncertain part.'],
+        heading: "Why won’t 3/4-inch GHT fit 3/4-inch NPT?",
+        paragraphs: ["A garden hose thread (GHT) is straight, while National Pipe Taper (NPT) is tapered. The two 3/4-inch threads also have different pitches. An adapter keeps the two standards on separate ends."],
+        bullets: [
+          "3/4-inch GHT: 11.5 threads per inch (TPI). A typical female garden hose coupling seals with a washer against the mating face.",
+          "3/4-inch NPT: 14 TPI. Matching the 3/4-inch label alone will not produce a compatible connection.",
+          "1-inch NPT: 11.5 TPI. Even though this matches the pitch of 3/4-inch GHT, the diameter and taper are different.",
+        ],
       },
       {
         heading: 'Does "1-inch garden hose adapter" mean 1-inch NPT?',
@@ -176,17 +172,12 @@ export const blogPosts: BlogPost[] = [
         bullets: ['If 1 inch describes the hose bore, specify a hose-barb connection and clamp requirements separately from the threaded end.', 'If the port is verified 1-inch NPT, request 1-inch NPT on that adapter end and identify the opposite GHT end.', 'If the outlet is only described as 1-inch hose thread, stop and identify it rather than ordering by the number alone.'],
       },
       {
-        heading: "Select the male and female ends",
-        paragraphs: ['The configurations below describe adapter ends, not the existing equipment ends. They are quotation examples, not claims of stock availability. Use the opposite gender to each verified mating connection.'],
-        bullets: ['Existing female GHT hose coupling + female 3/4-inch NPT port: request male 3/4-inch GHT × male 3/4-inch NPT.', 'Existing female GHT hose coupling + male 3/4-inch NPT pipe end: request male 3/4-inch GHT × female 3/4-inch NPT.', 'Existing female GHT hose coupling + female 1-inch NPT port: request male 3/4-inch GHT × male 1-inch NPT.', 'Existing male GHT outlet + male 1-inch NPT pipe end: request female 3/4-inch GHT × female 1-inch NPT; confirm washer seat and assembly access.'],
-      },
-      {
         heading: "Washer or thread sealant: check each side separately",
         paragraphs: ['On a conventional washer-sealed GHT joint, inspect the washer, sealing face and seating depth. Thread tape is not a replacement for the washer and cannot fix incompatible threads. On the NPT side, follow the component manufacturer instructions for compatible sealant and tightening; do not apply a universal tape-wrap or torque rule to every material.', 'Shut off and depressurize the system before changing fittings. Stop if a connection binds, cross-threads or requires force to start. After installation, check each joint under the approved operating conditions. A larger nominal adapter does not guarantee higher flow; the minimum bore and the complete hose system also matter.'],
       },
       {
-        heading: "LINHAO project example: 1-inch GHT x 1-inch NPT",
-        paragraphs: ['LINHAO has supplied photographs of its custom-made brass adapter and confirmed the two end designations as 1-inch GHT and 1-inch NPT. The body, washer-side and opposite-end views are available in the brass adapter category linked below. Both photographed ends have internal threads, and a black washer is visible at one end; the washer material is not identified.', 'This custom project is not the same as the 3/4-inch GHT x 1-inch NPT examples above, and does not establish ordinary 3/4-inch garden-hose compatibility. The standard-thread pitch figures in this guide are not a production specification for the custom 1-inch GHT end. Request the approved thread drawing, mating-part review and operating limits before ordering. No pressure rating, alloy grade or certification is claimed from the photographs.'],
+        heading: "What if the old outlet has no thread markings?",
+        paragraphs: ["Gardeners in the discussions below describe a hydrant, an older spigot and a hose as “1 inch.” Those three descriptions do not identify the same connection. Ask for the model number, a straight-on photo and a side view with a scale. Confirm the thread designation, pitch and taper before requesting a sample."],
       },
       {
         heading: "Custom brass adapter enquiry checklist",
@@ -204,7 +195,7 @@ export const blogPosts: BlogPost[] = [
       { label: "Reddit: How to connect to a 1-inch garden hose thread spigot?", href: "https://www.reddit.com/r/askaplumber/comments/1d9k6wt/how_to_connect_to_a_1_garden_hose_thread_spigot/", note: "Illustrates ambiguous outlet identification; commenters' proposed adapters are not endorsed here." },
       { label: "LINHAO: original 1-inch GHT x 1-inch NPT custom sample photos", href: "/products/categories/brass-hose-adapters#custom-1-inch-ght-npt-sample", note: "First-hand project photographs and LINHAO-confirmed material and connection designations, supplied December 9, 2026. Not a dimensioned drawing or independent test report." },
       { label: "Dixon: Threads 101", href: "https://dixonvalve.com/en/news-and-events/news/threads-101", note: "Primary technical explanation of thread identification, taper and compatibility." },
-      { label: "Dixon: Hose Coupling technical reference", href: "https://europe.dixonvalve.com/sites/default/files/documents/Hose-Coupling.pdf", note: "Thread-dimension table and sealing reference; supports GHT and NPT pitch distinctions." },
+      { label: "OMEGA Engineering: National pipe thread dimensions", href: "https://sea.omega.com/techref/taper-thread.html", note: "NPT table for the 3/4-inch and 1-inch pipe sizes. These are not specifications for the custom hose thread." },
       { label: "Dixon: Male GHT × Male NPT adapter", href: "https://dixonvalve.com/en/products/508-series-garden-hose-adapter/5141212ss", note: "Manufacturer example specifies 3/4-11.5 GHT and 3/4-14 NPT separately. Its material and product ratings are not LINHAO specifications." },
     ],
   },

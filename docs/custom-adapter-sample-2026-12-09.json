@@ -11,5 +11,13 @@
     { "sourceFilename": "219ab5dba4d2dcf7bde350bb37c65fe2.jpg", "publicPath": "/images/products/custom-brass-1in-ght-1in-npt-opposite-end.jpg", "sha256": "48610f008f04c0cee2d5949ad02310a6ef81c208f47c823ff4ff303e489a788a" }
   ],
   "imageTreatment": "Byte-for-byte copies; no generation, retouching, cropping or recoloring",
-  "video": { "sourceFilename": "1796828458880.mp4", "published": false, "reason": "Not reviewed in this change; no video claims made." }
+  "video": {
+    "sourceFilename": "1796828458880.mp4",
+    "sourceSha256": "5b200a56d762772f617fc133c324a3965cf0db04b5fc4721cf1100d0eb0871e6",
+    "reviewedOn": "2026-12-13",
+    "publicPath": "/videos/custom-brass-1in-ght-1in-npt.mp4",
+    "publicSha256": "62011aef40b815f288f1cd4b4da3b31d5982ccac44146cee6342a1b13f1c4f2a",
+    "treatment": "H.264 video stream copied without re-encoding; removed audio and source metadata. MP4 fast start, no autoplay.",
+    "observations": "Manual grip movement (0–4 s), black washer (5–6 s), opposite internal threads (7 s). Not evidence of pressure rating, exact pitch, alloy, seal material or continuous swivel operation."
+  }
 }

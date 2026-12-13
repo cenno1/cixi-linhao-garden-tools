@@ -42,7 +42,8 @@ test("source links and sitemap describe this change without refreshing unrelated
   const sitemap = read("sitemap.xml.body");
   for (const changed of [path, category, "/resources"]) {
     const entry = sitemap.split("</url>").find(x => x.includes("https://linhaogarden.com" + changed + "</loc>"));
-    assert.ok(entry?.includes("<lastmod>2026-12-09</lastmod>"));
+    const revision = changed === "/resources" ? "2026-12-13" : "2026-12-09";
+    assert.ok(entry?.includes(`<lastmod>${revision}</lastmod>`));
   }
   const unchanged = sitemap.split("</url>").find(x => x.includes("https://linhaogarden.com/products</loc>"));
   assert.ok(unchanged?.includes("<lastmod>2026-10-20</lastmod>"));

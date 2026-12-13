@@ -278,6 +278,41 @@ button, summary, a { -webkit-tap-highlight-color: transparent; }
 .article-content aside { margin-top: 70px; padding: 40px; background: var(--green-50); border-left: 5px solid var(--green-600); }
 .article-content aside strong { display: block; color: var(--green-950); font-size: 1.5rem; }
 .article-content aside p { margin: 12px 0 22px; }
+.adapter-guide .article-hero { padding: clamp(34px, 5vw, 70px) 0; }
+.adapter-guide .article-hero h1 { font-size: clamp(2.15rem, 5vw, 4.4rem); text-wrap: balance; }
+.adapter-guide .article-hero nav { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: 24px; }
+.adapter-guide .article-hero nav a:last-child { color: #e4ffc2; font-weight: 750; text-decoration: underline; text-underline-offset: 4px; }
+.adapter-guide .article-content { padding-top: 32px; }
+.adapter-guide .article-content section[id] { scroll-margin-top: 135px; }
+.adapter-guide .article-content h2 { margin-top: 8px; line-height: 1.16; }
+.adapter-guide .article-content p + p, .adapter-guide .article-content p + .button { margin-top: 16px; }
+.adapter-guide .article-content section a:not(.button) { color: var(--green-800); text-decoration: underline; text-underline-offset: 3px; font-weight: 700; }
+.adapter-guide .button { text-align: center; }
+#adapter-matrix { margin: 24px 0; width: 100%; table-layout: fixed; border-collapse: collapse; text-align: left; }
+#adapter-matrix caption { text-align: left; color: var(--green-800); font-size: .92rem; font-weight: 700; padding-bottom: 10px; }
+#adapter-matrix th { padding: 14px 18px; line-height: 1.4; }
+#adapter-matrix thead { background: var(--green-950); color: white; }
+#adapter-matrix tbody th { background: var(--soft); color: var(--green-950); }
+#adapter-matrix tbody :is(th,td) { border: 1px solid var(--line); }
+#adapter-matrix span { display: block; }
+.adapter-guide #adapter-matrix td a { display: block; padding: 14px 18px; color: var(--ink); font-weight: 500; text-decoration: none; }
+#adapter-matrix td a:is(:hover,:focus-visible) { background: var(--green-100); }
+#adapter-matrix strong { display: block; color: var(--green-800); margin-top: 6px; text-decoration: underline; text-underline-offset: 3px; }
+.sample-film { display: grid; grid-template-columns: minmax(0, 32%) 1fr; gap: 32px; margin: 24px 0; }
+.sample-film video { display: block; width: 100%; height: auto; background: var(--green-950); }
+.sample-film figcaption { font-size: .88rem; color: var(--muted); margin-top: 10px; }
+.sample-film dl { margin: 18px 0 24px; }
+.sample-film dt { color: var(--green-950); font-weight: 800; border-top: 1px solid var(--line); padding-top: 12px; }
+.sample-film dd { margin: 4px 0 14px; }
+@media (max-width: 700px) {
+  .adapter-guide .article-content section[id] { scroll-margin-top: 86px; }
+  .sample-film { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .sample-film figure { width: min(100%, 285px); margin-inline: auto; }
+  #adapter-matrix { font-size: .88rem; line-height: 1.4; }
+  #adapter-matrix th, .adapter-guide #adapter-matrix td a { padding: 12px 6px; }
+  #adapter-matrix span + span { margin-top: 6px; }
+  .adapter-guide .button { padding: 12px 14px; }
+}
 .article-products { margin-top: 72px; }
 .article-products h2 { margin: 14px 0 24px; }
 .article-products > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }

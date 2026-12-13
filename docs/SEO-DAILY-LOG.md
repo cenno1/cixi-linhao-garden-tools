@@ -2,6 +2,14 @@
 
 This log is updated by the daily SEO growth loop. Do not invent unavailable metrics; use `N/A` and state the missing source.
 
+## 2026-12-13 — GHT to NPT guide: choose two ends and request a quote
+
+- Manual follow-up to #8 (production baseline 9e23dff). Keep the existing /resources/ght-to-npt-brass-adapter-3-4-1-inch-guide canonical and 2026-10-26 publication. Only this guide and its updated listing at /resources have new modification dates in this change.
+- Replace four prose examples with eight selectable RFQs: existing 3/4-inch GHT and 3/4- or 1-inch NPT genders independently reversed. No model, availability or rating implied. Added a separate route for unidentified connections. Thread checks: Dixon Threads 101 and 5141212SS, OMEGA Engineering pipe thread table (linked in article).
+- Added the owner's silent project video and a timed description, original photo poster and Article video metadata. The 1-inch GHT × 1-inch NPT sample is separate from the matrix and LH-3619. See custom-adapter-sample-2026-12-09.json for provenance.
+- Local: scoped lint, webpack production build and TypeScript, 33 source/built checks and four HTTP tests passed. Eleven distinct quote links prefilled their exact references. Browser played to 7.72 s; 375 px layout and a 3/4-inch GHT male × 1-inch NPT male quote tested without sending an inquiry.
+- Page-level impressions, leads, AI citations and conversion uplift: N/A. Compare the guide's page-filtered GSC clicks and qualified enquiries over equivalent periods after recrawl. No new index request or automation.
+
 ## 2026-12-13 — US garden hose connector sourcing and repair selection
 
 - Manual task, no new URLs. GSC domain linhaogarden.com, Nov 13–Dec 10: 503 impressions / 4 clicks. The manufacturer page had 66 impressions / 0 clicks. Independently, “garden hose connector manufacturers” and “male threaded hose connector supplier” each had 2 impressions / 0 clicks. No query-to-URL match or conversion inferred.
