@@ -2,6 +2,14 @@
 
 This log is updated by the daily SEO growth loop. Do not invent unavailable metrics; use `N/A` and state the missing source.
 
+## 2026-12-13 — US garden hose connector sourcing and repair selection
+
+- Manual task, no new URLs. GSC domain linhaogarden.com, Nov 13–Dec 10: 503 impressions / 4 clicks. The manufacturer page had 66 impressions / 0 clicks. Independently, “garden hose connector manufacturers” and “male threaded hose connector supplier” each had 2 impressions / 0 clicks. No query-to-URL match or conversion inferred.
+- Semrush US Keyword Magic Tool sample (estimated monthly volume / KD): garden hose connector 2,400 / 27; garden hose to garden hose connector 590 / 17; garden hose couplings 260 / 10; garden hose couplers 210 / 6; male female hose connectors 50 / 3. AI question samples distinguish joining from replacing an end. Export timed out: not a full review of 1,458 keywords / 495 prompts. AI referrals and qualified leads: N/A.
+- Updated the manufacturer page with job-based selection, OEM sample approval, model links and the actual custom 1-inch GHT × 1-inch NPT sample. Updated the coupling category with separate brass/aluminum tables, eight prefilled quotation links, hose ID vs thread guidance and visible FAQ matching JSON-LD. Only these two sitemap dates changed.
+- Evidence: 2026 catalogue (nominal labels only, no inferred end threads); [Gilmour repair guide](https://gilmour.com/garden-hose-repair-how-to/) and [ELEY hose FAQ](https://www.eleyhosereels.com/collections/garden-hoses/products/5-8-polyurethane-garden-hose) for general selection examples only. No performance figures attributed to LH.
+- Local verification: production build, scoped ESLint, 30 catalogue/source/built tests and 4 HTTP regression tests passed. Checked 44 unique in-body destinations and all 8 model prefills; no form sent. Check page-filtered impressions, clicks and qualified enquiries for the first 28 complete days after deployment. No ranking or AI placement assumed.
+
 ## 2026-12-09 — Reddit-led quick connector flow and water-stop guide
 
 - Request: Research product-related Reddit discussions and update the existing website. Manual task only; the canceled daily automation remains canceled. No Reddit post, comment or outreach was made.

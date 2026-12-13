@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -5,6 +6,7 @@ import { Footer } from "../../../components/Footer";
 import { Header } from "../../../components/Header";
 import { WhatsAppFloat } from "../../../components/WhatsAppFloat";
 import { CustomAdapterSample } from "../../../components/CustomAdapterSample";
+import { CouplingSelection } from "../../../components/CouplingSelection";
 import { brassProducts, products, type Product } from "../../../data/products";
 import { brassSeoCategories, getBrassSeoCategoryBySlug } from "../../../data/brass-seo-categories";
 
@@ -37,6 +39,8 @@ function AdapterSelection() {
         <div key={material}>
           <h3>{material === "Brass" ? "Brass adapter references" : "Aluminum alternatives — not brass equivalents"}</h3>
           <p>{material === "Brass" ? "Catalogue pages 17–18 list the configurations below but do not specify each end’s thread standard or size. A female / male set is not necessarily one threaded adapter." : "Catalogue pages 20–21. Where specified, NH, NPT and NPS are reproduced as listed. Confirm the mating parts and sealing surfaces before substituting any model."}</p>
+          {/* The wide adapter table needs a focusable scroll region for keyboard users. */}
+          {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
           <div className="engineering-spec-table-wrap" role="region" aria-label={`${material} adapter comparison`} tabIndex={0}>
             <table className="engineering-spec-table" aria-label={`${material} threaded adapter models`}>
               <thead><tr>{["LH model", "Nominal size / catalogue description", "End A", "End B", "Enquiry"].map((label) => <th key={label} scope="col">{label}</th>)}</tr></thead>
@@ -120,14 +124,17 @@ export default async function BrassCategoryPage({ params }: Props) {
       <main>
         <section className="page-hero page-hero-products">
           <div className="container">
-            <a className="breadcrumb" href="/products">Brass Garden Hose Fittings</a>
+            <Link prefetch={false} className="breadcrumb" href="/products">Brass Garden Hose Fittings</Link>
             <span className="eyebrow eyebrow-light">Brass product category</span>
             <h1>{config.h1}</h1>
             <p>{config.introduction}</p>
+            {config.slug === "brass-hose-couplings" && <a className="connector-sample-link" href="#coupling-models">Compare brass and aluminum models ↓</a>}
           </div>
         </section>
 
-        {config.customBrief && <section className="section section-soft"><div className="container product-faq"><span className="eyebrow">Custom brass fitting manufacturing</span><h2>Specify your {config.label.toLowerCase()} project</h2><p>{config.customBrief}</p><p>Cixi Linhao Metal Product Co., Ltd. reviews OEM projects from drawings, samples and specifications. <a href="/capabilities#custom-options">See material, dimension, finish and packaging options</a>.</p><a className="button" rel="nofollow" href={`/contact?product=${encodeURIComponent(`Custom ${config.label}`)}#quote-form`}>Send Drawing for an OEM Quote</a></div></section>}
+        {config.slug === "brass-hose-couplings" && <CouplingSelection />}
+
+        {config.customBrief && <section className="section section-soft"><div className="container product-faq"><span className="eyebrow">Custom brass fitting manufacturing</span><h2>Specify your {config.label.toLowerCase()} project</h2><p>{config.customBrief}</p><p>Cixi Linhao Metal Product Co., Ltd. reviews OEM projects from drawings, samples and specifications. <Link prefetch={false} href="/capabilities#custom-options">See material, dimension, finish and packaging options</Link>.</p><a className="button" rel="nofollow" href={`/contact?product=${encodeURIComponent(`Custom ${config.label}`)}#quote-form`}>Send Drawing for an OEM Quote</a></div></section>}
 
         <section className="section category-detail">
           <div className="container">
