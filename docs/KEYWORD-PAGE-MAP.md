@@ -9,10 +9,10 @@ The owner requested emphasis on 定制铜接头 and 工厂园林水管接头. Th
 | `/` | Custom brass garden hose fittings manufacturer | OEM/ODM, drawing/sample, garden hose connectors |
 | `/capabilities` | Custom brass fittings manufacturing | Dimensions, material, thread interfaces, sample approval, inspection, OEM packaging |
 | `/products` | Brass garden hose fittings range | Find model and material, select connection type |
-| `/solutions/brass-hose-connectors-manufacturer` | OEM garden hose connector factory sourcing | Compare models by connection job, prepare supply specification |
+| `/solutions/brass-hose-connectors-manufacturer` | Brass garden hose connector manufacturer; male threaded hose connector supplier | Compare by job, review the 1-inch GHT × 1-inch NPT custom sample, specify both ends for OEM quotation |
 | `/products/categories/brass-quick-connectors` | Custom brass quick connectors | Mating pair, water stop, hose-side interface |
 | `/products/categories/brass-hose-adapters` | Custom brass hose adapters | End A/end B, thread form, gender and size |
-| `/products/categories/brass-hose-couplings` | Brass garden hose couplings | Hose dimensions, retention and assembly |
+| `/products/categories/brass-hose-couplings` | Brass garden hose couplings; garden hose couplers; garden hose to garden hose connector | Join intact threads vs replace an end vs splice cut hose; match brass barbs and aluminum repair models to an enquiry |
 | `/products/categories/brass-elbow-fittings` | Custom brass elbow fittings | Angle, centreline and clearance |
 | `/products/categories/brass-hose-splitters` | Brass hose splitter manufacturer | Outlet count, individual controls, connection layout |
 | `/products/categories/brass-shut-off-valves` | OEM brass hose shut-off valves | Handle envelope, end connections, operating conditions |

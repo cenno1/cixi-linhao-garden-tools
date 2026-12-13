@@ -16,6 +16,7 @@ export type LandingPage = {
     bestFor: string;
     productSlugs: string[];
     confirm: string;
+    categoryLink: { href: string; label: string };
   }[];
   resourceLink?: { href: string; title: string; text: string };
   faqs: { question: string; answer: string }[];
@@ -24,38 +25,41 @@ export type LandingPage = {
 export const landingPages: LandingPage[] = [
   {
     slug: "brass-hose-connectors-manufacturer",
-    updatedAt: "2026-10-20",
-    eyebrow: "Garden hose connector factory sourcing",
-    title: "OEM Brass Garden Hose Connectors: Factory Sourcing Guide",
-    seoTitle: "OEM Brass Garden Hose Connector Sourcing Guide",
-    description: "Source OEM brass garden hose connectors from Cixi Linhao. Compare quick connectors, adapters and reel fittings; specify threads, brass grade and packaging.",
-    lead: "Build a garden hose connector range with Cixi Linhao Metal Product Co., Ltd. Use the model guide to choose the connection job, then send drawings or samples for custom brass fittings. Your manufacturing brief should define both mating interfaces, brass grade, seal, inspection criteria and OEM packaging.",
+    updatedAt: "2026-12-13",
+    eyebrow: "OEM brass hose connectors",
+    title: "Brass Garden Hose Connector Manufacturer",
+    seoTitle: "Brass Garden Hose Connector Manufacturer | OEM",
+    description: "Source custom brass garden hose connectors from Cixi Linhao. Compare male and female hose ends, adapters and quick connectors, then request a quote by drawing.",
+    lead: "Cixi Linhao Metal Product Co., Ltd. manufactures custom brass garden hose connectors from drawings or samples. Choose a hose end, threaded adapter or quick connector below, then send the parts it needs to fit and your order quantity.",
     image: "/images/products/brass-connectors.webp",
-    productSlugs: ["brass-connector-set-3601", "brass-quick-connector-3603", "brass-water-stop-connector-3604z", "brass-90-degree-elbow-3638", "brass-double-male-connector-3641", "hose-reel-brass-swivel"],
+    productSlugs: ["brass-male-connector-3652a", "brass-female-connector-3681", "brass-double-male-connector-3641", "brass-double-female-connector-3642", "brass-quick-connector-3603", "brass-water-stop-connector-3604z"],
     benefits: [
-      { title: "Define the garden hose assembly", text: "Choose connectors by their function in your equipment or assortment: accessory changes, thread adaptation, hose joining or reel inlet rotation. Identify the parts that must fit together." },
-      { title: "Review the custom fitting with the manufacturer", text: "Send drawings or mating samples. Confirm thread form and gender at each end, brass material, critical dimensions and sealing requirements before agreeing the sample specification." },
-      { title: "Approve the OEM supply specification", text: "Record the approved sample, inspection criteria, product marking and packaging artwork. The quotation should confirm tooling, model-specific MOQ, sample cost and delivery timing." },
+      { title: "Identify both mating parts", text: "Photograph each end beside a scale or send a dimensioned drawing. Mark what attaches to the hose and what connects to the tap, reel or tool." },
+      { title: "Agree on a sample", text: "Specify the exact thread form, brass grade, seal material and packaging. Define the fit and leak checks to run with your mating parts before sample approval." },
+      { title: "Compare production quotes", text: "Ask for tooling and sample costs separately from the unit price. Confirm the minimum order, inspection plan and lead time for each model and quantity." },
     ],
-    specificationPoints: ["Target market and connection standard", "Required nominal size, exact thread form and water-stop function", "Brass grade, finish and seal material to confirm", "Individual, set or retail-ready packaging", "Expected quantity and delivery timing"],
+    specificationPoints: ["Drawing revision or sample reference and target market", "End A and B: thread standard, size, male or female and sealing face", "Hose inside and outside diameters, wall construction and retention method", "Brass grade, finish, seal and required test conditions", "Quantity per model, marking, packaging and delivery date"],
     selectionGroups: [
       {
-        need: "Quick accessory changes",
-        bestFor: "Hose-end connections that need frequent nozzle or sprinkler changes, with a water-stop option where required.",
+        need: "Fit a new hose end",
+        bestFor: "For a cut hose, choose a barb that fits the hose bore and an end that matches the tap or accessory.",
+        productSlugs: ["brass-male-connector-3652a", "brass-female-connector-3681", "brass-female-connector-3682"],
+        confirm: "LH-3652A is a male hose barb. LH-3681 and LH-3682 are female hose barbs. Check the hose dimensions and retention method separately from the thread.",
+        categoryLink: { href: "/products/categories/brass-hose-couplings", label: "Compare hose couplings and repair ends" },
+      },
+      {
+        need: "Join threaded fittings",
+        bestFor: "For two female ends, consider a double male adapter. For two male ends, consider a double female adapter.",
+        productSlugs: ["brass-double-male-connector-3641", "brass-double-female-connector-3642", "brass-female-connector-3656"],
+        confirm: "LH-3641 is double male. LH-3642 and LH-3656 are double female. Check the standard, pitch and seal at both ends, even when the sizes match.",
+        categoryLink: { href: "/products/categories/brass-hose-adapters", label: "Compare threaded hose adapters" },
+      },
+      {
+        need: "Change tools frequently",
+        bestFor: "For switching between a nozzle and a sprinkler, specify the plug and socket as a pair.",
         productSlugs: ["brass-quick-connector-3603", "brass-quick-connector-3604", "brass-water-stop-connector-3604z"],
-        confirm: "Choose the catalogue size first: LH-3603 is listed as 3/4 in, while LH-3604 and LH-3604Z are listed as 1/2 in. Confirm the connector system and exact thread form before quotation.",
-      },
-      {
-        need: "Joining, repair and size adaptation",
-        bestFor: "Joining compatible fittings, closing repair gaps or adapting between listed hose sizes.",
-        productSlugs: ["brass-double-male-connector-3641", "brass-female-connector-3656", "brass-male-connector-3652a"],
-        confirm: "LH-3641 and LH-3656 are listed as 3/4 in; LH-3652A is listed for 1/2 in to 3/4 in adaptation. Confirm male/female orientation, seal and mating component.",
-      },
-      {
-        need: "Direction changes and hose-reel inlets",
-        bestFor: "Right-angle routing where a straight fitting would create a sharp bend or interfere with a reel assembly.",
-        productSlugs: ["brass-90-degree-elbow-3638", "brass-elbow-connector-3639", "hose-reel-brass-swivel"],
-        confirm: "LH-3638 and LH-3639 are listed as 3/4 in elbow options. The LH-HRS Series adds a 360-degree rotating elbow for hose-reel inlet assemblies; confirm installation dimensions and seals.",
+        confirm: "LH-3603 is listed as 3/4 in. LH-3604 and the water-stop LH-3604Z are listed as 1/2 in. Verify the mating profile with the actual tool.",
+        categoryLink: { href: "/products/categories/brass-quick-connectors", label: "Compare quick connectors" },
       },
     ],
     resourceLink: {
@@ -64,11 +68,10 @@ export const landingPages: LandingPage[] = [
       text: "Use the checklist to review thread matching, washers, assembly and leak-test expectations before approving a connector range.",
     },
     faqs: [
-      { question: "How do I order custom brass garden hose connectors from the factory?", answer: "Start with an LH model reference or your drawing and sample. Specify both mating interfaces, material grade, finish, quantity and target market. Cixi Linhao reviews feasibility and sample requirements; production follows the approved specification. See the manufacturing capabilities page for the complete custom fitting checklist." },
-      { question: "Which brass hose connector types can I source?", answer: "The current range includes quick connectors, male and female adapters, water-stop connectors, elbows, double-ended connectors, hose caps and related hose-end components." },
-      { question: "Which connector sizes are shown in the current catalogue?", answer: "Depending on the model, the current LH range lists 1/2 in, 5/8 in to 3/4 in, 3/4 in and 3/4 in to 1 in configurations. These are catalogue nominal sizes, not a universal compatibility claim; confirm the exact thread form, mating component and seal before ordering." },
-      { question: "Can I request a mixed brass connector program?", answer: "Yes. Send a list of required types, reference photos or a target assortment. We can help organise the enquiry around compatible connection options and packaging." },
-      { question: "Do you show prices online?", answer: "No. CIXI LINHAO is a B2B enquiry website. A quotation depends on the selected configuration, packaging and quantity." },
+      { question: "What should I send a male threaded hose connector supplier?", answer: "Identify the female part it must fit and provide its thread designation, size and sealing face. For a hose barb on the other end, add the hose bore, outside diameter and clamp or ferrule details. Include a drawing or sample and the quantity per size." },
+      { question: "Does a 3/4-inch catalogue size guarantee a fit?", answer: "No. A nominal size is not a universal compatibility claim. Check whether it refers to the hose or a threaded end. A quick connector also needs a matching plug profile and locking mechanism." },
+      { question: "Should I specify an elbow or a swivel for a hose reel?", answer: "Consider the LH-3638 elbow for a change in direction. If the inlet must rotate, review the LH-HRS Series hose reel brass swivel. Send the installation envelope and mating parts so the seal and clearance can be checked." },
+      { question: "Can I quote several connector models together?", answer: "Yes. List the model or drawing number, quantity and packaging for each item. Mark which plugs, sockets and accessories must work together so the sample review covers the complete assembly." },
     ],
   },
   {
