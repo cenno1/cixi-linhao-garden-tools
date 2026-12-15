@@ -1,12 +1,24 @@
 import { TrackedWhatsAppLink } from "./TrackedWhatsAppLink";
 
-export function WhatsAppFloat() {
+function whatsAppHref(message: string) {
   const number = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "8615088452259";
-  const text = encodeURIComponent("Hello Cixi Linhao, I would like to discuss a brass or aluminum valve or hose fitting.");
+  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+}
+
+export function ProductWhatsAppLink({ reference }: { reference: string }) {
+  return (
+    <TrackedWhatsAppLink className="button" placement="product_overview"
+      href={whatsAppHref(`Hello Cixi Linhao, I would like to check compatibility for ${reference}.`)}>
+      WhatsApp
+    </TrackedWhatsAppLink>
+  );
+}
+
+export function WhatsAppFloat() {
   return (
     <TrackedWhatsAppLink
       className="whatsapp-float"
-      href={`https://wa.me/${number}?text=${text}`}
+      href={whatsAppHref("Hello Cixi Linhao, I would like to discuss a brass or aluminum valve or hose fitting.")}
       ariaLabel="Chat with CIXI LINHAO on WhatsApp"
       placement="floating_button"
     >

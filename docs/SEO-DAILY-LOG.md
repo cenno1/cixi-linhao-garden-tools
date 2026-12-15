@@ -2,6 +2,14 @@
 
 This log is updated by the daily SEO growth loop. Do not invent unavailable metrics; use `N/A` and state the missing source.
 
+## 2026-12-15 — LH-3604Z: identifying a water-stop socket and choosing the right end
+
+- Manual product update on the same code tree as origin/main 0db466c. Kept /products/brass-water-stop-connector-3604z, its indexability and category links. Revised this SKU's copy, gallery, quote reference, WhatsApp placement and FAQ. The catalogue on p. 17 gives brass, a 1/2-inch nominal size and water-stop configuration, not a thread standard or operating limits.
+- The owner confirmed commercial use of all three images and the video footage, and identified both the white-background and blue-hose photos as LH-3604Z. The side-by-side image illustrates two socket types, not an identification of LH-3604. Original PNG files preserved with English labels in HTML.
+- The silent 25.33 s assembly clip shows a yellow hose, tap adapter and connection, not a nozzle-release test or proof of a particular SKU. Audio removed; the 760 decoded frames match the supplied video. On-demand playback with poster and timed text. First publication date unknown; no guessed video upload date, test claims, pressure, flow, compatibility or MOQ.
+- Local verification finished Dec 16: webpack build (142 pages), TypeScript, scoped ESLint, 39 automated checks and four HTTP regression tests passed. At 375 and 1366 px: working installation jump, playback and correct quote prefill; no inquiry sent. Photos/poster returned 200 and MP4 range request returned 206. Unrelated local homepage prefetch 404 for custom-brass-fittings-cnc-hero.png: existing unstaged deletion, file still in main and excluded from this change.
+- No deployment, indexing request or performance claim. Next evidence: continuous footage of flow, nozzle removal and reconnection with the same supply setting, plus a dimensioned drawing.
+
 ## 2026-12-13 — US model selection: quick connects, shut-offs and splitters
 
 - Manual update on production baseline 5f4b336. Semrush Keyword Overview → Bulk Analysis, US, 50 distinct candidate phrases. 49 had volume, 39 had KD. 26 had US monthly volume >= 100 and KD < 30%; 21 of those had a commercial or transactional tag. A screened term does not establish catalogue fit. Do not add search volumes of near-synonyms or treat them as visits. No matched monthly trend, AI citation or lead data.
