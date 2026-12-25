@@ -10,12 +10,12 @@ const latestDate = (itemDate: string | undefined, templateDate: string) =>
   itemDate && itemDate > templateDate ? itemDate : templateDate;
 
 const corePages = [
-  { path: "", lastModified: "2026-10-20", changeFrequency: "weekly" as const, priority: 1 },
+  { path: "", lastModified: "2026-12-25", changeFrequency: "weekly" as const, priority: 1 },
   { path: "/products", lastModified: "2026-10-20", changeFrequency: "weekly" as const, priority: 0.9 },
   { path: "/products/materials/aluminum", lastModified: "2026-10-04", changeFrequency: "monthly" as const, priority: 0.85 },
   { path: "/capabilities", lastModified: "2026-11-09", changeFrequency: "monthly" as const, priority: 0.9 },
   { path: "/about", lastModified: "2026-11-19", changeFrequency: "monthly" as const, priority: 0.7 },
-  { path: "/resources", lastModified: "2026-12-13", changeFrequency: "weekly" as const, priority: 0.8 },
+  { path: "/resources", lastModified: "2026-12-25", changeFrequency: "weekly" as const, priority: 0.8 },
   { path: "/contact", lastModified: "2026-10-20", changeFrequency: "monthly" as const, priority: 0.8 },
 ];
 

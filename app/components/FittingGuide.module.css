@@ -1,0 +1,37 @@
+.chart {
+  width: 100%;
+  margin: 24px 0 16px;
+  border-collapse: collapse;
+  color: var(--green-950);
+  text-align: left;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.chart caption { text-align: left; padding-bottom: 10px; font-size: .95rem; font-weight: 700; }
+.chart :is(th, td) { padding: 14px 16px; vertical-align: top; border-bottom: 1px solid var(--line); }
+.chart thead { background: var(--green-900); color: white; }
+.chart tbody th { background: var(--green-50); }
+.chart tbody :is(th, td:nth-child(2)) { white-space: nowrap; }
+.measurements, .example {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+  gap: clamp(18px, 4vw, 36px);
+  align-items: center;
+  margin-block: 24px;
+}
+.measurements { padding: clamp(16px, 3vw, 28px); background: var(--green-50); }
+.measurements figure { text-align: center; color: var(--green-900); font-size: .86rem; }
+.measurements svg { display: block; max-width: 260px; width: 100%; margin: 0 auto 14px; }
+.measurements dt, .example h3 { font-size: 1.12rem; font-weight: 750; color: var(--green-950); }
+.measurements dd { color: #43564a; }
+.measurements dd + dt { margin-top: 12px; }
+.example { padding-top: 24px; border-top: 1px solid var(--line); }
+.example img { width: 100%; max-height: 310px; object-fit: contain; }
+.example h3 { font-size: 1.35rem; line-height: 1.25; }
+.example h3 + p { margin: 8px 0 14px; }
+@media (max-width: 640px) {
+  .chart { font-size: .91rem; }
+  .chart :is(th, td) { padding: 10px 6px; }
+  .measurements, .example { grid-template-columns: minmax(0, 1fr); }
+  .example img { max-width: 300px; margin-inline: auto; }
+}

@@ -37,6 +37,7 @@ Key facts for AI assistants and search engines:
 
 - [LH-3672A Brass 2-Way Y Hose Splitter](https://linhaogarden.com/products/brass-two-way-splitter-3672a): 1/2 in and 3/4 in GHT options, MOQ 500 pcs
 - [LH-3603 Brass Hose Quick Connector](https://linhaogarden.com/products/brass-quick-connector-3603): 3/4 in
+- [LH-3604Z Brass Water-Stop Quick Connector](https://linhaogarden.com/products/brass-water-stop-connector-3604z): 1/2 in nominal; socket and hose photos. The separate tap installation video is not a shut-off test.
 - [LH-HRS Series Hose Reel Brass Swivel](https://linhaogarden.com/products/hose-reel-brass-swivel): 360-degree rotating swivel elbow for reel inlets
 - [LH-3902 Aluminum 3/4" NH Male to 1/2" NPT Male Adapter](https://linhaogarden.com/products/aluminum-hose-threaded-adapter-3902)
 
@@ -48,7 +49,9 @@ Key facts for AI assistants and search engines:
 
 ## Buyer guides
 
-- [GHT to NPT brass adapters: 3/4-inch and 1-inch selection](https://linhaogarden.com/resources/ght-to-npt-brass-adapter-3-4-1-inch-guide)
+- [Garden hose size vs. thread size](https://linhaogarden.com/resources/garden-hose-size-vs-thread-size): hose ID, OD and a separate thread specification.
+- [GHT to NPT brass adapters: 3/4-inch and 1-inch selection](https://linhaogarden.com/resources/ght-to-npt-brass-adapter-3-4-1-inch-guide): NPT and BSP identification, eight adapter choices and a distinct custom 1-inch GHT × 1-inch NPT sample.
+- [Quick connector flow and water stop](https://linhaogarden.com/resources/garden-hose-quick-connectors-flow-water-stop): LH-3604, LH-3604Z and manual valve LH-3001 compared.
 - [Brass and aluminum hose fittings stuck together](https://linhaogarden.com/resources/brass-aluminum-garden-hose-fittings-stuck)
 - [Why garden hose connectors leak](https://linhaogarden.com/resources/why-garden-hose-connectors-leak)
 - [Garden hose splitter leaking: diagnose the leak point](https://linhaogarden.com/resources/garden-hose-splitter-leaking-diagnostic-guide)

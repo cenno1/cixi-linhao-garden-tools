@@ -1,0 +1,28 @@
+.navigation > nav {
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: 12px;
+}
+
+.navigation > a {
+  flex-shrink: 0;
+}
+
+@media (min-width: 821px) and (max-width: 1120px) {
+  header .navigation {
+    gap: 16px;
+  }
+
+  .navigation > nav {
+    max-width: 29rem;
+    column-gap: 14px;
+  }
+}
+
+@media (max-width: 820px) {
+  .navigation details nav {
+    max-height: calc(100dvh - 76px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}

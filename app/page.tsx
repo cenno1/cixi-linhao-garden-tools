@@ -1,7 +1,9 @@
 /* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
+import { GuideLinks } from "./components/GuideLinks";
 import { InquiryForm } from "./components/InquiryForm";
 import { WhatsAppFloat } from "./components/WhatsAppFloat";
 import { products } from "./data/products";
@@ -269,16 +271,14 @@ export default function Home() {
               <h2>Source garden hose connectors from a custom brass fittings manufacturer.</h2>
               <p>Plan a distributor range or develop a fitting for your own watering equipment. Start with the connection job: quick accessory changes, thread adaptation, hose repair, two-line watering or a hose-reel inlet.</p>
               <ul className="feature-list"><li>Review both mating connections and the sealing arrangement</li><li>Define brass grade, dimensions and required finish</li><li>Approve sample, inspection and OEM packaging requirements</li></ul>
-              <a className="button button-gold" href="/solutions/brass-hose-connectors-manufacturer">View the Garden Hose Connector Sourcing Guide</a>
+              <Link prefetch={false} className="button button-gold" href="/solutions/brass-hose-connectors-manufacturer">View the Garden Hose Connector Sourcing Guide</Link>
             </div>
           </div>
         </section>
 
-        
-
         <section className="section bestseller-section">
           <div className="container">
-            <div className="section-heading split-heading"><div><span className="eyebrow">Buyer starting points</span><h2>Fitting references for custom enquiries</h2></div><a className="text-link" href="/products">View all products <span>→</span></a></div>
+            <div className="section-heading split-heading"><div><span className="eyebrow">Buyer starting points</span><h2>Fitting references for custom enquiries</h2></div><Link prefetch={false} className="text-link" href="/products">View all products <span>→</span></Link></div>
             <div className="mini-product-grid">
               {products.filter((product) => ["LH-3672A", "LH-3603", "LH-3902"].includes(product.code) || product.slug === "hose-reel-brass-swivel").map((product) => (
                 <article key={product.slug}>
@@ -296,6 +296,19 @@ export default function Home() {
             <div><span className="eyebrow eyebrow-light">Built for buyer confidence</span><h2>Clear specifications. Practical customization. Accountable follow-up.</h2></div>
             <div className="quality-points"><span>Material confirmation</span><span>Fit & function checks</span><span>Packaging validation</span><span>Shipment documentation</span></div>
             <a className="button button-light" href="/about#quality">See our approach</a>
+          </div>
+        </section>
+
+        <section className="section">
+          <div className="container">
+            <div className="section-heading split-heading">
+              <div>
+                <span className="eyebrow">Fitting selection</span>
+                <h2>Which connection do you need?</h2>
+              </div>
+              <Link prefetch={false} className="text-link" href="/resources">All buyer guides <span aria-hidden="true">→</span></Link>
+            </div>
+            <GuideLinks />
           </div>
         </section>
 

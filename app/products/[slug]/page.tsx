@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Footer } from "../../components/Footer";
 import { Header } from "../../components/Header";
+import { WaterStopOverview } from "../../components/WaterStopOverview";
 import { WhatsAppFloat } from "../../components/WhatsAppFloat";
 import { products } from "../../data/products";
 import { getBrassSeoCategoryByName } from "../../data/brass-seo-categories";
@@ -32,6 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = products.find((item) => item.slug === slug);
   if (!product) return {};
   const description = product.seoDescription || clipDescription(`${product.code} ${product.name}. ${product.summary} Send a drawing or sample for an OEM quote.`);
+  const socialTitle = `${product.name} | ${product.code}`;
   return {
     // Drop the brand suffix when it would push the generated title past ~60 characters.
     title: product.seoTitle || (`${product.name} | ${product.code} | LINHAO`.length > 60 ? { absolute: `${product.name} | ${product.code}` } : `${product.name} | ${product.code}`),
@@ -42,7 +45,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     robots: product.indexable
       ? { index: true, follow: true }
       : { index: false, follow: true },
-    openGraph: { title: `${product.name} | ${product.code}`, description, url: `/products/${slug}`, images: [{ url: product.image, alt: product.name }] },
+    openGraph: { title: socialTitle, description, url: `/products/${slug}`, images: [{ url: product.image, alt: product.name }] },
+    twitter: { card: "summary_large_image", title: socialTitle, description, images: [product.image] },
   };
 }
 
@@ -51,6 +55,7 @@ export default async function ProductDetailPage({ params }: Props) {
   const product = products.find((item) => item.slug === slug);
   if (!product) notFound();
   const category = product.brassCategory ? getBrassSeoCategoryByName(product.brassCategory) : undefined;
+  const showWaterStopOverview = product.code === "LH-3604Z";
   const related = products.filter((item) => item.code !== product.code && item.family === product.family && item.material === product.material).sort((a, b) => Number(Boolean(b.indexable)) - Number(Boolean(a.indexable))).slice(0, 4);
   const faqs = product.faqs || [
     { question: "Which thread standard fits this model?", answer: product.threadSpecification || "The source catalogue gives a nominal size but does not identify the thread standard. Send a mating part or thread drawing so we can confirm it." },
@@ -68,6 +73,19 @@ export default async function ProductDetailPage({ params }: Props) {
     ["Seal, pressure and certification", "Confirm for the intended application; no value stated in the catalogue"],
     ["MOQ and packaging", product.code === "LH-3672A" ? "MOQ 500 pcs; samples available. Confirm packaging." : "Confirm quantity and packaging for quotation"],
   ];
+  // Mark up only visible, model-specific answers. Do not repeat generic catalogue FAQs.
+  const modelQuestions = product.faqs?.filter(({ question, answer }) =>
+    question.includes(product.code) || answer.includes(product.code)
+  );
+  const faqSchema = product.indexable && modelQuestions?.length ? {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: modelQuestions.map(({ question, answer }) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: { "@type": "Answer", text: answer },
+    })),
+  } : null;
   const breadcrumbs = {
     "@context": "https://schema.org", "@type": "BreadcrumbList",
     itemListElement: [
@@ -80,10 +98,11 @@ export default async function ProductDetailPage({ params }: Props) {
     <Header />
     <main>
       <section className="product-detail-hero"><div className="container">
-        <div className="breadcrumb-trail"><a className="breadcrumb" href="/products">Valves &amp; Hose Fittings</a>{category && <a className="breadcrumb" href={`/products/categories/${category.slug}`}>{category.label}</a>}</div>
+        <div className="breadcrumb-trail"><Link className="breadcrumb" prefetch={false} href="/products">Valves &amp; Hose Fittings</Link>{category && <Link className="breadcrumb" prefetch={false} href={`/products/categories/${category.slug}`}>{category.label}</Link>}</div>
         <span className="eyebrow eyebrow-light">{product.material || "Brass"} · {product.family || "Hose reel fitting"}</span>
         <h1>{product.name}</h1><p>{product.code} · {product.summary}</p>
       </div></section>
+      {showWaterStopOverview ? <WaterStopOverview product={product} /> :
       <section className="section"><div className="container product-detail-grid">
         <div className="product-detail-gallery" aria-label={`${product.name} product views`}>
           {images.map((image, index) => <figure className={`product-view-card${index === 0 ? " product-view-card--primary" : ""}`} key={image.src}>
@@ -103,7 +122,7 @@ export default async function ProductDetailPage({ params }: Props) {
           </ul>
           <a className="button" rel="nofollow" href={`/contact?product=${encodeURIComponent(`${product.code} ${product.name}`)}#quote-form`}>Send Drawing for Review</a>
         </div>
-      </div></section>
+      </div></section>}
       <section className="section product-engineering"><div className="container">
         <div className="section-heading split-heading"><div><span className="eyebrow">Catalogue and quotation fields</span><h2>Specifications</h2></div><p>Nominal catalogue sizes do not establish interchangeability. Confirm each mating thread, tolerance and seal against your drawing or sample.</p></div>
         <div className="engineering-spec-table-wrap"><table className="engineering-spec-table"><thead><tr><th scope="col">Field</th><th scope="col">Verified reference / action</th></tr></thead><tbody>
@@ -120,7 +139,8 @@ export default async function ProductDetailPage({ params }: Props) {
       <section className="section section-soft"><div className="container"><div className="section-heading"><span className="eyebrow">Related reference models</span><h2>Compare the same product family</h2></div><div className="related-products">{related.map((item) => <a href={`/products/${item.slug}`} key={item.code}><Image src={item.image} alt={item.name} width={620} height={420} sizes="(max-width: 820px) 100vw, 25vw" /><span>{item.code} · {item.material}</span><h3>{item.name}</h3></a>)}</div></div></section>
       <section className="section"><div className="container product-faq"><span className="eyebrow">Before quotation</span><h2>{product.code} procurement questions</h2>{faqs.map((faq) => <details key={faq.question}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</div></section>
     </main>
-    <Footer /><WhatsAppFloat />
+    <Footer />{!showWaterStopOverview && <WhatsAppFloat />}
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }} />
+    {faqSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }} />}
   </>;
 }

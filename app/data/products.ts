@@ -435,6 +435,20 @@ export const products: Product[] = [
       summary: `${row.code}: ${row.size} ${row.material.toLowerCase()} ${singularFamily[row.family].toLowerCase()}.${row.detail ? ` ${row.detail}.` : ""} ${row.thread ? `Listed connection: ${row.thread}.` : "Confirm the thread standard and mating components before ordering."}`,
       features: [`Material: ${row.material}`, `Catalogue nominal size: ${row.size}`, ...(row.detail ? [row.detail] : [])],
       applications: [row.family.includes("Splitter") ? "Garden hose water distribution" : "Garden hose connection and assembly", "B2B sourcing and specification-led projects"],
+      ...(row.code === "LH-3604Z" ? {
+        name: "Brass Garden Hose Quick Connect with Water Stop",
+        image: "/images/products/lh-3604z-brass-quick-connector.png",
+        updatedAt: "2026-12-15",
+        seoTitle: "1/2″ Brass Water-Stop Hose Quick Connect | LH-3604Z",
+        seoDescription: "See the LH-3604Z brass quick connector on a hose, compare open and water-stop sockets, and check the 1/2-inch nominal size against your nozzle before ordering.",
+        summary: "A 1/2-inch nominal brass connector for the nozzle end of a garden hose. The internal valve is designed to stop flow when you remove a compatible nozzle.",
+        selectionNote: "Choose LH-3604Z if you change spray tools at the hose end. For a sample review, send the hose inside and outside diameters, a side view of the nozzle plug and its insertion length. Check that the plug opens the valve fully, then check shut-off after release at the agreed supply pressure.",
+        faqs: [
+          { question: "Is LH-3604Z interchangeable with LH-3604?", answer: "Both have a 1/2-inch nominal size. Only LH-3604Z is listed as a water-stop connector. Check the plug profile, locking groove and insertion depth against the socket before substituting either model." },
+          { question: "Does 1/2 inch mean a 1/2-inch pipe thread?", answer: "No thread standard is specified for LH-3604Z. The 1/2-inch designation alone does not identify GHT, BSP or NPT. Specify any threaded tap adapter separately from the hose-end connector." },
+          { question: "How should we compare water flow with and without a stop valve?", answer: "Use the same hose, compatible nozzle and supply pressure for both samples. Compare the volume collected over the same interval, then record any water released after disconnection separately. No flow or leakage rating is stated for this model." },
+        ],
+      } : {}),
       ...(row.code === "LH-3672A" && previous ? {
         updatedAt: "2026-10-04",
         summary: "A plain brass Y fitting for splitting one compatible water inlet into two hose lines. 1/2 in and 3/4 in GHT options; MOQ 500 pcs; samples available. No individual outlet shut-off valves.",

@@ -45,14 +45,14 @@ test("only changed URLs gain the sample revision date; original publication and 
   const sitemap = read(built + "/sitemap.xml.body");
   for (const path of [categoryPath, guidePath]) {
     const entry = sitemap.split("</url>").find(x => x.includes("https://linhaogarden.com" + path + "</loc>"));
-    const revision = path === guidePath ? "2026-12-13" : "2026-12-09";
+    const revision = path === guidePath ? "2026-12-25" : "2026-12-09";
     assert.ok(entry.includes(`<lastmod>${revision}</lastmod>`));
   }
-  const unchangedHome = sitemap.split("</url>").find(x => x.includes("https://linhaogarden.com</loc>"));
-  assert.ok(unchangedHome.includes("<lastmod>2026-10-20</lastmod>"));
+  const home = sitemap.split("</url>").find(x => x.includes("https://linhaogarden.com</loc>"));
+  assert.ok(home.includes("<lastmod>2026-12-25</lastmod>"));
   assert.ok(html.includes('rel="canonical" href="https://linhaogarden.com' + categoryPath + '"'));
   assert.equal((html.match(/<h1[ >]/g) || []).length, 1);
   assert.match(guide, /"datePublished":"2026-10-26"/);
-  assert.match(guide, /"dateModified":"2026-12-13"/);
+  assert.match(guide, /"dateModified":"2026-12-25"/);
   assert.doesNotMatch(read(built + "/products/categories/brass-quick-connectors.html"), /id="custom-1-inch-ght-npt-sample"/);
 });
