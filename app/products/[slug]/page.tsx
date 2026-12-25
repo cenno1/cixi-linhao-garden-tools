@@ -34,6 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = products.find((item) => item.slug === slug);
   if (!product) return {};
   const description = product.seoDescription || clipDescription(`${product.code} ${product.name}. ${product.summary} Send a drawing or sample for an OEM quote.`);
+  const socialTitle = `${product.name} | ${product.code}`;
   return {
     // Drop the brand suffix when it would push the generated title past ~60 characters.
     title: product.seoTitle || (`${product.name} | ${product.code} | LINHAO`.length > 60 ? { absolute: `${product.name} | ${product.code}` } : `${product.name} | ${product.code}`),
@@ -44,7 +45,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     robots: product.indexable
       ? { index: true, follow: true }
       : { index: false, follow: true },
-    openGraph: { title: `${product.name} | ${product.code}`, description, url: `/products/${slug}`, images: [{ url: product.image, alt: product.name }] },
+    openGraph: { title: socialTitle, description, url: `/products/${slug}`, images: [{ url: product.image, alt: product.name }] },
+    twitter: { card: "summary_large_image", title: socialTitle, description, images: [product.image] },
   };
 }
 
@@ -71,6 +73,19 @@ export default async function ProductDetailPage({ params }: Props) {
     ["Seal, pressure and certification", "Confirm for the intended application; no value stated in the catalogue"],
     ["MOQ and packaging", product.code === "LH-3672A" ? "MOQ 500 pcs; samples available. Confirm packaging." : "Confirm quantity and packaging for quotation"],
   ];
+  // Mark up only visible, model-specific answers. Do not repeat generic catalogue FAQs.
+  const modelQuestions = product.faqs?.filter(({ question, answer }) =>
+    question.includes(product.code) || answer.includes(product.code)
+  );
+  const faqSchema = product.indexable && modelQuestions?.length ? {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: modelQuestions.map(({ question, answer }) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: { "@type": "Answer", text: answer },
+    })),
+  } : null;
   const breadcrumbs = {
     "@context": "https://schema.org", "@type": "BreadcrumbList",
     itemListElement: [
@@ -126,5 +141,6 @@ export default async function ProductDetailPage({ params }: Props) {
     </main>
     <Footer />{!showWaterStopOverview && <WhatsAppFloat />}
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }} />
+    {faqSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }} />}
   </>;
 }

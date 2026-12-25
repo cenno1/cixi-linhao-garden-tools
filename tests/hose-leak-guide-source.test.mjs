@@ -14,7 +14,7 @@ test("hose leak guide uses catalogue-backed models and explicit compatibility li
     assert.ok(blogsSource.includes(slug), `Missing guide product ${slug}`);
   }
   assert.match(blogsSource, /do not by themselves confirm compatibility/i);
-  assert.match(blogsSource, /confirm the actual mating parts/i);
+  assert.match(resourceSource, /confirm the actual mating parts/i);
   assert.match(blogsSource, /\/solutions\/brass-hose-connectors-manufacturer/);
   assert.match(blogsSource, /updatedAt: "2026-08-26"/);
 });

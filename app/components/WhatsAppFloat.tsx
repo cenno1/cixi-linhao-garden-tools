@@ -5,9 +5,9 @@ function whatsAppHref(message: string) {
   return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 }
 
-export function ProductWhatsAppLink({ reference }: { reference: string }) {
+export function ProductWhatsAppLink({ reference, placement = "product_overview" }: { reference: string; placement?: string }) {
   return (
-    <TrackedWhatsAppLink className="button" placement="product_overview"
+    <TrackedWhatsAppLink className="button" placement={placement}
       href={whatsAppHref(`Hello Cixi Linhao, I would like to check compatibility for ${reference}.`)}>
       WhatsApp
     </TrackedWhatsAppLink>

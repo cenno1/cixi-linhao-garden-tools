@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
+import styles from "./Header.module.css";
 
 const navItems = [
   ["Products", "/products"],
@@ -7,6 +8,7 @@ const navItems = [
   ["Capabilities", "/capabilities"],
   ["Quality", "/about#quality"],
   ["Applications", "/products#applications"],
+  ["Buyer Guides", "/resources"],
   ["About", "/about"],
 ] as const;
 
@@ -19,7 +21,7 @@ export function Header() {
           <a href="/contact">Send a drawing or sample</a>
         </div>
       </div>
-      <div className="container nav-shell">
+      <div className={`container nav-shell ${styles.navigation}`}>
         <Link className="brand" href="/" aria-label="CIXI LINHAO home">
           <img src="/images/cixi-linhao-logo.png" alt="CIXI LINHAO" />
         </Link>

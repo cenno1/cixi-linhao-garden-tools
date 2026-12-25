@@ -20,12 +20,42 @@ export type BlogPost = {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "garden-hose-size-vs-thread-size",
+    title: "Garden Hose Size vs. Thread Size: What to Measure",
+    seoTitle: "Garden Hose Size vs. Thread Size: ID, OD & GHT",
+    description: "A 5/8-inch garden hose can have a 3/4-inch GHT fitting. See where to measure the hose and what to check before ordering a brass connector or adapter.",
+    topic: "Hose fitting dimensions",
+    publishedAt: "2026-12-25",
+    sections: [
+      {
+        heading: "What if I only have a finished hose?",
+        paragraphs: [
+          "Read the printing on the hose and look up the model. If a crimped end hides the bore, leave it in place. A measurement through the metal insert tells you the insert opening, not the hose ID.",
+          "For a replacement that screws onto the existing end, send a side view of the threads and a straight-on view of the sealing face. For a new hose assembly, include the hose data sheet or an unassembled offcut as well.",
+        ],
+      },
+      {
+        heading: "What should go on the purchase drawing?",
+        paragraphs: [
+          "Example request: “We need a brass hose end for a 5/8-inch ID hose. Hose OD: see attached data sheet. The part must screw onto our existing male 3/4-inch GHT tap. Please review a female swivel with a washer against the enclosed tap drawing.”",
+          "Add the quantity, target market, service conditions and any required minimum flow passage. If a dimension is unknown, mark it for review. Do not copy an outside diameter from a different hose with the same ID.",
+        ],
+      },
+    ],
+    sources: [
+      { label: "Dixon: standard hose shanks with male GHT", href: "https://dixonvalve.com/en/products/standard-shank-ght-male/5900812clf", note: "The product family table separates hose ID from thread size. The examples above describe that sizing convention, not LINHAO stock." },
+      { label: "ELEY: 5/8-inch polyurethane garden hose", href: "https://www.eleyhosereels.com/products/5-8-polyurethane-garden-hose", note: "A finished hose example with separate inside diameter, outside diameter and garden hose thread specifications." },
+      { label: "Swagelok: identifying thread size and pitch", href: "https://www.swagelok.com/en/blog/fittings-identifying-thread-size-pitch", note: "How to use a caliper and pitch gauge to distinguish straight and tapered threads." },
+    ],
+  },
+  {
     slug: "garden-hose-quick-connectors-flow-water-stop",
     title: "Do Garden Hose Quick Connectors Restrict Water Flow?",
     seoTitle: "Hose Quick Connectors: Flow and Water-Stop Guide",
-    description: "Compare open-flow and water-stop garden hose quick connectors. Check bore size, mating compatibility and sample-test requirements before an OEM order.",
+    description: "Compare a standard quick connector, a water-stop socket and a manual shut-off valve. See LH-3604Z on a hose and learn how to check flow with your nozzle.",
     topic: "Quick connector flow and compatibility",
     publishedAt: "2026-12-09",
+    updatedAt: "2026-12-25",
     commercialLink: {
       href: "/products/categories/brass-quick-connectors",
       label: "Compare brass quick connectors for your OEM assembly",
@@ -33,17 +63,8 @@ export const blogPosts: BlogPost[] = [
     },
     sections: [
       {
-        heading: "Quick answer: nominal size is not a flow rating",
-        paragraphs: ["Garden hose quick connectors can affect delivered water flow, but the amount depends on the internal passage, valve design and the complete watering system. A 3/4-inch label alone does not tell you the smallest opening through the connected pair. Compare assemblies under the same supply conditions instead of assuming that brass construction or a larger thread guarantees more flow.", "A water-stop connector automatically closes when its intended accessory is removed and opens when the correct accessory is connected. That function does not specify its connected flow rate. An open-flow connector has no automatic water-stop, but it can still introduce resistance."],
-      },
-      {
-        heading: "Three questions appearing in Reddit discussions",
-        paragraphs: ["One landscaping discussion describes long 3/4-inch hoses whose quick connectors reduce flow or occasionally stop delivery. A gardening discussion asks what the flow-stop feature actually does. A DIY discussion describes a tap that runs normally until a hose is attached. Together, they suggest a useful buying question: is the problem the passage size, a closed mechanism or an unmatched connection?", "These are community reports, not controlled tests, a popularity ranking or verified demand measurements. This guide does not endorse comments recommending removal of valve parts or leaving a hose permanently pressurized."],
-      },
-      {
-        heading: "Open-flow or water-stop: which should you specify?",
-        paragraphs: ["Choose the operating function before comparing performance. Dramm describes its 740 quick disconnect as a design without water-stop. GARDENA describes its 2814-20 as an accessory-end connector that stops water when a tool is detached and resumes delivery when it is attached. These are manufacturer-specific examples, not proof of LINHAO performance or interchangeability."],
-        bullets: ["Open-flow: consider it when automatic closure is not required. Shut off the supply and release pressure before separating an ordinary connector; do not expect the socket to stop the water.", "Water-stop: consider it for a specified accessory-change function. Confirm the mating plug opens the mechanism correctly and follow that system's instructions for changing accessories.", "Both: request performance evidence for the complete connected pair. Do not assume that every water-stop design has worse flow than every open-flow design.", "Neither function replaces a correctly specified supply shut-off or backflow protection. Do not remove safety devices or modify a valve to gain flow."],
+        heading: "Does an open socket always deliver more water?",
+        paragraphs: ["No. A narrow open socket may restrict flow more than a larger valve that opens fully. Compare the connected pairs on the same hose, with the same supply and nozzle. Dramm’s 740 and GARDENA’s 2814-20 illustrate different operating functions, not a head-to-head flow test.", "Shut off the supply and release pressure before separating an ordinary connector. Follow the manufacturer’s procedure for a water-stop system. Neither connector replaces supply isolation or backflow protection."],
       },
       {
         heading: "What does 1/2-inch or 3/4-inch actually describe?",
@@ -73,7 +94,7 @@ export const blogPosts: BlogPost[] = [
       },
     ],
     sources: [
-      { label: "Reddit: 3/4 hose quick connector recommendations", href: "https://www.reddit.com/r/landscaping/comments/1lvzimc/34_hose_quick_connector_recommendations/", note: "User-reported flow and no-water problems on long hoses; not a measured connector comparison." },
+      { label: "Reddit: 3/4 hose quick connector recommendations", href: "https://www.reddit.com/r/landscaping/comments/1lvzimc/34_hose_quick_connector_recommendations/", note: "The three discussions illustrate flow and accessory-fit questions. They are not controlled tests, a popularity ranking or verified demand measurements." },
       { label: "Reddit: What is the point of the flow-stop feature?", href: "https://www.reddit.com/r/gardening/comments/1lk768k/what_is_the_point_of_flow_stop_feature/", note: "Buyer confusion about automatic closure, accessory changes and matching pairs; comments are not operating instructions." },
       { label: "Reddit: Tap works but stops when a hose is attached", href: "https://www.reddit.com/r/diynz/comments/1fc87ex/garden_tap_works_but_stops_once_a_hose_is_attached/", note: "Diagnostic question signal; valve-removal suggestions are not endorsed." },
       { label: "ELEY: Garden hose quick-connect sets", href: "https://www.eleyhosereels.com/products/garden-hose-quick-connectors", note: "Manufacturer explanation of nominal thread size, internal passage and its own system's compatibility limits; no ELEY specification is assigned to LH products." },
@@ -146,26 +167,17 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "ght-to-npt-brass-adapter-3-4-1-inch-guide",
     title: "GHT to NPT Brass Adapters: 3/4-Inch and 1-Inch Guide",
-    seoTitle: "GHT to NPT Brass Adapters: 3/4 & 1 Inch",
-    description: "Match a 3/4-inch garden hose thread to a 3/4-inch or 1-inch NPT port. Compare eight male and female combinations and see our custom 1-inch brass adapter on video.",
+    seoTitle: "GHT to NPT Brass Adapters: 3/4″, 1″ & BSP Checks",
+    description: "Compare GHT, NPT, BSPP and BSPT threads, select the right male or female adapter ends and see a custom 1-inch GHT to 1-inch NPT brass sample.",
     topic: "Brass adapter selection",
     publishedAt: "2026-10-26",
-    updatedAt: "2026-12-13",
+    updatedAt: "2026-12-25",
     commercialLink: {
       href: "/products/categories/brass-hose-adapters",
       label: "Compare brass adapter catalogue models",
       description: "LH-3619 is listed as a female nipple adapter with a nominal 3/4-inch to 1-inch size entry. That entry does not identify the thread at either end. It is not a confirmed match for the GHT to NPT examples above.",
     },
     sections: [
-      {
-        heading: "Why won’t 3/4-inch GHT fit 3/4-inch NPT?",
-        paragraphs: ["A garden hose thread (GHT) is straight, while National Pipe Taper (NPT) is tapered. The two 3/4-inch threads also have different pitches. An adapter keeps the two standards on separate ends."],
-        bullets: [
-          "3/4-inch GHT: 11.5 threads per inch (TPI). A typical female garden hose coupling seals with a washer against the mating face.",
-          "3/4-inch NPT: 14 TPI. Matching the 3/4-inch label alone will not produce a compatible connection.",
-          "1-inch NPT: 11.5 TPI. Even though this matches the pitch of 3/4-inch GHT, the diameter and taper are different.",
-        ],
-      },
       {
         heading: 'Does "1-inch garden hose adapter" mean 1-inch NPT?',
         paragraphs: ['Not necessarily. The number may describe the hose inside diameter, a hose-barb size, a nominal pipe thread or an incompletely identified faucet outlet. A 1-inch hose barb and a 1-inch NPT thread are different interface types. Neither proves that the other end is GHT.', 'For an existing hydrant or older faucet, obtain its manufacturer and model, thread designation and dimensions. Do not remove or bypass a vacuum breaker or backflow device to make an adapter fit; use an approved connection for that equipment.'],
@@ -195,6 +207,7 @@ export const blogPosts: BlogPost[] = [
       { label: "Reddit: How to connect to a 1-inch garden hose thread spigot?", href: "https://www.reddit.com/r/askaplumber/comments/1d9k6wt/how_to_connect_to_a_1_garden_hose_thread_spigot/", note: "Illustrates ambiguous outlet identification; commenters' proposed adapters are not endorsed here." },
       { label: "LINHAO: original 1-inch GHT x 1-inch NPT custom sample photos", href: "/products/categories/brass-hose-adapters#custom-1-inch-ght-npt-sample", note: "First-hand project photographs and LINHAO-confirmed material and connection designations, supplied December 9, 2026. Not a dimensioned drawing or independent test report." },
       { label: "Dixon: Threads 101", href: "https://dixonvalve.com/en/news-and-events/news/threads-101", note: "Primary technical explanation of thread identification, taper and compatibility." },
+      { label: "Parker: Pipe Fittings and Port Adapters, thread comparison (PDF, p. 18)", href: "https://www.parker.com/content/dam/Parker-com/Literature/Instrumentation-Products-Division/Catalogs/CAT_4260_Pipe_May-2014.pdf#page=18", note: "NPT, BSPP and BSPT profiles and pitches for 3/4-inch and 1-inch sizes. The comparison does not define a custom GHT end." },
       { label: "OMEGA Engineering: National pipe thread dimensions", href: "https://sea.omega.com/techref/taper-thread.html", note: "NPT table for the 3/4-inch and 1-inch pipe sizes. These are not specifications for the custom hose thread." },
       { label: "Dixon: Male GHT × Male NPT adapter", href: "https://dixonvalve.com/en/products/508-series-garden-hose-adapter/5141212ss", note: "Manufacturer example specifies 3/4-11.5 GHT and 3/4-14 NPT separately. Its material and product ratings are not LINHAO specifications." },
     ],

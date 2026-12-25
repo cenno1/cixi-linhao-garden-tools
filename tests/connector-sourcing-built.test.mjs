@@ -109,13 +109,12 @@ test("coupling tables keep brass and aluminum models separate with original cata
   assert.doesNotMatch(content, /brass-double-male-connector-3642/);
 });
 
-test("December 13 sitemap changes cover five commercial pages, the adapter guide and the resources index", () => {
+test("five commercial pages retain their December 13 revisions after buyer guide updates", () => {
   const revised = [...built("/sitemap.xml.body").matchAll(/<url>(.*?)<\/url>/gs)]
     .filter(m => m[1].includes("<lastmod>2026-12-13</lastmod>"))
     .map(m => m[1].match(/<loc>(.*?)<\/loc>/)[1]);
   assert.deepEqual(revised.sort(), [
-    origin + couplings, origin + sourcing, origin + "/resources",
+    origin + couplings, origin + sourcing,
     ...comparisonPaths.map(path => origin + path),
-    origin + "/resources/ght-to-npt-brass-adapter-3-4-1-inch-guide",
   ].sort());
 });

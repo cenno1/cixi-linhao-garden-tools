@@ -1,4 +1,5 @@
 import Link from "next/link";
+import styles from "./FittingGuide.module.css";
 
 export const adapterGuideSlug = "ght-to-npt-brass-adapter-3-4-1-inch-guide";
 export const adapterClip = {
@@ -15,6 +16,25 @@ const mate = { female: "male", male: "female" } as const;
 export function AdapterSelectionGuide() {
   return (
     <>
+      <section id="thread-chart" aria-labelledby="thread-chart-title">
+        <span className="eyebrow">Identify the port</span>
+        <h2 id="thread-chart-title">Is it GHT, NPT or BSP?</h2>
+        <p><strong>3/4″ GHT does not fit 3/4″ NPT.</strong> The hose thread is straight and has 11.5 threads per inch (TPI). The pipe thread tapers and has 14 TPI. If you only know the size printed on the hose, <Link href="/resources/garden-hose-size-vs-thread-size" prefetch={false}>check what that size measures</Link> first.</p>
+        <table className={styles.chart}>
+          <caption>Thread identification for hose and pipe adapters</caption>
+          <thead><tr><th scope="col">Thread</th><th scope="col">TPI</th><th scope="col">What to check</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">3/4″ GHT</th><td>11.5</td><td>Straight garden hose thread. Check the washer and flat mating face.</td></tr>
+            <tr><th scope="row">3/4″ NPT</th><td>14</td><td>Tapered pipe thread, 60° profile. Confirm the port calls for NPT.</td></tr>
+            <tr><th scope="row">1″ NPT</th><td>11.5</td><td>Same pitch as 3/4″ GHT, different diameter and taper.</td></tr>
+            <tr><th scope="row">3/4″ BSPP</th><td>14</td><td>Parallel, 55° profile (ISO 228-1). Identify the separate seal and its seat.</td></tr>
+            <tr><th scope="row">3/4″ BSPT</th><td>14</td><td>Tapered, 55° profile (ISO 7-1). Confirm the specified mating thread.</td></tr>
+          </tbody>
+        </table>
+        <p><strong>What if the gauge reads 14 TPI?</strong> At 3/4″, both NPT and BSPT are tapered and share that pitch. Their thread angles differ. At 1″, BSPP and BSPT use 11 TPI, not the 11.5 of 1″ NPT. Verify the full designation on the drawing before ordering.</p>
+        <p>If the port is marked BSP or the standard is unknown, skip the NPT table. <a href={quote("Custom brass adapter: BSP or unidentified port — review both ends")} rel="nofollow">Send the port marking, thread measurements and seal detail</a> for review.</p>
+      </section>
+
       <section id="choose-ends" aria-labelledby="adapter-choice-title">
         <span className="eyebrow">01 / Standard garden hose</span>
         <h2 id="adapter-choice-title">Which GHT to NPT adapter do I need?</h2>
