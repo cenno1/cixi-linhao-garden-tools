@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AdapterSelectionGuide, adapterGuideSlug, adapterClip } from "../../components/AdapterSelectionGuide";
 import { HoseSizeGuide } from "../../components/HoseSizeGuide";
+import { ConnectionTypeGuide } from "../../components/ConnectionTypeGuide";
+import { CustomAdapterReview } from "../../components/CustomAdapterReview";
 import { QuickConnectComparison } from "../../components/QuickConnectComparison";
 import { notFound } from "next/navigation";
 import { Footer } from "../../components/Footer";
@@ -22,6 +24,28 @@ type SelectionGuide = {
   review: { heading: string; note: string; reference: string; label: string };
 };
 const selectionGuides: Partial<Record<string, SelectionGuide>> = {
+  "brass-hose-barb-vs-threaded-adapter-vs-quick-connect": {
+    Content: ConnectionTypeGuide,
+    image: "/images/products/lh-3604z-brass-quick-connector.png",
+    shortcuts: [["#connection-types", "Compare three connections"], ["#assembly-example", "See a quote example"]],
+    review: {
+      heading: "Which fitting will join your parts?",
+      note: "Send a photo of the hose end and each tool inlet. Include measured hose dimensions, any thread markings and whether you want water to stop when a tool is removed.",
+      reference: "Brass hose fitting selection — hose barb, threaded adapter or quick connect",
+      label: "Send photos for selection",
+    },
+  },
+  "custom-brass-adapter-sample-review": {
+    Content: CustomAdapterReview,
+    image: "/images/products/custom-brass-1in-ght-1in-npt-washer-end.jpg",
+    shortcuts: [["#sample-photos", "Check the photos"], ["#approval-checks", "Review the sample"], ["#review-sheet", "Make a review sheet"]],
+    review: {
+      heading: "Ready to discuss your sample?",
+      note: "Paste your review draft into the message and attach your marked drawing or photos. The worksheet does not transfer automatically.",
+      reference: "Custom brass adapter — review my drawing and mating parts",
+      label: "Open the enquiry form",
+    },
+  },
   [sizeGuideSlug]: {
     Content: HoseSizeGuide,
     image: "/images/products/lh-3604z-on-hose.png",

@@ -11,7 +11,10 @@ const schemas = (html) => [...html.matchAll(/<script type="application\/ld\+json
 const size = "resources/garden-hose-size-vs-thread-size";
 const adapter = "resources/ght-to-npt-brass-adapter-3-4-1-inch-guide";
 const quick = "resources/garden-hose-quick-connectors-flow-water-stop";
-const guides = [size, adapter, quick];
+const connection = "resources/brass-hose-barb-vs-threaded-adapter-vs-quick-connect";
+const sample = "resources/custom-brass-adapter-sample-review";
+const homeGuides = [size, adapter, quick];
+const guides = [...homeGuides, connection, sample];
 
 test("mobile, desktop, footer and homepage expose the same guide collection as the sitemap", () => {
   const home = page("index");
@@ -21,7 +24,7 @@ test("mobile, desktop, footer and homepage expose the same guide collection as t
     assert.match(nav, /href="\/resources">Buyer Guides/);
   }
   assert.match(home.split("<footer")[1], /href="\/resources">Buyer Guides/);
-  for (const slug of guides) assert.ok(main(home).includes('href="/' + slug + '"'), slug);
+  for (const slug of homeGuides) assert.ok(main(home).includes('href="/' + slug + '"'), slug);
   const entries = schemas(hub).find(s => s["@type"] === "CollectionPage").mainEntity.itemListElement;
   const visible = [...main(hub).matchAll(/href="(\/resources\/[^"]+)"/g)].map(m => origin + m[1]);
   const sitemap = read("sitemap.xml.body");
@@ -34,7 +37,7 @@ test("mobile, desktop, footer and homepage expose the same guide collection as t
   assert.deepEqual(revised.sort(), [origin, origin + "/resources", ...guides.map(g => origin + "/" + g)].sort());
 });
 
-test("all three guide shortcuts resolve; contact and WhatsApp carry the same buyer question", () => {
+test("all guide shortcuts resolve; contact and WhatsApp carry the same buyer question", () => {
   const directory = readFileSync(new URL("../public/llms.txt", import.meta.url), "utf8");
   for (const slug of guides) {
     const html = page(slug);
@@ -78,6 +81,50 @@ test("buyers can distinguish hose ID, thread pitch and water-stop function witho
   assert.match(flow, /<video[^>]+preload="none"/);
   assert.match(flow, /not a shut-off test of LH-3604Z/);
   assert.doesNotMatch(flow, /<video[^>]+autoplay/i);
+});
+
+test("the connection guide links five brass models and distinguishes examples from tested assemblies", () => {
+  const body = main(page(connection));
+  for (const from of [size, sample]) assert.ok(main(page(from)).includes('href="/' + connection + '"'), from);
+  for (const target of [size + "#measure-hose", adapter + "#thread-chart", quick, sample]) {
+    assert.ok(body.includes('href="/' + target + '"'), target);
+  }
+  const models = new Map([...body.matchAll(/<a\b[^>]*href="\/products\/([^"]+)"[^>]*>(LH-[A-Z0-9]+)<\/a>/g)]
+    .map(([, slug, code]) => [code, slug]));
+  for (const [code, slug] of [
+    ["LH-3652A", "brass-male-connector-3652a"],
+    ["LH-3681", "brass-female-connector-3681"],
+    ["LH-3682", "brass-female-connector-3682"],
+    ["LH-3641", "brass-double-male-connector-3641"],
+    ["LH-3604Z", "brass-water-stop-connector-3604z"],
+  ]) assert.equal(models.get(code), slug, code);
+  const comparison = body.match(/<table\b.*?<\/table>/s)[0];
+  for (const filename of ["lh-3652a.jpg", "lh-3641.jpg", "lh-3604z-brass-quick-connector.png"]) {
+    assert.ok(comparison.includes("/" + filename + '"'), filename);
+  }
+  assert.match(body, /not a tested combination/);
+  assert.doesNotMatch(body, /<video\b/);
+});
+
+test("the custom adapter review shows three original photos, links the existing clip and renders a blank review sheet", () => {
+  const html = page(sample);
+  const body = main(html);
+  for (const from of [adapter, connection]) assert.ok(main(page(from)).includes('href="/' + sample + '"'), from);
+  assert.ok(main(page("products/categories/brass-hose-adapters")).includes('href="/' + sample + '#review-sheet"'));
+  for (const view of ["body", "washer-end", "opposite-end"]) {
+    const photo = "/images/products/custom-brass-1in-ght-1in-npt-" + view + ".jpg";
+    assert.ok(body.includes('href="' + photo + '"'), photo);
+    assert.ok(body.includes('src="' + photo + '"'), photo);
+  }
+  assert.ok(body.includes('href="/' + adapter + '#custom-adapter-video"'));
+  assert.match(main(page(adapter)), /id="custom-adapter-video"/);
+  assert.doesNotMatch(html, /<video\b|VideoObject/);
+  const sheet = body.match(/<section\b[^>]*id="review-sheet"[^>]*>(.*?)<\/section>/s)[1];
+  for (const field of ["End A", "End B", "Sealing details", "Acceptance criteria"]) {
+    assert.ok(sheet.includes(field + ": To confirm"), field);
+  }
+  assert.match(sheet, /<button\b[^>]*type="button"[^>]*>Copy review draft<\/button>/);
+  assert.doesNotMatch(sheet, /<form\b|type="submit"/);
 });
 
 test("guide-linked model previews match the product, and structured answers are visible", () => {

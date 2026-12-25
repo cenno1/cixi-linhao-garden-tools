@@ -1,0 +1,46 @@
+.comparison {
+  width: 100%;
+  margin: 24px 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: left;
+  color: var(--green-950);
+  line-height: 1.5;
+}
+.comparison caption {
+  padding-bottom: 10px;
+  text-align: left;
+  font-size: .95rem;
+  font-weight: 700;
+}
+.comparison :is(th, td) {
+  padding: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.comparison thead { background: var(--green-900); color: white; }
+.comparison th:first-child { width: 28%; text-align: center; }
+.comparison img {
+  width: 100%;
+  max-width: 176px;
+  height: 94px;
+  margin: 6px auto;
+  object-fit: contain;
+}
+.comparison td { background: var(--green-50); }
+.comparison strong { display: block; margin-bottom: 4px; }
+.comparison td a { display: block; margin-top: 8px; }
+.brief {
+  margin: 20px 0;
+  border-left: 4px solid var(--green-700);
+  padding: clamp(16px, 3vw, 26px);
+  background: var(--green-50);
+  color: var(--green-950);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+@media (max-width: 640px) {
+  .comparison { font-size: .93rem; }
+  .comparison :is(th, td) { padding: 12px 8px; }
+  .comparison th:first-child { width: 35%; }
+  .comparison img { height: 76px; }
+}

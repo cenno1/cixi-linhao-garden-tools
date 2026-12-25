@@ -97,6 +97,7 @@ export function AdapterSelectionGuide() {
               <dd>Internal threads are visible. Confirm both ends against the mating parts and approved drawing, not the video alone.</dd>
             </dl>
             <Link href="/products/categories/brass-hose-adapters#custom-1-inch-ght-npt-sample" prefetch={false}>View three original photos and sample details →</Link>
+            <p><Link href="/resources/custom-brass-adapter-sample-review" prefetch={false}>See what to check before approving this sample →</Link></p>
           </div>
         </div>
         <p>The standard-thread pitch figures in this guide are not a production specification for the custom 1-inch GHT end. Send the thread drawing, tolerances, sealing details and intended service conditions for review.</p>

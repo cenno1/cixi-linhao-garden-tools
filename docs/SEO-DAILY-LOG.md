@@ -2,6 +2,15 @@
 
 This log is updated by the daily SEO growth loop. Do not invent unavailable metrics; use `N/A` and state the missing source.
 
+## 2026-12-25 — Brass fitting knowledge base: connection choice and sample approval
+
+- Manual follow-up to PR #11. GitHub main 72503d9 and working base af41391 had identical trees. The live hub and sitemap listed seven public guides before this change. Unrelated local hero image deletion excluded.
+- Topic signal: the supplied Semrush sources export for industrialpartsfittings.com lists 15 prompts on the US www row for [its comparison of three connections](https://www.industrialpartsfittings.com/brass-fittings-news/compression-vs-flare-vs-push-to-connect-which-connection-type-fits-your-application). Not visits, orders or a predicted citation count. Adapted the comparison format to LINHAO hose fittings.
+- /resources/brass-hose-barb-vs-threaded-adapter-vs-quick-connect compares LH-3652A, LH-3641, LH-3604Z, LH-3681 and LH-3682. The two-tool request is illustrative. Dixon, DIG and ELEY references support the distinction between hose ends, threads and seal locations, not product interchangeability.
+- /resources/custom-brass-adapter-sample-review uses the [Dec 9 factory record](custom-adapter-sample-2026-12-09.json), three original photos and a link to the existing clip. Separate the 1″ GHT × 1″ NPT project from the 3/4″ GHT example. No inferred pitch, test result, stock or client claims. The local worksheet generates a draft; submission is separate.
+- Local verification: production build (145 static outputs), TypeScript, targeted ESLint, 60 build/source/catalogue tests and 4 GET-only procurement checks passed. Nine unique article links match ItemList and sitemap. Checked 68 internal links, 34 fragment targets, 16 quote prefills and 12 media resources. At a 375px viewport the hub and both guides fit without page overflow. A/B input updated the preview, leaving unknowns marked “To confirm”. No enquiry sent.
+- Local only. Google indexing, qualified leads, nonbrand top-20 queries and AI citations for these pages: N/A. After release, check both canonical URLs in Search Console and compare page-specific impressions and enquiries over 28 days.
+
 ## 2026-12-25 — From a hose measurement to a fitting enquiry
 
 - Manual optimization following the industrialpartsfittings.com source review. Sizing and thread comparison are useful buyer questions, not proof of a particular traffic or citation uplift. Baseline: GitHub main 0db466c has the same tree as 0a05d86. Working branch bcc7e51 adds the previous LH-3604Z materials, also observed on the live product page. Kept the existing uncommitted hero deletion out of this change (tracked in Git; public image HTTP 200).

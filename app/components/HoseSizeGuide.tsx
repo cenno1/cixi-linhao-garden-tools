@@ -54,6 +54,7 @@ export function HoseSizeGuide() {
       <section id="choose-fitting" aria-labelledby="hose-choice-title">
         <span className="eyebrow">Which part are you replacing?</span>
         <h2 id="hose-choice-title">Start at the joint that needs to fit</h2>
+        <p><Link href="/resources/brass-hose-barb-vs-threaded-adapter-vs-quick-connect" prefetch={false}>Compare hose barbs, threaded adapters and quick connects →</Link></p>
         <div className={styles.example}>
           <Image src="/images/products/lh-3604z-on-hose.png" width={459} height={328}
             alt="Blue hose entering the retaining nut on the left of a brass LH-3604Z, with the tool socket on the right" />

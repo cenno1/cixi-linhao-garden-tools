@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
 import { featuredGuides, GuideLinks } from "../components/GuideLinks";
@@ -8,7 +10,7 @@ import { company } from "../data/company";
 import styles from "./page.module.css";
 
 const title = "Garden Hose Fitting Buyer Guides";
-const description = "Check hose and thread sizes, choose GHT to NPT adapters, compare quick connectors and troubleshoot leaks before ordering custom fittings.";
+const description = "Compare brass hose fittings, identify GHT and NPT threads, troubleshoot leaks and review a real custom adapter sample before ordering.";
 
 export const metadata: Metadata = {
   title,
@@ -17,9 +19,29 @@ export const metadata: Metadata = {
   openGraph: { title, description, url: "/resources", type: "website" },
 };
 
+const workshop = [
+  {
+    slug: "brass-hose-barb-vs-threaded-adapter-vs-quick-connect",
+    photo: "/images/products/lh-3604z-brass-quick-connector.png",
+    alt: "LH-3604Z brass quick connector with a hose retaining nut and ribbed release sleeve",
+    action: "Compare fitting types",
+  },
+  {
+    slug: "custom-brass-adapter-sample-review",
+    photo: "/images/products/custom-brass-1in-ght-1in-npt-washer-end.jpg",
+    alt: "Two custom brass adapter samples showing black washers inside the threaded openings",
+    action: "Review the sample",
+  },
+].map((item) => {
+  const post = blogPosts.find(({ slug }) => slug === item.slug);
+  if (!post) throw new Error(`Missing workshop guide: ${item.slug}`);
+  return { ...item, title: post.title, description: post.description };
+});
+
+const highlightedGuides = [...featuredGuides, ...workshop];
 const otherGuides = blogPosts.filter((post) =>
   post.slug !== "how-to-specify-a-durable-hose-nozzle-range" &&
-  !featuredGuides.some((guide) => guide.slug === post.slug)
+  !highlightedGuides.some((guide) => guide.slug === post.slug)
 );
 
 const sourcing = [
@@ -37,7 +59,7 @@ const collection = {
   url: `${company.url}/resources`,
   mainEntity: {
     "@type": "ItemList",
-    itemListElement: [...featuredGuides, ...otherGuides].map((guide, index) => ({
+    itemListElement: [...highlightedGuides, ...otherGuides].map((guide, index) => ({
       "@type": "ListItem",
       position: index + 1,
       name: guide.title,
@@ -57,6 +79,28 @@ export default function ResourcesPage() {
             <h1>{title}</h1>
             <p>Start with the parts you need to connect. Check the hose, identify the threads, then decide how the water should stop.</p>
             <GuideLinks />
+          </div>
+        </section>
+
+        <section className={`container ${styles.workshop}`} aria-labelledby="workshop-heading">
+          <span className="eyebrow">Brass fittings in detail</span>
+          <h2 id="workshop-heading">Choose the connection, then check the sample</h2>
+          <div className={styles.spotlights}>
+            {workshop.map((guide) => (
+              <article className={styles.spotlight} key={guide.slug}>
+                <div className={styles.photo}>
+                  <Image src={guide.photo} alt={guide.alt} fill
+                    sizes="(max-width: 520px) 90vw, (max-width: 930px) 30vw, 200px" />
+                </div>
+                <div className={styles.summary}>
+                  <h3>{guide.title}</h3>
+                  <p>{guide.description}</p>
+                  <Link href={`/resources/${guide.slug}`} prefetch={false}>
+                    {guide.action} <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
+              </article>
+            ))}
           </div>
         </section>
 

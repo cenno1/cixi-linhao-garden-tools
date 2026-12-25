@@ -20,6 +20,37 @@ export type BlogPost = {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "brass-hose-barb-vs-threaded-adapter-vs-quick-connect",
+    title: "Hose Barb vs. Threaded Adapter vs. Quick Connect",
+    seoTitle: "Brass Hose Barb vs. Threaded Adapter vs. Quick Connect",
+    description: "Compare five brass fittings for bare hose, threaded ports and removable tools. See what to measure and how to specify a hose with two interchangeable tools.",
+    topic: "Brass fitting selection",
+    publishedAt: "2026-12-25",
+    sections: [{
+      heading: "Which seal should I order with the fitting?",
+      paragraphs: [
+        "Locate the seal before choosing a spare. At a typical 3/4″ garden hose joint, the end face bears against a washer inside the female fitting. Thread tape cannot replace a missing washer.",
+        "A quick connect can have a separate seal where the plug enters the socket. ELEY, for example, supplies O-rings for its plugs. It also sells round-section washers for hose ends. The ring shape alone does not tell you where the seal goes.",
+        "Mark the leaking joint on a photo and supply a drawing of the groove or seat. A spare for one plug design is not necessarily a match for another.",
+      ],
+    }],
+    sources: [
+      { label: "Dixon • Standard Shank GHT Male", href: "https://dixonvalve.com/en/products/standard-shank-ght-male/5900812clf", note: "An example of a hose shank and male hose thread on the same fitting." },
+      { label: "DIG • Teflon Tape Tips", href: "https://www.digcorp.com/teflon-tape-tips/", note: "How a washer seals a garden hose connection." },
+      { label: "ELEY • Garden Hose Washers", href: "https://www.eleyhosereels.com/products/garden-hose-washers", note: "An example of a ring used as a hose washer." },
+      { label: "ELEY • Quick Connect Repair Kit", href: "https://www.eleyhosereels.com/products/garden-hose-quick-connect-repair-kit", note: "Plug O-rings for that connector system, not a LINHAO interchange specification." },
+    ],
+  },
+  {
+    slug: "custom-brass-adapter-sample-review",
+    title: "Custom Brass Adapter Sample Review: 1″ GHT × 1″ NPT",
+    seoTitle: "1″ GHT × 1″ NPT Brass Adapter Sample Review",
+    description: "Inspect three original LINHAO sample photos, compare two grip patterns and prepare a review sheet for the threads, washer seat and mating parts.",
+    topic: "Custom brass adapter case study",
+    publishedAt: "2026-12-25",
+    sections: [],
+  },
+  {
     slug: "garden-hose-size-vs-thread-size",
     title: "Garden Hose Size vs. Thread Size: What to Measure",
     seoTitle: "Garden Hose Size vs. Thread Size: ID, OD & GHT",
