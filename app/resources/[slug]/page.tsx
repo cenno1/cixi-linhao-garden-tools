@@ -49,7 +49,7 @@ const selectionGuides: Partial<Record<string, SelectionGuide>> = {
   [sizeGuideSlug]: {
     Content: HoseSizeGuide,
     image: "/images/products/lh-3604z-on-hose.png",
-    shortcuts: [["#measure-hose", "See how to measure"], ["#choose-fitting", "Choose a fitting"]],
+    shortcuts: [["#measure-hose", "See how to measure"], ["#hose-repair-end", "Replace a hose end"], ["#choose-fitting", "Choose a fitting"]],
     review: {
       heading: "Not sure which dimension you have?",
       note: "Send a hose marking, both end views and any measured ID or OD. Tell us which part you need to replace and the order quantity.",
@@ -60,7 +60,7 @@ const selectionGuides: Partial<Record<string, SelectionGuide>> = {
   [adapterGuideSlug]: {
     Content: AdapterSelectionGuide,
     image: adapterClip.poster,
-    shortcuts: [["#choose-ends", "Find my adapter"], ["#thread-chart", "Check GHT, NPT and BSP"], ["#custom-adapter-video", "Watch the 1″ × 1″ sample"]],
+    shortcuts: [["#choose-ends", "Find my adapter"], ["#thread-chart", "Thread chart"], ["#measure-thread", "Measure a thread"], ["#custom-adapter-video", "Watch the sample"]],
     review: {
       heading: "Have a drawing or mating sample?",
       note: "Include both ends, the seal location, target market and estimated quantity. We will review the fit before quoting.",
@@ -71,7 +71,7 @@ const selectionGuides: Partial<Record<string, SelectionGuide>> = {
   [quickGuideSlug]: {
     Content: QuickConnectComparison,
     image: "/images/products/lh-3604z-on-hose.png",
-    shortcuts: [["#quick-connect-comparison", "Compare three fittings"], ["#tap-installation", "Watch tap installation (0:25)"]],
+    shortcuts: [["#quick-connect-comparison", "Compare three fittings"], ["#water-stop-operation", "How a water stop works"], ["#tap-installation", "Watch tap installation (0:25)"]],
     review: {
       heading: "Will your nozzle open the water stop?",
       note: "Send a profile photo or drawing of the nozzle plug, its insertion length and your hose dimensions. Include the flow and shut-off checks you need.",

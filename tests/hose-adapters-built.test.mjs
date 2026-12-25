@@ -34,3 +34,20 @@ test("guide and category link both ways and unverified combination remains a cus
   assert.equal((visible.match(/<h1[ >]/g) || []).length, 1);
   assert.doesNotMatch(visible, /Specify and inspect the splitter/);
 });
+
+test("female GHT to male NPT is a separate drawing enquiry, not the photographed sample", () => {
+  const id = "custom-female-ght-male-npt";
+  assert.ok(visible.includes(`href="#${id}"`));
+  const sample = visible.split('id="custom-1-inch-ght-npt-sample"')[1].split("</section>")[0];
+  assert.ok(!sample.includes(id));
+  const enquiry = visible.split(`id="${id}"`)[1].split("</section>")[0];
+  assert.match(enquiry, /1″ male GHT.*1″ female GHT/);
+  assert.match(enquiry, /1″ female NPT.*1″ male NPT/);
+  assert.match(enquiry, /not a stock model/);
+  assert.match(enquiry, /internal threads at both ends/);
+  assert.doesNotMatch(enquiry, /<img|<video|LH-\d+|\/products\//);
+  const reference = "Custom brass adapter: 1-inch GHT female x 1-inch NPT male — drawing review";
+  assert.ok(enquiry.includes(`href="/contact?product=${encodeURIComponent(reference)}#quote-form"`));
+  assert.ok(enquiry.includes(`href="${guide}#measure-thread"`));
+  assert.ok(read(built + guide + ".html").includes('id="measure-thread"'));
+});

@@ -5,7 +5,7 @@ import styles from "./QuickConnectComparison.module.css";
 
 const installation = "/videos/garden-hose-quick-connect-installation.mp4";
 
-export function QuickConnectComparison() {
+function ConnectorChoice() {
   return (
     <section className={styles.comparison} id="quick-connect-comparison" aria-labelledby="quick-connect-choice">
       <h2 id="quick-connect-choice">What should happen when you remove the nozzle?</h2>
@@ -39,6 +39,19 @@ export function QuickConnectComparison() {
         These catalogue sizes do not identify a thread or a flow rate.{" "}
         <Link prefetch={false} href="/resources/garden-hose-size-vs-thread-size">Check the hose and thread sizes separately.</Link>
       </p>
+    </section>
+  );
+}
+
+function WaterStopOperation() {
+  return (
+    <section className={styles.comparison} id="water-stop-operation" aria-labelledby="water-stop-title">
+      <h2 id="water-stop-title">How does a water-stop hose connector work?</h2>
+      <p>
+        The valve stays on the hose when you remove the nozzle. On the{" "}
+        <Link prefetch={false} href="/products/brass-water-stop-connector-3604z">LH-3604Z</Link>{" "}
+        shown on the blue hose, the nozzle plug enters the wide sleeve on the right.
+      </p>
 
       <div className={styles.photos}>
         <figure className={socketPhoto.sockets}>
@@ -53,6 +66,32 @@ export function QuickConnectComparison() {
         </figure>
       </div>
 
+      <ol>
+        <li><strong>Connected:</strong> A matching plug pushes the central valve open. The seal around the plug keeps water from escaping at the joint.</li>
+        <li><strong>Disconnected:</strong> The valve closes as the plug comes out. Water left in the detached nozzle can still drain.</li>
+        <li><strong>Reconnected:</strong> The next plug must reach the valve too. A click tells you the plug latched, not how far the valve opened.</li>
+      </ol>
+      <h3>What should you check on a sample?</h3>
+      <p>Turn off the supply and relieve pressure according to the equipment instructions before inspecting either part. Do not force the plug or probe the valve.</p>
+      <ul>
+        <li><strong>Weak flow with one nozzle?</strong> Compare its plug profile and insertion length with a known matching plug. Ask the supplier to verify valve travel with both samples.</li>
+        <li><strong>Drips around the attached plug?</strong> Look for a missing, displaced or cut seal and scratches on the mating surface.</li>
+        <li><strong>Water keeps flowing from the empty socket?</strong> Confirm it is a water-stop model, not an open socket. Ask the supplier to check valve closure separately from the plug seal.</li>
+      </ul>
+      <p>
+        For another example of automatic shut-off at the tool end, see the{" "}
+        <a href="https://www.gardena.com/int/products/watering/hose-fittings/waterstop-connector-19-mm-34/901020201.html">GARDENA Profi 2814-20</a>.
+        It illustrates the principle, not plug compatibility with LH-3604Z.
+      </p>
+    </section>
+  );
+}
+
+export function QuickConnectComparison() {
+  return (
+    <>
+      <ConnectorChoice />
+      <WaterStopOperation />
       <figure id="tap-installation" className={styles.demo}>
         <video controls muted playsInline preload="none" width="1280" height="720"
           src={installation} poster="/images/products/garden-hose-quick-connect-installation.jpg"
@@ -65,6 +104,6 @@ export function QuickConnectComparison() {
           tap and the hose clicked into place. It is not a shut-off test of LH-3604Z.
         </figcaption>
       </figure>
-    </section>
+    </>
   );
 }

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ThreadMeasurement } from "./ThreadMeasurement";
 import styles from "./FittingGuide.module.css";
 
 export const adapterGuideSlug = "ght-to-npt-brass-adapter-3-4-1-inch-guide";
@@ -32,8 +33,11 @@ export function AdapterSelectionGuide() {
           </tbody>
         </table>
         <p><strong>What if the gauge reads 14 TPI?</strong> At 3/4″, both NPT and BSPT are tapered and share that pitch. Their thread angles differ. At 1″, BSPP and BSPT use 11 TPI, not the 11.5 of 1″ NPT. Verify the full designation on the drawing before ordering.</p>
-        <p>If the port is marked BSP or the standard is unknown, skip the NPT table. <a href={quote("Custom brass adapter: BSP or unidentified port — review both ends")} rel="nofollow">Send the port marking, thread measurements and seal detail</a> for review.</p>
+        <p><strong>Does NPTF mean female NPT?</strong> No. NPTF identifies a Dryseal pipe thread, not the gender. For example, the <a href="https://cdn.midlandindustries.com/public/pdf/MAF_USAGARDEN.pdf#page=3">Mid-America Fittings catalogue, p. 41</a> lists both male and female NPTF ends. Keep the final F on the drawing and specify male or female separately.</p>
+        <p>If the port is marked NPTF or BSP, or the standard is unknown, skip the NPT selector. <a href={quote("Custom brass adapter: verify NPTF, BSP or an unidentified port — review both ends")} rel="nofollow">Send the port marking, measurements and seal detail</a> for review.</p>
       </section>
+
+      <ThreadMeasurement />
 
       <section id="choose-ends" aria-labelledby="adapter-choice-title">
         <span className="eyebrow">01 / Standard garden hose</span>
@@ -100,7 +104,8 @@ export function AdapterSelectionGuide() {
             <p><Link href="/resources/custom-brass-adapter-sample-review" prefetch={false}>See what to check before approving this sample →</Link></p>
           </div>
         </div>
-        <p>The standard-thread pitch figures in this guide are not a production specification for the custom 1-inch GHT end. Send the thread drawing, tolerances, sealing details and intended service conditions for review.</p>
+        <p><strong>Need an external pipe thread instead?</strong> The samples show internal threads at both ends. For a female pipe port, see the separate <Link href="/products/categories/brass-hose-adapters#custom-female-ght-male-npt" prefetch={false}>1″ female GHT × 1″ male NPT drawing enquiry</Link>.</p>
+        <p>The standard-thread pitch figures in this guide are not a production specification for the custom 1-inch GHT end. Confirm the thread drawing and mating parts before ordering.</p>
         <a className="button" rel="nofollow" href={quote("Custom brass sample: 1-inch GHT x 1-inch NPT — drawing review")}>Request a quote for the 1″ × 1″ sample</a>
       </section>
     </>

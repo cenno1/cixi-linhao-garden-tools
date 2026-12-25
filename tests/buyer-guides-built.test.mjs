@@ -15,6 +15,12 @@ const connection = "resources/brass-hose-barb-vs-threaded-adapter-vs-quick-conne
 const sample = "resources/custom-brass-adapter-sample-review";
 const homeGuides = [size, adapter, quick];
 const guides = [...homeGuides, connection, sample];
+const modelChecks = [
+  ["brass-female-nipple-adapter-3619", adapter, "measure-thread"],
+  ["brass-female-connector-3681", size, "hose-repair-end"],
+  ["brass-female-connector-3682", size, "hose-repair-end"],
+  ["brass-water-stop-connector-3604z", quick, "water-stop-operation"],
+];
 
 test("mobile, desktop, footer and homepage expose the same guide collection as the sitemap", () => {
   const home = page("index");
@@ -34,7 +40,40 @@ test("mobile, desktop, footer and homepage expose the same guide collection as t
   assert.deepEqual(visible.sort(), submitted.sort());
   const revised = sitemap.split("</url>").filter(e => e.includes("<lastmod>2026-12-25</lastmod>"))
     .map(e => e.match(/<loc>([^<]+)<\/loc>/)[1]);
-  assert.deepEqual(revised.sort(), [origin, origin + "/resources", ...guides.map(g => origin + "/" + g)].sort());
+  assert.deepEqual(revised.sort(), [
+    origin, origin + "/resources", ...guides.map(g => origin + "/" + g),
+    origin + "/products/categories/brass-hose-adapters",
+    ...modelChecks.map(([slug]) => origin + "/products/" + slug),
+  ].sort());
+});
+
+test("product checklists link to the correct illustrated decision without assigning unverified threads", () => {
+  for (const [slug, article, anchor] of modelChecks) {
+    const product = page("products/" + slug);
+    if (slug.startsWith("brass-female-")) assert.ok(main(product).includes("<h1>LH-" + slug.split("-").pop() + " Brass"));
+    assert.ok(main(product).includes('href="/' + article + "#" + anchor + '"'), slug);
+    assert.ok(main(page(article)).includes('id="' + anchor + '"'), anchor);
+    assert.ok(product.includes('rel="canonical" href="' + origin + '/products/' + slug + '"'));
+    assert.match(product, /name="robots" content="index, follow"/);
+    assert.match(main(product), /Not specified in the catalogue; confirm both mating interfaces/);
+  }
+  const hose = main(page(size));
+  assert.match(hose, /Neither catalog entry confirms a GHT thread/);
+  assert.match(main(page(quick)), /not plug compatibility with LH-3604Z/);
+});
+
+test("a five-gap pitch estimate never selects a thread from pitch alone", () => {
+  const body = main(page(adapter));
+  const section = body.split('id="measure-thread"')[1].split("</section>")[0];
+  assert.equal((section.match(/<svg\b/g) || []).length, 2);
+  for (const tpi of [14, 11.5, 11]) {
+    const span = (5 * 25.4 / tpi).toFixed(2);
+    assert.ok(section.includes(tpi + " TPI</dt><dd>5 gaps ≈ " + span + " mm"));
+  }
+  assert.match(section, /not production drawings/);
+  assert.match(body, /NPTF identifies a Dryseal pipe thread/);
+  assert.match(body, /#custom-female-ght-male-npt/);
+  assert.match(main(page(sample)), /export a dimensioned PDF/);
 });
 
 test("all guide shortcuts resolve; contact and WhatsApp carry the same buyer question", () => {

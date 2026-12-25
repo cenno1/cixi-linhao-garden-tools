@@ -2,6 +2,14 @@
 
 This log is updated by the daily SEO growth loop. Do not invent unavailable metrics; use `N/A` and state the missing source.
 
+## 2026-12-25 — Help buyers identify a connection before requesting a drawing review
+
+- Manual follow-up on the same branch as 043b646 (pushed, not merged). GitHub main 72503d9; production sitemap still has seven public guides and the new sample-review URL returned 404. No duplicate URLs, PRs or indexing requests. Unrelated local hero deletion excluded.
+- Improved the existing size, adapter, quick-connect and sample-review guides. Added original male-thread measurement sketches, a five-pitch conversion example (127 mm / TPI), NPTF versus female NPT, repair-end selection, water-stop troubleshooting and an alternative to CAD. Charts are screening aids only. See inline references to ASME B1.20.7, B1.20.1 and B1.20.3, Swagelok, Mid-America Fittings p. 41, Dixon and GARDENA. No third-party media, dimensions or test claims attributed to LINHAO.
+- [LINHAO supplier listing](https://suppliers.alibaba.com/cixi-linhao-metal-product-co-ltd_3574750179) motivated a separate 1″ female GHT × 1″ male NPT drawing enquiry in the adapter category. It is not the two-internal-thread sample, a stock promise or an LH-3619 specification. Used the catalogue and owner evidence for LH-3619, LH-3681, LH-3682 and LH-3604Z checklists. Only those four models and the adapter category gained a new sitemap date relative to the branch baseline.
+- Local production build, TypeScript, changed-file ESLint, 63 regression and 4 HTTP procurement tests passed. Checked 131 internal links, 71 anchors, 48 quote prefills and 28 media resources. Mobile layout check at 375px across nine pages; clicked through to the correct female GHT / male NPT reference. No enquiry submitted.
+- Not deployed. Indexing, nonbrand top-20 visibility, AI citations and qualified leads: N/A. After merging, verify the live sitemap, both new article URLs, the adapter CTA and model links. Compare relevant Search Console queries and qualified enquiries over the next 28 days.
+
 ## 2026-12-25 — Brass fitting knowledge base: connection choice and sample approval
 
 - Manual follow-up to PR #11. GitHub main 72503d9 and working base af41391 had identical trees. The live hub and sitemap listed seven public guides before this change. Unrelated local hero image deletion excluded.

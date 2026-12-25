@@ -44,6 +44,12 @@ export function CustomAdapterReview() {
         </ol>
         <p><strong>Decision:</strong> Keep the order on hold if the drawing, mating fit or test record is missing or disagrees with the sample. The checks above are a suggested review procedure. No test results or pressure rating are published for this project.</p>
       </section>
+      <section id="drawing-review" aria-labelledby="drawing-review-title">
+        <h2 id="drawing-review-title">Is a 3D CAD model enough for a quote?</h2>
+        <p>A model helps us check how the part fits in the available space. It may not specify thread tolerances, seals or which features must be inspected. For example, <a href="https://products.swagelok.com/en/c/connectors-plastic-tubing/p/B-5-HC-1-4">Swagelok’s brass hose connector</a> offers 2D and 3D views and lists the hose ID separately from the pipe thread. Its dimensions belong to that connector, not this adapter.</p>
+        <p><strong>No CAD file?</strong> Send a side photo showing overall length, a view into each opening labeled A and B, and a photo of each mating part. Include units and any markings. If you have CAD, export a dimensioned PDF for the enquiry form and keep the revision number on the sheet.</p>
+        <p><Link href="/resources/ght-to-npt-brass-adapter-3-4-1-inch-guide#measure-thread" prefetch={false}>See where to measure a male mating thread →</Link></p>
+      </section>
       <SampleReviewSheet />
       <section aria-label="Related fitting references">
         <p>Compare the <Link href="/products/categories/brass-hose-adapters#custom-1-inch-ght-npt-sample" prefetch={false}>adapter project record</Link> or <Link href="/resources/brass-hose-barb-vs-threaded-adapter-vs-quick-connect" prefetch={false}>choose a different connection type</Link> for a bare hose or removable tool.</p>

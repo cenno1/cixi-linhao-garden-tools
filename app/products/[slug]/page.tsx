@@ -100,7 +100,7 @@ export default async function ProductDetailPage({ params }: Props) {
       <section className="product-detail-hero"><div className="container">
         <div className="breadcrumb-trail"><Link className="breadcrumb" prefetch={false} href="/products">Valves &amp; Hose Fittings</Link>{category && <Link className="breadcrumb" prefetch={false} href={`/products/categories/${category.slug}`}>{category.label}</Link>}</div>
         <span className="eyebrow eyebrow-light">{product.material || "Brass"} · {product.family || "Hose reel fitting"}</span>
-        <h1>{product.name}</h1><p>{product.code} · {product.summary}</p>
+        <h1>{product.detailHeading ?? product.name}</h1><p>{!product.detailHeading && product.code + " · "}{product.summary}</p>
       </div></section>
       {showWaterStopOverview ? <WaterStopOverview product={product} /> :
       <section className="section"><div className="container product-detail-grid">
