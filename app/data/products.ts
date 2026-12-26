@@ -1,5 +1,6 @@
 import catalogRows from "./catalog-2026.json";
 import { adapterProcurementCopy } from "./adapter-procurement";
+import { brassFittingReviews } from "./brass-fitting-review";
 
 const assetBase =
   process.env.NEXT_PUBLIC_R2_PUBLIC_BASE_URL?.replace(/\/$/, "") ||
@@ -50,6 +51,7 @@ export type Product = {
   }[];
   updatedAt?: string;
   seoTitle?: string;
+  detailHeading?: string;
   seoDescription?: string;
   summary: string;
   procurementIntro?: string;
@@ -413,6 +415,7 @@ const singularFamily: Record<string, string> = {
 export const products: Product[] = [
   ...catalogRows.map((row): Product => {
     const previous = legacyProducts.find((product) => product.code === row.code);
+    const fittingReview = brassFittingReviews[row.code];
     const label = /^Nickel-plated/i.test(row.detail)
       ? `Nickel-Plated ${singularFamily[row.family]}`
       : /^With /i.test(row.detail)
@@ -438,7 +441,18 @@ export const products: Product[] = [
       ...(row.code === "LH-3604Z" ? {
         name: "Brass Garden Hose Quick Connect with Water Stop",
         image: "/images/products/lh-3604z-brass-quick-connector.png",
-        updatedAt: "2026-12-15",
+        updatedAt: "2026-12-25",
+        buyerGuide: {
+          heading: "Will my nozzle plug open the water stop?",
+          introduction: "A plug can latch without opening the valve fully. Review the actual nozzle and socket together, not just the nominal hose size.",
+          checklist: [
+            "Send a side view of each tool plug showing the tip, groove and shoulder beside a scale.",
+            "Agree on the connected flow check with each intended nozzle, then check closure separately.",
+            "Record whether a leak occurs around the attached plug or at the empty socket. Water draining from a detached tool is a separate observation.",
+          ],
+          guideHref: "/resources/garden-hose-quick-connectors-flow-water-stop#water-stop-operation",
+          guideLabel: "See how a water stop works and where to check for leaks",
+        },
         seoTitle: "1/2″ Brass Water-Stop Hose Quick Connect | LH-3604Z",
         seoDescription: "See the LH-3604Z brass quick connector on a hose, compare open and water-stop sockets, and check the 1/2-inch nominal size against your nozzle before ordering.",
         summary: "A 1/2-inch nominal brass connector for the nozzle end of a garden hose. The internal valve is designed to stop flow when you remove a compatible nozzle.",
@@ -459,6 +473,7 @@ export const products: Product[] = [
         threadSpecification: "Owner-confirmed 1/2 in and 3/4 in GHT options; confirm each port.",
       } : {}),
       ...(adapterProcurementCopy[row.code] || {}),
+      ...(fittingReview && { ...fittingReview, updatedAt: "2026-12-25" }),
     };
   }),
   ...legacyProducts.filter((product) => product.slug === "hose-reel-brass-swivel").map((product): Product => ({

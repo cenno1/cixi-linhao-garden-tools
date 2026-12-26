@@ -20,10 +20,41 @@ export type BlogPost = {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "brass-hose-barb-vs-threaded-adapter-vs-quick-connect",
+    title: "Hose Barb vs. Threaded Adapter vs. Quick Connect",
+    seoTitle: "Brass Hose Barb vs. Threaded Adapter vs. Quick Connect",
+    description: "Compare five brass fittings for bare hose, threaded ports and removable tools. See what to measure and how to specify a hose with two interchangeable tools.",
+    topic: "Brass fitting selection",
+    publishedAt: "2026-12-25",
+    sections: [{
+      heading: "Which seal should I order with the fitting?",
+      paragraphs: [
+        "Locate the seal before choosing a spare. At a typical 3/4″ garden hose joint, the end face bears against a washer inside the female fitting. Thread tape cannot replace a missing washer.",
+        "A quick connect can have a separate seal where the plug enters the socket. ELEY, for example, supplies O-rings for its plugs. It also sells round-section washers for hose ends. The ring shape alone does not tell you where the seal goes.",
+        "Mark the leaking joint on a photo and supply a drawing of the groove or seat. A spare for one plug design is not necessarily a match for another.",
+      ],
+    }],
+    sources: [
+      { label: "Dixon • Standard Shank GHT Male", href: "https://dixonvalve.com/en/products/standard-shank-ght-male/5900812clf", note: "An example of a hose shank and male hose thread on the same fitting." },
+      { label: "DIG • Teflon Tape Tips", href: "https://www.digcorp.com/teflon-tape-tips/", note: "How a washer seals a garden hose connection." },
+      { label: "ELEY • Garden Hose Washers", href: "https://www.eleyhosereels.com/products/garden-hose-washers", note: "An example of a ring used as a hose washer." },
+      { label: "ELEY • Quick Connect Repair Kit", href: "https://www.eleyhosereels.com/products/garden-hose-quick-connect-repair-kit", note: "Plug O-rings for that connector system, not a LINHAO interchange specification." },
+    ],
+  },
+  {
+    slug: "custom-brass-adapter-sample-review",
+    title: "Custom Brass Adapter Sample Review: 1″ GHT × 1″ NPT",
+    seoTitle: "1″ GHT × 1″ NPT Brass Adapter Sample Review",
+    description: "Inspect three original LINHAO sample photos, compare two grip patterns and prepare a review sheet for the threads, washer seat and mating parts.",
+    topic: "Custom brass adapter case study",
+    publishedAt: "2026-12-25",
+    sections: [],
+  },
+  {
     slug: "garden-hose-size-vs-thread-size",
     title: "Garden Hose Size vs. Thread Size: What to Measure",
     seoTitle: "Garden Hose Size vs. Thread Size: ID, OD & GHT",
-    description: "A 5/8-inch garden hose can have a 3/4-inch GHT fitting. See where to measure the hose and what to check before ordering a brass connector or adapter.",
+    description: "A 5/8-inch hose can have a 3/4-inch GHT fitting. Measure hose ID and OD, then choose a male or female brass repair end for your faucet or nozzle.",
     topic: "Hose fitting dimensions",
     publishedAt: "2026-12-25",
     sections: [
@@ -52,7 +83,7 @@ export const blogPosts: BlogPost[] = [
     slug: "garden-hose-quick-connectors-flow-water-stop",
     title: "Do Garden Hose Quick Connectors Restrict Water Flow?",
     seoTitle: "Hose Quick Connectors: Flow and Water-Stop Guide",
-    description: "Compare a standard quick connector, a water-stop socket and a manual shut-off valve. See LH-3604Z on a hose and learn how to check flow with your nozzle.",
+    description: "See how a brass water-stop connector works. Compare LH-3604 and LH-3604Z, then check plug fit, weak flow and leaks before ordering a hose assembly.",
     topic: "Quick connector flow and compatibility",
     publishedAt: "2026-12-09",
     updatedAt: "2026-12-25",
@@ -167,8 +198,8 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "ght-to-npt-brass-adapter-3-4-1-inch-guide",
     title: "GHT to NPT Brass Adapters: 3/4-Inch and 1-Inch Guide",
-    seoTitle: "GHT to NPT Brass Adapters: 3/4″, 1″ & BSP Checks",
-    description: "Compare GHT, NPT, BSPP and BSPT threads, select the right male or female adapter ends and see a custom 1-inch GHT to 1-inch NPT brass sample.",
+    seoTitle: "GHT vs NPT Thread Chart & Brass Adapter Guide",
+    description: "Measure pitch and taper, compare 3/4″ GHT with 3/4″ and 1″ NPT, and select male or female brass adapter ends. See a separate 1″ GHT custom sample.",
     topic: "Brass adapter selection",
     publishedAt: "2026-10-26",
     updatedAt: "2026-12-25",
@@ -188,10 +219,6 @@ export const blogPosts: BlogPost[] = [
         paragraphs: ['On a conventional washer-sealed GHT joint, inspect the washer, sealing face and seating depth. Thread tape is not a replacement for the washer and cannot fix incompatible threads. On the NPT side, follow the component manufacturer instructions for compatible sealant and tightening; do not apply a universal tape-wrap or torque rule to every material.', 'Shut off and depressurize the system before changing fittings. Stop if a connection binds, cross-threads or requires force to start. After installation, check each joint under the approved operating conditions. A larger nominal adapter does not guarantee higher flow; the minimum bore and the complete hose system also matter.'],
       },
       {
-        heading: "What if the old outlet has no thread markings?",
-        paragraphs: ["Gardeners in the discussions below describe a hydrant, an older spigot and a hose as “1 inch.” Those three descriptions do not identify the same connection. Ask for the model number, a straight-on photo and a side view with a scale. Confirm the thread designation, pitch and taper before requesting a sample."],
-      },
-      {
         heading: "Custom brass adapter enquiry checklist",
         paragraphs: ['A useful engineering enquiry separates confirmed facts from requested options. Send a dimensioned drawing or mating samples rather than only asking for a brass 1-inch adapter. LINHAO can review custom brass-component requirements; a specific alloy, finish, pressure rating or certification is not implied by the word brass.'],
         bullets: ['End A and end B: standard, nominal size, pitch, male/female and sealing method.', 'Geometry: overall length, minimum bore, hex clearance, washer-seat detail and swivel requirement.', 'Material and finish: required brass grade, surface finish and any application-specific compliance.', 'Service: fluid, temperature, working pressure, target market and agreed inspection criteria.', 'Order: estimated quantity, sample approval requirements, markings and packaging.'],
@@ -202,6 +229,9 @@ export const blogPosts: BlogPost[] = [
       },
     ],
     sources: [
+      { label: "ASME B1.20.7 • Hose Coupling Screw Threads", href: "https://www.asme.org/codes-standards/find-codes-standards/b1-20-7-hose-coupling-screw-threads", note: "Scope of the hose coupling standard. Confirm the exact series and size on a mating drawing." },
+      { label: "ASME B1.20.1 • Pipe Threads, General Purpose", href: "https://www.asme.org/codes-standards/find-codes-standards/b1201-pipe-threads-general-purpose-inch", note: "Pipe thread dimensions and gauging, including NPT." },
+      { label: "ASME B1.20.3 • Dryseal Pipe Threads", href: "https://www.asme.org/codes-standards/find-codes-standards/b1-20-3-dryseal-pipe-threads-inch", note: "Dryseal thread form and how it differs from general-purpose pipe threads." },
       { label: "Reddit: Help with hose adapter", href: "https://www.reddit.com/r/askplumbing/comments/1tzsgmc/help_with_hose_adapter/", note: "Community-garden hydrant question; discussion signal only, not confirmation of the pictured thread." },
       { label: "Reddit: Fittings", href: "https://www.reddit.com/r/pressurewashing/comments/1g316h7/fittings/", note: "A 1-inch hose and NPT/GHT mismatch discussion. Not a pressure-rating reference." },
       { label: "Reddit: How to connect to a 1-inch garden hose thread spigot?", href: "https://www.reddit.com/r/askaplumber/comments/1d9k6wt/how_to_connect_to_a_1_garden_hose_thread_spigot/", note: "Illustrates ambiguous outlet identification; commenters' proposed adapters are not endorsed here." },

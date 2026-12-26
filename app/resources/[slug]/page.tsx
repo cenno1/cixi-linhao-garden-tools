@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AdapterSelectionGuide, adapterGuideSlug, adapterClip } from "../../components/AdapterSelectionGuide";
 import { HoseSizeGuide } from "../../components/HoseSizeGuide";
+import { ConnectionTypeGuide } from "../../components/ConnectionTypeGuide";
+import { CustomAdapterReview } from "../../components/CustomAdapterReview";
 import { QuickConnectComparison } from "../../components/QuickConnectComparison";
 import { notFound } from "next/navigation";
 import { Footer } from "../../components/Footer";
@@ -22,10 +24,32 @@ type SelectionGuide = {
   review: { heading: string; note: string; reference: string; label: string };
 };
 const selectionGuides: Partial<Record<string, SelectionGuide>> = {
+  "brass-hose-barb-vs-threaded-adapter-vs-quick-connect": {
+    Content: ConnectionTypeGuide,
+    image: "/images/products/lh-3604z-brass-quick-connector.png",
+    shortcuts: [["#connection-types", "Compare three connections"], ["#assembly-example", "See a quote example"]],
+    review: {
+      heading: "Which fitting will join your parts?",
+      note: "Send a photo of the hose end and each tool inlet. Include measured hose dimensions, any thread markings and whether you want water to stop when a tool is removed.",
+      reference: "Brass hose fitting selection — hose barb, threaded adapter or quick connect",
+      label: "Send photos for selection",
+    },
+  },
+  "custom-brass-adapter-sample-review": {
+    Content: CustomAdapterReview,
+    image: "/images/products/custom-brass-1in-ght-1in-npt-washer-end.jpg",
+    shortcuts: [["#sample-photos", "Check the photos"], ["#approval-checks", "Review the sample"], ["#review-sheet", "Make a review sheet"]],
+    review: {
+      heading: "Ready to discuss your sample?",
+      note: "Paste your review draft into the message and attach your marked drawing or photos. The worksheet does not transfer automatically.",
+      reference: "Custom brass adapter — review my drawing and mating parts",
+      label: "Open the enquiry form",
+    },
+  },
   [sizeGuideSlug]: {
     Content: HoseSizeGuide,
     image: "/images/products/lh-3604z-on-hose.png",
-    shortcuts: [["#measure-hose", "See how to measure"], ["#choose-fitting", "Choose a fitting"]],
+    shortcuts: [["#measure-hose", "See how to measure"], ["#hose-repair-end", "Replace a hose end"], ["#choose-fitting", "Choose a fitting"]],
     review: {
       heading: "Not sure which dimension you have?",
       note: "Send a hose marking, both end views and any measured ID or OD. Tell us which part you need to replace and the order quantity.",
@@ -36,7 +60,7 @@ const selectionGuides: Partial<Record<string, SelectionGuide>> = {
   [adapterGuideSlug]: {
     Content: AdapterSelectionGuide,
     image: adapterClip.poster,
-    shortcuts: [["#choose-ends", "Find my adapter"], ["#thread-chart", "Check GHT, NPT and BSP"], ["#custom-adapter-video", "Watch the 1″ × 1″ sample"]],
+    shortcuts: [["#choose-ends", "Find my adapter"], ["#thread-chart", "Thread chart"], ["#measure-thread", "Measure a thread"], ["#custom-adapter-video", "Watch the sample"]],
     review: {
       heading: "Have a drawing or mating sample?",
       note: "Include both ends, the seal location, target market and estimated quantity. We will review the fit before quoting.",
@@ -47,7 +71,7 @@ const selectionGuides: Partial<Record<string, SelectionGuide>> = {
   [quickGuideSlug]: {
     Content: QuickConnectComparison,
     image: "/images/products/lh-3604z-on-hose.png",
-    shortcuts: [["#quick-connect-comparison", "Compare three fittings"], ["#tap-installation", "Watch tap installation (0:25)"]],
+    shortcuts: [["#quick-connect-comparison", "Compare three fittings"], ["#water-stop-operation", "How a water stop works"], ["#tap-installation", "Watch tap installation (0:25)"]],
     review: {
       heading: "Will your nozzle open the water stop?",
       note: "Send a profile photo or drawing of the nozzle plug, its insertion length and your hose dimensions. Include the flow and shut-off checks you need.",

@@ -63,6 +63,22 @@ function AdapterSelection() {
         <p>This combination is a drawing-based enquiry, not a listed brass stock item. Specify male or female on each end, mark the sealing surfaces and tell us whether the hose must swivel after installation.</p>
         <a className="button" rel="nofollow" href={quote("Custom brass adapter: 3/4-inch GHT x 1-inch NPT — drawing review")}>Request a custom adapter quote</a>
       </div>
+      <section id="custom-female-ght-male-npt" className="category-buyer-panel" aria-labelledby="female-ght-male-npt-title" style={{ scrollMarginTop: 130 }}>
+        <div>
+          <span className="eyebrow">Custom enquiry example</span>
+          <h2 id="female-ght-male-npt-title">1″ female GHT to 1″ male NPT brass adapter</h2>
+          <p>This is a drawing request, not a stock model. The photographed sample above has internal threads at both ends.</p>
+        </div>
+        <div>
+          <p><strong>Hose side:</strong> If your hose fitting has 1″ male GHT, specify 1″ female GHT on the adapter.</p>
+          <p><strong>Pipe side:</strong> If the equipment port has 1″ female NPT, specify 1″ male NPT on the adapter.</p>
+          <p>Hose bore does not identify the thread. Mark pitch, tolerances and sealing faces on both drawings.</p>
+          <div className="custom-adapter-sample-actions">
+            <a className="button" rel="nofollow" href={quote("Custom brass adapter: 1-inch GHT female x 1-inch NPT male — drawing review")}>Request drawing review</a>
+            <Link className="text-link" prefetch={false} href="/resources/ght-to-npt-brass-adapter-3-4-1-inch-guide#measure-thread">See the thread measurement diagram →</Link>
+          </div>
+        </div>
+      </section>
     </section>
   );
 }
@@ -130,6 +146,7 @@ export default async function BrassCategoryPage({ params }: Props) {
             <h1>{config.h1}</h1>
             <p>{config.introduction}</p>
             {config.modelComparison && <a className="connector-sample-link" href="#connector-model-comparison">Compare models &amp; request a quote ↓</a>}
+            {config.slug === "brass-hose-adapters" && <a className="connector-sample-link" href="#custom-female-ght-male-npt">See a 1″ female GHT to 1″ male NPT enquiry ↓</a>}
             {config.slug === "brass-hose-couplings" && <a className="connector-sample-link" href="#coupling-models">Compare brass and aluminum models ↓</a>}
           </div>
         </section>

@@ -15,7 +15,7 @@ test("LH-3604Z has a single canonical, verified photos, matching size and a quot
   assert.match(overview, /1\/2-inch nominal brass connector/);
   assert.match(page, /No thread standard is specified for LH-3604Z/);
   assert.ok(built("/sitemap.xml.body").split("</url>").some(entry =>
-    entry.includes("<loc>" + canonical + "</loc>") && entry.includes("<lastmod>2026-12-15</lastmod>")));
+    entry.includes("<loc>" + canonical + "</loc>") && entry.includes("<lastmod>2026-12-25</lastmod>")));
   const names = ["lh-3604z-brass-quick-connector", "quick-connect-open-vs-water-stop", "lh-3604z-on-hose"];
   const pictures = overview.match(/<img\b[^>]*>/g);
   for (const name of names) {

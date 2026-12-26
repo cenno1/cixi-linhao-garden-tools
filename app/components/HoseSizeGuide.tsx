@@ -51,9 +51,25 @@ export function HoseSizeGuide() {
         <p>These examples come from <a href="https://dixonvalve.com/en/products/standard-shank-ght-male/5900812clf">Dixon’s hose shank table</a>. TPI means threads per inch. The metric values are rounded conversions of the nominal IDs, not manufacturing tolerances or a guarantee of fit.</p>
       </section>
 
+      <section id="hose-repair-end" aria-labelledby="hose-repair-title">
+        <h2 id="hose-repair-title">Do I need a male or female hose repair end?</h2>
+        <p><strong>Look at the part you’re keeping.</strong> If the old fitting is gone, the 5/8″ or 3/4″ mark on the cut hose cannot tell you which thread to order. For a direct connection, match the thread standard and size but choose the opposite gender.</p>
+        <table className={styles.chart}>
+          <caption>Example: 3/4″ hose ID, faucet and nozzle both confirmed as 3/4″ GHT</caption>
+          <thead><tr><th scope="col">Keep</th><th scope="col">Its thread</th><th scope="col">New hose end</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Faucet</th><td>Male (outside)</td><td>Female 3/4″ GHT with a matching washer seat</td></tr>
+            <tr><th scope="row">Nozzle</th><td>Female (inside)</td><td>Male 3/4″ GHT with a face that seals against the nozzle washer</td></tr>
+          </tbody>
+        </table>
+        <p>Dixon lists both a <a href="https://dixonvalve.com/en/products/standard-shank-ght-female-swivel-nut/5911212c">female</a> and a <a href="https://dixonvalve.com/en/products/standard-shank-ght-male/5901212c">male</a> fitting for that bore. For the female end, ask LINHAO to check <Link prefetch={false} href="/products/brass-female-connector-3681">LH-3681</Link> or <Link prefetch={false} href="/products/brass-female-connector-3682">LH-3682</Link> against your drawing. Neither catalog entry confirms a GHT thread.</p>
+        <p><strong>Example nozzle-end request:</strong> “Photo A shows the cut hose with its measured ID and OD. Drawing B shows the nozzle’s female 3/4″ GHT inlet and washer. Please quote the matching male brass end. Confirm the barb fits the 3/4″ bore and show the required clamp range for the hose OD over the barb.”</p>
+      </section>
+
       <section id="choose-fitting" aria-labelledby="hose-choice-title">
         <span className="eyebrow">Which part are you replacing?</span>
         <h2 id="hose-choice-title">Start at the joint that needs to fit</h2>
+        <p><Link href="/resources/brass-hose-barb-vs-threaded-adapter-vs-quick-connect" prefetch={false}>Compare hose barbs, threaded adapters and quick connects →</Link></p>
         <div className={styles.example}>
           <Image src="/images/products/lh-3604z-on-hose.png" width={459} height={328}
             alt="Blue hose entering the retaining nut on the left of a brass LH-3604Z, with the tool socket on the right" />

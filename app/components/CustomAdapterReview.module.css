@@ -1,0 +1,78 @@
+.views {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-block: 28px;
+}
+
+.views img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.views h3 {
+  font-size: 1.2rem;
+  font-weight: 750;
+  color: var(--green-950);
+  margin-block: 16px 8px;
+}
+
+.views figcaption p {
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.sheet {
+  background: var(--green-50);
+  padding: clamp(16px, 4vw, 36px);
+  border-top: 4px solid var(--green-800);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-block: 22px;
+}
+
+.fields label:last-child { grid-column: 1 / -1; }
+
+.sheet label {
+  display: block;
+  color: var(--green-950);
+  font-weight: 700;
+}
+
+.sheet textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px;
+  border: 1px solid #82998a;
+  border-radius: 4px;
+  background: white;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.sheet textarea:focus-visible { outline: 2px solid var(--green-800); }
+.sheet textarea::placeholder { color: #57675c; }
+.sheet :is(button, p) { margin-top: 14px; }
+.sheet [role="status"]:empty { margin: 0; }
+
+@media (max-width: 680px) {
+  .views, .fields { grid-template-columns: 1fr; }
+  .views figure {
+    display: grid;
+    grid-template-columns: 34% minmax(0, 1fr);
+    gap: 14px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+  .views h3 { margin-top: 0; }
+}

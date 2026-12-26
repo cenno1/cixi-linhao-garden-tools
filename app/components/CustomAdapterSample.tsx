@@ -1,6 +1,7 @@
 import Image from "next/image";
+import Link from "next/link";
 
-const samplePhotos = [
+export const samplePhotos = [
   { src: "/images/products/custom-brass-1in-ght-1in-npt-body.jpg", width: 1080, height: 1920, alt: "Two LINHAO custom brass adapter samples showing hexagonal bodies and different grip patterns", caption: "Body views: hexagonal wrench flats and two exterior grip patterns." },
   { src: "/images/products/custom-brass-1in-ght-1in-npt-washer-end.jpg", width: 1080, height: 1920, alt: "Internal threaded ends of the custom brass adapter samples with black washers visible", caption: "Washer-side view: internal threads and black washers are visible." },
   { src: "/images/products/custom-brass-1in-ght-1in-npt-opposite-end.jpg", width: 810, height: 1440, alt: "Opposite ends of the LINHAO custom brass adapter samples showing internal threads", caption: "Opposite-end view: internal threads and the bore are visible." },
@@ -25,6 +26,7 @@ export function CustomAdapterSample() {
           </figure>
         ))}
       </div>
+      {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- keyboard users must be able to scroll the wide table horizontally */}
       <div className="engineering-spec-table-wrap" role="region" aria-label="Custom brass adapter sample facts" tabIndex={0}>
         <table className="engineering-spec-table">
           <thead><tr><th scope="col">Project detail</th><th scope="col">Confirmed information / approval requirement</th></tr></thead>
@@ -39,7 +41,8 @@ export function CustomAdapterSample() {
       <p>This 1-inch GHT project is different from the 3/4-inch GHT × 1-inch NPT enquiry example below. Do not assume it fits a standard 3/4-inch GHT connection. Photographs are not a dimensioned thread specification or proof of continuous swivel operation.</p>
       <div className="custom-adapter-sample-actions">
         <a className="button" rel="nofollow" href={quote}>Request a Quote for This Custom Configuration</a>
-        <a href="/resources/ght-to-npt-brass-adapter-3-4-1-inch-guide">Read the GHT-to-NPT selection guide</a>
+        <Link href="/resources/ght-to-npt-brass-adapter-3-4-1-inch-guide" prefetch={false}>Read the GHT-to-NPT selection guide</Link>
+        <Link href="/resources/custom-brass-adapter-sample-review#review-sheet" prefetch={false}>Prepare a sample review sheet →</Link>
       </div>
     </section>
   );

@@ -17,7 +17,7 @@ test("custom sample preserves owner-confirmed interfaces without replacing catal
   assert.ok(sample.includes("1-inch GHT × 1-inch NPT brass adapter"));
   for (const phrase of ["internal threads at both ends", "black washer", "alloy grade is to be specified", "different from the 3/4-inch GHT", "not a catalogue stock-model listing", "approved thread drawing"]) assert.ok(sample.includes(phrase), phrase);
   assert.ok(sample.includes(encodeURIComponent("Custom brass sample: 1-inch GHT x 1-inch NPT — drawing review") + "#quote-form"));
-  assert.doesNotMatch(sample, /LH-3619|NBR|EPDM|\b\d+\s*(?:psi|bar)\b|\"@type\":\"(?:Offer|Product)\"/);
+  assert.doesNotMatch(sample, /LH-3619|NBR|EPDM|\b\d+\s*(?:psi|bar)\b|"@type":"(?:Offer|Product)"/);
   assert.match(html, /not a listed brass stock item/);
   assert.ok(guide.includes('href="' + categoryPath + "#" + anchor + '"'));
   assert.ok(guide.includes("standard-thread pitch figures in this guide are not a production specification for the custom 1-inch GHT end"));
@@ -45,8 +45,7 @@ test("only changed URLs gain the sample revision date; original publication and 
   const sitemap = read(built + "/sitemap.xml.body");
   for (const path of [categoryPath, guidePath]) {
     const entry = sitemap.split("</url>").find(x => x.includes("https://linhaogarden.com" + path + "</loc>"));
-    const revision = path === guidePath ? "2026-12-25" : "2026-12-09";
-    assert.ok(entry.includes(`<lastmod>${revision}</lastmod>`));
+    assert.ok(entry.includes("<lastmod>2026-12-25</lastmod>"));
   }
   const home = sitemap.split("</url>").find(x => x.includes("https://linhaogarden.com</loc>"));
   assert.ok(home.includes("<lastmod>2026-12-25</lastmod>"));
