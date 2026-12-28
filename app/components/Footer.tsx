@@ -6,9 +6,11 @@ export function Footer() {
   return (
     <footer className="site-footer">
       <div className="container footer-grid">
-        <div className="footer-brand"><img src="/images/cixi-linhao-logo.png" alt="CIXI LINHAO" /><p>Cixi Linhao Metal Product Co., Ltd. · Custom brass and aluminum valves and hose fittings.</p></div>
+        <div className="footer-brand"><img src="/images/cixi-linhao-logo.png" alt="CIXI LINHAO" /><p>Cixi Linhao Metal Product Co., Ltd. · Custom brass components, water fittings and aluminum hose fittings.</p></div>
         <div>
           <h3>Products</h3>
+          <Link prefetch={false} href="/products/materials/lead-free-brass">Lead-Free Brass Water Fittings</Link>
+          <Link prefetch={false} href="/capabilities#custom-brass-parts">Machined Brass Parts</Link>
           <Link prefetch={false} href="/products/categories/brass-quick-connectors">Brass Quick Connectors</Link>
           <Link prefetch={false} href="/products/categories/brass-hose-adapters">Brass Hose Adapters</Link>
           <Link prefetch={false} href="/products/categories/brass-hose-splitters">Brass Hose Splitters</Link>

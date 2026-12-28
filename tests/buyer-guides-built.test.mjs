@@ -41,7 +41,7 @@ test("mobile, desktop, footer and homepage expose the same guide collection as t
   const revised = sitemap.split("</url>").filter(e => e.includes("<lastmod>2026-12-25</lastmod>"))
     .map(e => e.match(/<loc>([^<]+)<\/loc>/)[1]);
   assert.deepEqual(revised.sort(), [
-    origin, origin + "/resources", ...guides.map(g => origin + "/" + g),
+    origin + "/resources", ...guides.map(g => origin + "/" + g),
     origin + "/products/categories/brass-hose-adapters",
     ...modelChecks.map(([slug]) => origin + "/products/" + slug),
   ].sort());

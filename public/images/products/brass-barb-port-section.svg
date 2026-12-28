@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 388" role="img" aria-labelledby="title desc">
+  <title id="title">Threaded port to hose barb, illustrative section</title>
+  <desc id="desc">The thread and seal at end A, hose bore and retention at end B, and through-bore are separate drawing requirements. Not to scale.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#bde4c7" stroke-opacity=".13"/>
+    </pattern>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+      <rect width="8" height="8" fill="#ae893e" fill-opacity=".24"/>
+      <path d="M0 0V8" stroke="#e8bb63" stroke-width="2"/>
+    </pattern>
+    <path id="wall" d="M80 171V144l6-7 6 7 6-7 6 7 6-7 6 7 6-7 6 7 6-7 6 7 6-7 6 7 6-7 6 7 6-7 6 7 6-7 6 7 6-7 6 7h26v-30l8-8h68l8 8v36h36v-10l40 10v-10l40 10v-10l40 10v-10l48 13 6 6v12Z"/>
+  </defs>
+  <path fill="#0c3729" d="M0 0H600V388H0Z"/>
+  <path fill="url(#grid)" d="M0 0H600V388H0Z"/>
+  <g fill="url(#hatch)" stroke="#f3cd82" stroke-width="2" stroke-linejoin="round">
+    <use href="#wall"/>
+    <use href="#wall" transform="translate(0 388) scale(1 -1)"/>
+  </g>
+  <path stroke="#b4d7c4" stroke-dasharray="16 5 3 5" d="M40 194H560"/>
+  <path fill="none" stroke="#cee7d5" stroke-width="1.6" d="M148 139V84L123 59H45M422 146V84l25-25h108M311 218v86l23 23h145"/>
+  <g fill="#ffe0a0">
+    <circle cx="148" cy="139" r="4"/><circle cx="422" cy="146" r="4"/><circle cx="311" cy="218" r="4"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="21" font-weight="bold" fill="#f6fbf5">
+    <text x="45" y="48">A / Port thread</text>
+    <text x="555" y="48" text-anchor="end">B / Hose barb</text>
+    <text x="342" y="315">Through-bore</text>
+  </g>
+  <text x="45" y="353" font-family="monospace" font-size="15" letter-spacing="2" fill="#c3ddcb">SECTION   /   NOT TO SCALE</text>
+</svg>

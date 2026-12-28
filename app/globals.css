@@ -158,7 +158,8 @@ button, summary, a { -webkit-tap-highlight-color: transparent; }
 .form-intro { margin-bottom: 28px; text-align: center; }
 .form-intro h2 { margin: 8px 0 10px; font-size: 2.2rem; line-height: 1.08; }
 .form-intro p { max-width: 600px; margin: auto; color: #b8c8bd; font-size: .87rem; }
-.form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.inquiry-form, .inquiry-form label, .inquiry-form select { min-width: 0; }
 .inquiry-form label { display: grid; gap: 7px; margin-bottom: 18px; color: #e8eeea; font-size: .72rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
 .inquiry-form label > span, .inquiry-form label small { color: #c9d6cc; }
 .inquiry-form input, .inquiry-form select, .inquiry-form textarea { width: 100%; border: 1px solid #465b4c; border-radius: 2px; background: #163829; color: white; padding: 13px 14px; outline: none; }
@@ -609,6 +610,9 @@ button, summary, a { -webkit-tap-highlight-color: transparent; }
 .capability-overview-grid article { min-height: 210px; padding: 32px; border: 1px solid var(--line); background: var(--soft); }
 .capability-overview-grid h3 { margin: 0 0 14px; color: var(--green-950); font-size: 1.25rem; }
 .capability-overview-grid p { margin: 0; color: var(--muted); font-size: .9rem; }
+.capability-overview-grid article:has(> .text-link) { display: flex; flex-direction: column; }
+.capability-overview-grid article > .text-link { margin-top: auto; padding-top: 20px; font-size: .95rem; }
+#applications, #catalogue, #custom-brass-parts { scroll-margin-top: 122px; }
 .capability-materials { background: var(--green-50); }
 .capability-split { display: grid; grid-template-columns: .82fr 1.18fr; gap: 80px; align-items: start; }
 .capability-split h2, .capability-technical h2 { margin: 14px 0 22px; color: var(--green-950); font-size: clamp(2.4rem,4vw,3.7rem); line-height: 1.08; letter-spacing: -.04em; }

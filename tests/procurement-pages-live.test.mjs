@@ -57,3 +57,38 @@ test("homepage gives priority models crawlable detail links, not just enquiry li
     assert.ok(html.includes(`href="/products/${slug}"`), slug);
   }
 });
+
+const quoteForm = async (query) => {
+  const page = await load("/contact?" + query);
+  assert.ok(page.includes('rel="canonical" href="https://linhaogarden.com/contact"'));
+  return page.match(/<form id="quote-form"[^>]*>(.*?)<\/form>/s)[1];
+};
+const selected = (form, name) => form.split('name="' + name + '"')[1].split("</select>")[0]
+  .match(/<option[^>]*\bselected\b[^>]*>([^<]+)/)?.[1];
+
+test("custom project links prefill editable quote details for the matching fitting or component", async () => {
+  for (const [key, reference, water] of [
+    ["lead-free", "Lead-free brass water fitting", true],
+    ["filter-adapter", "Threaded filter housing adapter", true],
+    ["plumbing-elbow", "90° plumbing elbow", true],
+    ["pump-barb", "Pump outlet hose barb", true],
+    ["threaded-insert", "Brass threaded insert", false],
+    ["machined-bushing", "Machined brass bushing", false],
+    ["valve-nut", "Brass valve nut", false],
+  ]) {
+    const form = await quoteForm("project=" + key);
+    assert.equal(selected(form, "material"), water ? "Lead-free brass (grade to confirm)" : "Brass (grade to confirm)", key);
+    assert.equal(selected(form, "productType"), water ? "Water fittings for OEM equipment" : "Custom Brass Components", key);
+    assert.ok(form.includes(">Reference: " + reference), key);
+  }
+});
+
+test("unrecognized or repeated project keys do not override the standard quote form", async () => {
+  const blank = await quoteForm("");
+  for (const query of ["project=__proto__", "project=unlisted", "project=lead-free&project=valve-nut"]) {
+    const form = await quoteForm(query);
+    for (const name of ["material", "productType"]) assert.equal(selected(form, name), selected(blank, name));
+    assert.doesNotMatch(form, />Reference: /);
+  }
+  assert.match(await quoteForm("product=LH-3672A"), />Reference: LH-3672A/);
+});

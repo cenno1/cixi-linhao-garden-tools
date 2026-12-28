@@ -10,20 +10,23 @@ import { products } from "./data/products";
 import { customManufacturingFaqs } from "./data/custom-manufacturing";
 import { company, companyOrganization } from "./data/company";
 
+const homeTitle = "Custom Brass Fittings & Machined Parts Manufacturer | LINHAO";
+const homeDescription = "Source garden hose fittings, specify lead-free brass water fittings or send drawings for custom brass inserts, bushings and valve parts. Request an OEM quote.";
+
 export const metadata: Metadata = {
-  title: { absolute: "Custom Brass Garden Hose Fittings Manufacturer | LINHAO" },
-  description: "Custom brass fittings manufacturer for garden hose connectors, adapters, couplings and valves. Send drawings or samples to Cixi Linhao for an OEM quote.",
+  title: { absolute: homeTitle },
+  description: homeDescription,
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Custom Brass Garden Hose Fittings Manufacturer | LINHAO",
-    description: "OEM brass hose connectors, adapters, couplings and valves developed from your drawings, samples and specifications. Aluminum fitting enquiries also welcome.",
+    title: homeTitle,
+    description: homeDescription,
     url: "/",
     images: [{ url: "/images/custom-brass-fittings-cnc-hero.png", alt: "Custom brass garden hose fittings and CNC machining details" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Custom Brass Garden Hose Fittings Manufacturer | LINHAO",
-    description: "Send your drawing or sample for custom brass hose fitting manufacturing and OEM quotation.",
+    title: homeTitle,
+    description: homeDescription,
     images: ["/images/custom-brass-fittings-cnc-hero.png"],
   },
 };
@@ -36,6 +39,20 @@ const highlights = [
 ];
 
 const homepageProductCategories = [
+  {
+    name: "Lead-Free Brass Water Fittings",
+    description: "Specify the alloy and documents for a custom water connection.",
+    image: "/images/products/brass-barb-port-section.svg",
+    imageAlt: "Illustration of a threaded port and hose barb in section",
+    href: "/products/materials/lead-free-brass",
+  },
+  {
+    name: "Machined Brass Parts",
+    description: "Send an insert, bushing or valve nut drawing for review.",
+    image: "/images/factory/automated-cnc-machining.png",
+    imageAlt: "Automated loading at a machining station",
+    href: "/capabilities#custom-brass-parts",
+  },
   {
     name: "Quick Connectors",
     description: "Fast hose and accessory connection options.",
@@ -67,10 +84,10 @@ const homepageProductCategories = [
     href: "/products/categories/hose-reel-brass-fittings",
   },
   {
-    name: "Custom Brass Parts",
-    description: "Components developed from drawings, samples and specifications.",
+    name: "Hose Couplings",
+    description: "Hose ends, repair connections and coupling sets.",
     image: "/images/products/catalogue/lh-3601.jpg",
-    href: "/capabilities",
+    href: "/products/categories/brass-hose-couplings",
   },
   {
     name: "Aluminum Hose Fittings",
@@ -173,9 +190,9 @@ export default function Home() {
           <div className="container hero-grid">
             <div className="hero-copy">
               <span className="eyebrow">Cixi Linhao Metal Product Co., Ltd. · OEM / ODM</span>
-              <h1>Custom Brass Garden Hose Fittings Manufacturer</h1>
+              <h1>Custom Brass Fittings &amp; Machined Parts</h1>
               <p className="hero-project-line">From drawing or sample to production.</p>
-              <p>OEM &amp; ODM brass hose connectors, adapters, couplings, swivels and valves made to your approved specifications. Work with Cixi Linhao Metal Product Co., Ltd. on custom brass components and aluminum fitting projects.</p>
+              <p>We manufacture garden hose fittings and custom brass components. Send your drawing for a pump connection, filter adapter or machined part. For water systems, <Link prefetch={false} className="text-link" href="/products/materials/lead-free-brass">specify lead-free brass →</Link></p>
               <ul className="hero-capabilities">
                 <li>Custom dimensions</li>
                 <li>Threads reviewed against your drawing</li>
@@ -199,13 +216,13 @@ export default function Home() {
         <section className="section home-product-categories">
           <div className="container">
             <div className="section-heading centered-heading">
-              <span className="eyebrow">Valves and hose fittings</span>
-              <h2>Garden hose fittings for your OEM project</h2>
+              <span className="eyebrow">Catalogue and made-to-drawing projects</span>
+              <h2>Brass parts, water connections and garden hose fittings</h2>
             </div>
             <div className="home-product-category-grid">
               {homepageProductCategories.map((category) => (
                 <a className="home-product-category-card" href={category.href} key={category.name}>
-                  <div className="home-product-category-image"><img src={category.image} alt={category.name} /></div>
+                  <div className="home-product-category-image"><img src={category.image} alt={category.imageAlt ?? category.name} loading="lazy" /></div>
                   <div className="home-product-category-copy"><h3>{category.name}</h3><p>{category.description}</p><span>View category →</span></div>
                 </a>
               ))}
