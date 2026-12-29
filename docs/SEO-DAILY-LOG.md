@@ -2,6 +2,14 @@
 
 This log is updated by the daily SEO growth loop. Do not invent unavailable metrics; use `N/A` and state the missing source.
 
+## 2026-12-28 — Expand drawing enquiries beyond garden hose fittings
+
+- Manual request. GitHub main c7a9c9a (PR #12 merged), no open PRs at check. Live home, products and capabilities returned 200; sitemap contained 60 URLs. Local revision only, not a deployment. Excluded the pre-existing local homepage image deletion.
+- Added /products/materials/lead-free-brass for filter adapters, plumbing elbows and pump hose barbs, with an original unscaled section sketch. Added inserts, bushings and valve nuts at /capabilities#custom-brass-parts. Seven editable enquiry presets including general water fittings. Catalogue examples show shape only; existing models and aluminum range retained.
+- Owner approved publishing 13 numeric results from one anonymous material analysis, not a model or lot. Preserved reported precision; no original image, inferred grade, absolute zero, certification or drinking-water claim. Distinguish [lead content](https://www.nsf.org/knowledge-library/nsf-ansi-can-372-technical-requirements) from [health effects](https://www.nsf.org/knowledge-library/nsf-ansi-standard-61-drinking-water-system-components-health-effects).
+- Production build, TypeScript, changed-file ESLint, 66 local regression tests and 6 local HTTP tests passed. Checked 161 internal links including 29 fragments. Sitemap: 61 URLs, five new/revised dates. At 375px clicked through from filter and bushing to verify different material selections; also checked 1280px hero. Mock webhook only; no live enquiry or delivery claim.
+- Post-deployment: verify production, then check and request Google and Bing indexing for the new and changed canonical URLs as needed, not query variants. No submissions for local pages. Search, AI referrals and qualified enquiries for this change: N/A.
+
 ## 2026-12-25 — Help buyers identify a connection before requesting a drawing review
 
 - Manual follow-up on the same branch as 043b646 (pushed, not merged). GitHub main 72503d9; production sitemap still has seven public guides and the new sample-review URL returned 404. No duplicate URLs, PRs or indexing requests. Unrelated local hero deletion excluded.

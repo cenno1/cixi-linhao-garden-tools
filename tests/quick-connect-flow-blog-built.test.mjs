@@ -45,6 +45,6 @@ test("source links and sitemap describe this change without refreshing unrelated
     const revision = changed === category ? "2026-12-13" : "2026-12-25";
     assert.ok(entry?.includes(`<lastmod>${revision}</lastmod>`));
   }
-  const unchanged = sitemap.split("</url>").find(x => x.includes("https://linhaogarden.com/products</loc>"));
-  assert.ok(unchanged?.includes("<lastmod>2026-10-20</lastmod>"));
+  const unchanged = sitemap.split("</url>").find(x => x.includes("https://linhaogarden.com/products/materials/aluminum</loc>"));
+  assert.ok(unchanged?.includes("<lastmod>2026-10-04</lastmod>"));
 });

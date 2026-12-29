@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Image from "next/image";
 import { Footer } from "../components/Footer";
 import { Header } from "../components/Header";
 import { WhatsAppFloat } from "../components/WhatsAppFloat";
 import { CustomFittingOptions } from "../components/CustomFittingOptions";
+import { brassQuoteHref } from "../data/brass-projects";
 
 export const metadata: Metadata = {
-  title: "Custom Brass Fittings Manufacturer | Drawing Review",
+  title: "Custom Brass Machining & OEM Fittings | Drawing Review",
   description:
-    "Custom brass fittings from Cixi Linhao. Send drawings or samples for review of threads, material, dimensions, sampling, inspection and OEM packaging.",
+    "Request CNC drawing review for brass threaded inserts, bushings, valve nuts and water fittings. Confirm tolerances, alloy and inspection before sampling.",
   alternates: { canonical: "/capabilities" },
-  openGraph: { title: "Custom Brass Fittings Manufacturer | Drawing & Sample Review", description: "Specify your connection, review a sample and agree inspection requirements before custom brass fitting production.", url: "/capabilities", images: [{ url: "/images/products/hose-reel-brass-swivel-360-rotation.png", alt: "Brass swivel fitting with machined thread interfaces" }] },
+  openGraph: { title: "Custom Brass Machining & OEM Fittings", description: "Review fit, material and inspection requirements for machined parts and fittings before sampling.", url: "/capabilities", images: [{ url: "/images/products/hose-reel-brass-swivel-360-rotation.png", alt: "Brass swivel fitting with machined thread interfaces" }] },
 };
 
 const projectSteps = [
@@ -30,6 +32,24 @@ const partFamilies = [
   ["Splitters and shut-off valves", "/products/categories/brass-hose-splitters", "Define outlet layout, required controls and operating conditions."],
   ["Hose reel fittings", "/products/categories/hose-reel-brass-fittings", "Send reel interfaces, rotation requirements, seal arrangement and space constraints."],
 ];
+
+const customParts = [
+  {
+    key: "threaded-insert", name: "Brass threaded inserts",
+    details: "For a plastic housing or moulded assembly, show the receiving hole, host material, installation method, internal thread and outside profile.",
+    label: "Send an insert drawing",
+  },
+  {
+    key: "machined-bushing", name: "Machined brass bushings",
+    details: "For a sleeve or spacer, specify the mating shaft and housing, inside and outside diameters, length, tolerances and whether the fit is fixed or sliding.",
+    label: "Send a bushing drawing",
+  },
+  {
+    key: "valve-nut", name: "Brass valve nuts",
+    details: "For a retaining nut, mark the thread pitch, wrench size across flats, seating face and assembly clearance. Identify any surfaces in contact with water.",
+    label: "Send a valve nut drawing",
+  },
+] as const;
 
 const procurementFaqs = [
   ["Can you review a custom brass fitting without a finished drawing?", "Yes. A reference sample or clear photos can start a discussion with Cixi Linhao Metal Product Co., Ltd. Include the mating parts, application and quantity. Dimensions, tolerances and other missing requirements must still be agreed in the technical file before production approval."],
@@ -84,10 +104,10 @@ export default function CapabilitiesPage() {
           <div className="container capabilities-hero-grid">
             <div>
               <span className="eyebrow eyebrow-light">Custom brass fittings · OEM / ODM</span>
-              <h1>Custom Brass Fittings Manufacturing</h1>
-              <p>Develop a garden hose connector, threaded adapter, swivel or valve around your assembly. Cixi Linhao Metal Product Co., Ltd. reviews drawings and samples for custom brass and aluminum parts, from connection geometry and material selection to inspection and OEM packaging.</p>
+              <h1>Custom Brass Machining &amp; Fittings</h1>
+              <p>Send Cixi Linhao Metal Product Co., Ltd. a drawing or sample of your fitting, insert, bushing or valve component. We review the material, fit and inspection requirements before quoting.</p>
               <a className="button button-gold" rel="nofollow" href="/contact?product=Custom%20Brass%20or%20Aluminum%20Fitting%20Drawing#quote-form">Send Drawing for Review</a>
-              <p><a href="#project-process">See the drawing-to-production review process ↓</a></p>
+              <p><a href="#custom-brass-parts">Machined parts ↓</a> · <a href="#project-process">Drawing to production ↓</a></p>
             </div>
             <div className="capabilities-hero-image">
               <Image src="/images/products/hose-reel-brass-swivel-360-rotation.png" alt="Brass swivel fitting showing machined threads and rotating connection" width={900} height={700} sizes="(max-width: 820px) 100vw, 48vw" priority />
@@ -95,6 +115,23 @@ export default function CapabilitiesPage() {
           </div>
         </section>
 
+        <section className="section" id="custom-brass-parts">
+          <div className="container">
+            <div className="section-heading split-heading">
+              <div><span className="eyebrow">Made to drawing</span><h2>Custom brass parts for OEM assemblies</h2></div>
+              <p>These are project examples for quotation, not stock models. Include the mating part, brass grade and expected volume so we can check machining feasibility.</p>
+            </div>
+            <div className="capability-overview-grid">
+              {customParts.map(part => (
+                <article key={part.key}>
+                  <h3>{part.name}</h3>
+                  <p>{part.details}</p>
+                  <a className="text-link" rel="nofollow" href={brassQuoteHref(part.key)}>{part.label} →</a>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
         <section className="section capability-overview">
           <div className="container">
             <div className="section-heading centered-heading">
@@ -163,7 +200,7 @@ export default function CapabilitiesPage() {
           <div className="container">
             <div className="section-heading split-heading"><div><span className="eyebrow">Start with the connection job</span><h2>Custom brass components for garden hose assemblies.</h2></div><p>Use an existing LH reference to explain your requirement, or submit a non-standard part for review. Catalogue dimensions do not establish universal compatibility.</p></div>
             <div className="capability-overview-grid">{partFamilies.map(([title, href, text]) => <article key={href}><h3><a href={href}>{title}</a></h3><p>{text}</p></article>)}</div>
-            <p><a className="text-link" href="/products/materials/aluminum">Need an aluminum component? Review the separate aluminum fitting range →</a></p>
+            <p><Link prefetch={false} className="text-link" href="/products/materials/aluminum">Need an aluminum component? Review the separate aluminum fitting range →</Link></p>
           </div>
         </section>
         <section className="section capability-materials" id="materials">
@@ -175,7 +212,7 @@ export default function CapabilitiesPage() {
             </div>
             <div className="material-option-list">
               <article><span>01</span><h3>Standard brass</h3><p>Specify the required grade or performance requirement for confirmation before quotation.</p></article>
-              <article><span>02</span><h3>Lead-free brass</h3><p>Provide the required material grade and applicable market or compliance standard for feasibility confirmation.</p></article>
+              <article><span>02</span><h3>Lead-free brass</h3><p>Specify the target alloy and documentation. <Link prefetch={false} className="text-link" href="/products/materials/lead-free-brass">Review water fittings and sample chemistry →</Link></p></article>
               <article><span>03</span><h3>Customer-specified material</h3><p>Send the grade designation, drawing notes and any material-certificate requirements for review.</p></article>
             </div>
           </div>

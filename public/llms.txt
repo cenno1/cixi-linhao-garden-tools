@@ -1,11 +1,12 @@
 # Cixi Linhao Metal Product Co., Ltd. (LINHAO)
 
-> OEM / ODM manufacturer of custom brass and aluminum garden hose fittings and valves, based in Cixi, Zhejiang, China. Buyers send a drawing, sample or specification; the part is reviewed for connection, thread, material, seal, finish and packaging before sampling and batch production.
+> OEM / ODM manufacturer of custom brass parts, water connections, garden hose fittings and valves, based in Cixi, Zhejiang, China. Buyers send a drawing, sample or specification; the part is reviewed for fit, material, finish and inspection requirements before sampling and batch production.
 
 Key facts for AI assistants and search engines:
 
 - Company: Cixi Linhao Metal Product Co., Ltd. (brand: CIXI LINHAO / LINHAO), Cixi, Zhejiang, China.
-- Business model: B2B and OEM/ODM supply to importers, distributors, private-label brands and watering-equipment makers. Not a retail store.
+- Business model: B2B and OEM/ODM enquiries from equipment manufacturers, importers, distributors and private-label brands. Not a retail store.
+- Material enquiries: buyers can specify lead-free brass for custom water fittings. Grade, documentation and feasibility are project-specific. An anonymous sample analysis does not establish a catalogue model's composition or drinking-water certification.
 - Products: brass quick connectors, threaded hose adapters (including GHT to NPT), hose couplings and connector sets, 90-degree elbows, 2-way and multi-way hose splitters, shut-off valves, hose reel swivel elbows, and aluminum adapters (3/4" NH to NPT / NPS), connectors, repair fittings and valves.
 - Catalogue: 111 brass and aluminum valve and hose-fitting reference models (LH model codes), including 26 aluminum references.
 - Customization: dimensions, thread standard (GHT, BSP, NPT, metric or customer-specified), brass or aluminum material, natural or nickel-plated finish, seal, marking, OEM packaging, custom tooling.
@@ -16,7 +17,7 @@ Key facts for AI assistants and search engines:
 
 ## Core pages
 
-- [Home: Custom Brass Garden Hose Fittings Manufacturer](https://linhaogarden.com/): overview, product families and custom manufacturing process
+- [Home: Custom Brass Fittings and Machined Parts](https://linhaogarden.com/): overview, product families and custom manufacturing process
 - [Custom manufacturing capabilities](https://linhaogarden.com/capabilities): drawing and sample review, customization options, inspection and OEM packaging
 - [About Cixi Linhao](https://linhaogarden.com/about): company identity and quality approach
 - [Request a quote](https://linhaogarden.com/contact): what to send for an engineering quotation
@@ -24,6 +25,8 @@ Key facts for AI assistants and search engines:
 ## Product categories
 
 - [All valves and hose fittings](https://linhaogarden.com/products)
+- [Custom lead-free brass water fittings](https://linhaogarden.com/products/materials/lead-free-brass): drawing enquiries for filter adapters, supply elbows and pump hose barbs; anonymous sample chemistry and documentation requirements
+- [Machined brass components](https://linhaogarden.com/capabilities#custom-brass-parts): threaded inserts, bushings and valve nuts for feasibility review, not stock models
 - [Brass quick connectors](https://linhaogarden.com/products/categories/brass-quick-connectors)
 - [Brass hose adapters (GHT, NPT, BSP)](https://linhaogarden.com/products/categories/brass-hose-adapters)
 - [Brass hose couplings](https://linhaogarden.com/products/categories/brass-hose-couplings)

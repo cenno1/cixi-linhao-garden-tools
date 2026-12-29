@@ -48,7 +48,7 @@ test("only changed URLs gain the sample revision date; original publication and 
     assert.ok(entry.includes("<lastmod>2026-12-25</lastmod>"));
   }
   const home = sitemap.split("</url>").find(x => x.includes("https://linhaogarden.com</loc>"));
-  assert.ok(home.includes("<lastmod>2026-12-25</lastmod>"));
+  assert.ok(home.includes("<lastmod>2026-12-28</lastmod>"));
   assert.ok(html.includes('rel="canonical" href="https://linhaogarden.com' + categoryPath + '"'));
   assert.equal((html.match(/<h1[ >]/g) || []).length, 1);
   assert.match(guide, /"datePublished":"2026-10-26"/);

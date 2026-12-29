@@ -2,18 +2,28 @@
 
 import { FormEvent, useState } from "react";
 import { categories } from "../data/products";
+import type { BrassProject } from "../data/brass-projects";
 import { trackEvent } from "../lib/analytics";
 
 type Status = { state: "idle" | "loading" | "success" | "error"; message?: string };
 
 const threadStandards = ["GHT", "BSP", "NPT", "Metric", "Other", "Not decided yet"];
-const materialOptions = ["Brass (grade to confirm)", "Aluminum (alloy to confirm)", "Customer-specified material", "Not decided yet"];
+const brass = "Brass (grade to confirm)";
+const leadFree = "Lead-free brass (grade to confirm)";
+const waterFittings = "Water fittings for OEM equipment";
+const materialOptions = [brass, leadFree, "Aluminum (alloy to confirm)", "Customer-specified material", "Not decided yet"];
 const quantityOptions = ["Sample / evaluation", "500–1,000 pcs", "1,000–5,000 pcs", "5,000–20,000 pcs", "20,000+ pcs", "Not decided yet"];
 const targetMarkets = ["USA", "EU", "UK", "Australia", "Other", "Not decided yet"];
 
-export function InquiryForm({ compact = false, initialProduct = "" }: { compact?: boolean; initialProduct?: string }) {
+type InquiryProps = { compact?: boolean; initialProduct?: string; project?: BrassProject };
+
+export function InquiryForm({ compact = false, initialProduct = "", project }: InquiryProps) {
   const [status, setStatus] = useState<Status>({ state: "idle" });
   const [file, setFile] = useState<File | null>(null);
+  const water = project?.family === "water";
+  const productType = project ? (water ? waterFittings : "Custom Brass Components") : "";
+  const material = project ? (water ? leadFree : brass) : "";
+  const reference = project?.name || initialProduct;
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -61,8 +71,14 @@ export function InquiryForm({ compact = false, initialProduct = "" }: { compact?
     <form id="quote-form" className={`inquiry-form ${compact ? "inquiry-form-compact" : ""}`} onSubmit={handleSubmit}>
       <div className="form-intro">
         <span className="eyebrow">Engineering quote</span>
-        <h2>Send your part requirements</h2>
-        <p>Share the interface, material, quantity and target market. A drawing, photo or specification helps our team review feasibility and quotation details.</p>
+        <h2>{project?.name || "Send your part requirements"}</h2>
+        {project ? (
+          <p>Include: {project.interfacePrompt}. {water
+            ? "Specify the required alloy or lead limit, intended water use and documents needed for your market."
+            : "Specify the brass grade, finish, critical tolerances and expected quantity."}</p>
+        ) : (
+          <p>Share the interface, material, quantity and target market. A drawing, photo or specification helps our team review feasibility and quotation details.</p>
+        )}
       </div>
       <input className="honeypot" type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <div className="form-grid">
@@ -84,8 +100,9 @@ export function InquiryForm({ compact = false, initialProduct = "" }: { compact?
         </label>
         <label>
           Product type
-          <select name="productType" defaultValue="">
-            <option value="" disabled>Select a valve or hose fitting category</option>
+          <select name="productType" defaultValue={productType}>
+            <option value="" disabled>Select a product type</option>
+            <option>{waterFittings}</option>
             {categories.map((category) => <option key={category.name}>{category.name}</option>)}
             <option>Aluminum hose fittings and valves</option>
             <option>Custom brass or aluminum component</option>
@@ -104,7 +121,7 @@ export function InquiryForm({ compact = false, initialProduct = "" }: { compact?
         </label>
         <label>
           Material
-          <select name="material" defaultValue="">
+          <select name="material" defaultValue={material}>
             <option value="" disabled>Select a material requirement</option>
             {materialOptions.map((material) => <option key={material}>{material}</option>)}
           </select>
@@ -135,7 +152,7 @@ export function InquiryForm({ compact = false, initialProduct = "" }: { compact?
       </label>
       <label>
         Message
-        <textarea name="requirements" rows={5} defaultValue={initialProduct ? `Reference: ${initialProduct}\n` : ""} placeholder="Describe the application, mating part, sealing requirement, finish, logo, packaging or inspection points…" />
+        <textarea name="requirements" rows={5} defaultValue={reference ? `Reference: ${reference}\n` : ""} placeholder="Describe the application, mating part, sealing requirement, finish, logo, packaging or inspection points…" />
       </label>
       <button className="button form-submit" type="submit" disabled={status.state === "loading"}>
         {status.state === "loading" ? "Sending…" : "Get Engineering Quote"}
